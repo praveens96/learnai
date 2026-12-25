@@ -359,10 +359,11 @@ Completion: gradients match and autograd mechanics explained.
 - Resource: [Karpathy Makemore lecture](https://www.youtube.com/watch?v=PaCmpygFfXo).
 
 Data handling:
-- Use a small documented sample corpus bundled in the notebook or repository.
-- Build a character vocabulary from the known corpus so validation characters have IDs.
-- Split text at a fixed character index.
-- Build train pairs only inside the train segment and validation pairs only inside the validation segment; never create a pair across the boundary.
+- Use this exact first-run corpus: text = "the cat sat. the cat ate. the dog sat. the dog ate.".
+- Build a character vocabulary from the complete known corpus so validation characters have IDs.
+- Set split = int(0.8 * len(text)); define train_text = text[:split] and val_text = text[split:].
+- Build train pairs only within train_text and validation pairs only within val_text. Never create a pair across the split boundary.
+- This tiny deterministic corpus is for understanding counting and NLL, not a meaningful language-model benchmark.
 
 | Cell | Type | Exact content and operation | Expected result / test |
 |---:|---|---|---|
