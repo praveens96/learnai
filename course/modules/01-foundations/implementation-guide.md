@@ -547,7 +547,7 @@ Fixed small config:
 - Optimiser: AdamW with learning_rate=3e-4; max_iters=300; eval_interval=100; eval_iters=10; batch_size=16; block_size=64.
 - First run: 300 training iterations to validate the path; increase only if runtime allows.
 - MPS if available, otherwise CPU. Record device/time.
-- In Notebook 12, export the tested CausalSelfAttention, FeedForward and TransformerBlock classes to experiments/module-01/03-transformers/transformer_components.py. Import these classes into this notebook; do not depend on Notebook 12 having been run in the same kernel.
+- Implement the reusable CausalSelfAttention, FeedForward and TransformerBlock classes in experiments/module-01/03-transformers/transformer_components.py as the canonical source. Notebook 12 imports and tests them; Notebook 14 imports the same classes. Do not depend on Notebook 12 having been run in the same kernel.
 
 | Cell | Type | Exact content and operation | Expected result / test |
 |---:|---|---|---|
@@ -556,14 +556,14 @@ Fixed small config:
 | 3 | Code | Download/load the exact Tiny Shakespeare raw file URL above; record URL, byte size and SHA-256 checksum | Non-empty text; checksum is a 64-character hex digest |
 | 4 | Code | Build character vocabulary and encode/decode | Exact round-trip |
 | 5 | Code | Split encoded tokens at 90% boundary | Train/validation segments disjoint by index |
-| 6 | Code | Implement batch sampler with random start positions; x is block, y is next-token-shifted block | x,y shapes (B,T) |
+| 6 | Code | Implement batch sampler: draw start indices uniformly from [0, len(data)-block_size); set x[b]=data[i:i+block_size] and y[b]=data[i+1:i+block_size+1] | x,y shapes (B,T); every target is the next token; no out-of-range slice |
 | 7 | Code | Define bigram baseline and evaluate train/validation loss | Baseline finite |
-| 8 | Code | Define token and positional embeddings, sum them | (16,64,64) |
+| 8 | Code | Define configuration constants V, block_size=64, C=64, n_heads=4, n_layers=2; assert C is divisible by n_heads and block_size is at least T | Configuration checks pass |
 | 9 | Code | Define TinyGPT(nn.Module): token embedding, learned positional embedding, ModuleList of n_layers imported TransformerBlock instances, final LayerNorm and linear lm_head. Forward: token IDs (B,T) → summed embeddings → blocks → final norm → logits | Logits shape (B,T,V); no cross-token future leakage |
 | 10 | Code | Implement cross-entropy over logits.reshape(B*T,V) and targets.reshape(B*T) | Scalar finite loss |
 | 11 | Code | Implement estimate_loss using eval mode and no_grad over fixed batches | Train/validation estimates |
 | 12 | Code | Run forward/backward; inspect one parameter gradient | Gradient exists and is finite |
-| 13 | Code | Train with AdamW at learning_rate=3e-4 for max_iters=300; evaluate every 100 steps using 10 batches; log periodic train/validation losses | Training loop runs and loss values are finite |
+| 13 | Code | Create AdamW(model.parameters(), lr=3e-4); for each iteration call model.train(), get a training batch, zero_grad(set_to_none=True), forward, calculate loss, call backward() and optimizer.step(); every 100 steps call estimate_loss() in eval/no_grad mode and log results | Training loop runs; loss values finite; model parameters change |
 | 14 | Code | Generate characters from a short prompt using Notebook 13 generation logic | Output contains vocabulary characters |
 | 15 | Code | Save state_dict/config; reload same architecture | Reloaded logits match within tolerance |
 | 16 | Markdown | Compare bigram baseline and GPT validation loss; describe generation and limitations | No invented quality claim |
