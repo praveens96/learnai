@@ -4,7 +4,7 @@ Update only when there is evidence in a notebook, experiment report, notes or as
 
 | Module | Design review | Resource verification | Implementation specs | Learning | Assessment |
 |---|---|---|---|---|---|
-| 1. Foundations | In review | Source pages checked; some resource mappings partial | Draft for notebooks 01–14 | Not started | Not attempted |
+| 1. Foundations | In review — corrected after audit | Source pages and mapped chapters checked; one supplementary course mapping partial | Corrected draft for notebooks 01–14; not executed | Not started | Not attempted |
 | 2. Model engineering | Planned | Not started | Module overview only | Not started | Not attempted |
 | 3. Data and knowledge | Planned | Not started | Module overview only | Not started | Not attempted |
 | 4. Inference | Planned | Not started | Module overview only | Not started | Not attempted |
@@ -29,7 +29,9 @@ Update only when there is evidence in a notebook, experiment report, notes or as
 | Date | Module/assignment | Evidence | Result | Next action |
 |---|---|---|---|---|
 | 2026-12-25 | Course baseline | 10-module roadmap established | Course design review | Review module guides |
-| 2026-12-25 | Module 1 | Concept sequence, resource map and 14-notebook implementation guide committed | Draft for learner review; notebook code not executed | Review and revise before approval |
+| 2026-12-25 | Module 1 first draft | Concept sequence, resource map and notebook outlines committed | Not accepted; cell specifications were too vague/ambiguous | Correct guide and review |
+| 2026-12-25 | Repository audit | Recursive tree and module directories inspected | Six duplicate nested README files removed; duplicate directory gone | Continue Module 1 review |
+| 2026-12-25 | Module 1 corrected draft | Fixed data, shapes, formulas, architecture choices, tests, resource chapters and time budget | Awaiting learner review; notebooks not generated or executed | Review corrected documents |
 
 ## Notebook completion rule
 
