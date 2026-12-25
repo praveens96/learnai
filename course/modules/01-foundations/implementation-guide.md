@@ -40,6 +40,7 @@ Core libraries: NumPy, Matplotlib and PyTorch. Exact tested versions must be rec
 Conventions:
 - Use fixed random seeds.
 - State every array/tensor shape in Markdown.
+- Put reusable code imported by later notebooks in ordinary .py helper files; do not rely on execution state from a previously run notebook.
 - Use float64 for early finite-difference exercises.
 - Use isclose/allclose with tolerances for floating-point comparisons.
 - Use CPU first; MPS is optional after checking availability. Apple MPS results are not CUDA benchmarks.
@@ -304,11 +305,11 @@ Update parameters only after all gradients are computed.
 | 2 | Code | Import NumPy; set RNG seed 7 | Reproducible |
 | 3 | Code | Define X and y exactly as above | Shapes (4,2),(4,1) |
 | 4 | Code | Initialise W1(2,4), b1(1,4), W2(4,1), b2(1,1) | Shapes asserted |
-| 5 | Code | Implement sigmoid | P shape (4,1), values in (0,1) |
+| 5 | Code | Implement numerically stable sigmoid with separate non-negative and negative branches; avoid evaluating exp(-z) for large negative z | P shape (4,1), values in (0,1), all finite |
 | 6 | Code | Implement forward() returning Z1,A1,Z2,P | Shapes (4,4),(4,4),(4,1),(4,1) |
 | 7 | Code | Implement stable BCE-with-logits formula above | Initial loss finite |
 | 8 | Code | Implement all gradient equations above | Gradient shapes match parameter shapes |
-| 9 | Code | Compare analytic gradient dW2[0,0] with central finite difference of mean loss, perturbing only W2[0,0] by eps=1e-5 in copied parameter arrays | np.isclose(analytic, numerical, rtol=1e-4, atol=1e-6) passes |
+| 9 | Code | Compare analytic gradient dW2[0,0] with central finite difference of mean loss; perturb only W2[0,0] by eps=1e-5 in copied parameter arrays and recompute full forward/loss for plus and minus cases | np.isclose(analytic, numerical, rtol=1e-4, atol=1e-6) passes |
 | 10 | Code | Apply one update at lr=0.1 after all gradients calculated | Parameters change |
 | 11 | Code | Train for 10,000 updates; record loss every 100 epochs | Loss decreases substantially |
 | 12 | Code | Run final forward; threshold P at 0.5 | Predictions [0,1,1,0]; loss below 0.01 for stated seed/config |
@@ -396,7 +397,7 @@ Scope limitation: use UTF-8 bytes and BPE merges, but omit regex pre-tokenisatio
 | 2 | Code | Import collections/counter utilities | Imports succeed |
 | 3 | Code | Compare Python characters, Unicode code points and UTF-8 bytes | Byte count may differ from character count |
 | 4 | Code | Build character stoi/itos and encode/decode functions | Exact round-trip |
-| 5 | Code | Encode a fixed toy corpus such as low low lower lowest into UTF-8 byte IDs 0–255 | All IDs in range |
+| 5 | Code | Encode the exact toy corpus low low lower lowest into UTF-8 byte IDs 0–255 | All IDs in range |
 | 6 | Code | Count adjacent integer-token pairs | Hand-built pair-count test passes |
 | 7 | Code | Implement merge_pair scanning left-to-right and merging non-overlapping pair occurrences | Toy merge result exact |
 | 8 | Code | Train BPE: initialise byte vocabulary; count pairs; choose max frequency; tie-break lexicographically; merge all occurrences; store merge and token bytes; stop after target merges/no pairs | Deterministic merge list |
@@ -471,6 +472,8 @@ Completion: shapes, stable softmax, mask and causal-invariance tests pass.
 
 ## Notebook 12 — transformer_block.ipynb
 
+- Notebook path: experiments/module-01/03-transformers/transformer_block.ipynb.
+- Reusable source path: experiments/module-01/03-transformers/transformer_components.py.
 - Target implementation time: 2 hours.
 - Objective: implement a small pre-LayerNorm decoder block with multi-head causal attention, residual connections and feed-forward network.
 - Framework: PyTorch.
@@ -494,7 +497,7 @@ Fixed config:
 | 9 | Code | Implement LayerNorm and pre-LN residual block | Input/output (2,4,32) |
 | 10 | Code | Run forward pass and assert finite output | No NaN/Inf |
 | 11 | Code | In eval mode, perturb final token input and compare earlier outputs | Earlier positions unchanged within tolerance |
-| 12 | Code | Report parameter count and named parameter shapes | Reproducible |
+| 12 | Code + file | Move the tested CausalSelfAttention, FeedForward and TransformerBlock classes into the sibling transformer_components.py module; import them back into the notebook and rerun the forward/causality tests | A clean-kernel import succeeds; module output matches the in-notebook implementation within tolerance |
 | 13 | Markdown | Explain attention, FFN, residual and LayerNorm roles | Learner describes data flow |
 
 Experiments: one versus four heads; FFN width 2C versus 4C; optional pre-LN versus post-LN comparison.
@@ -519,7 +522,7 @@ Completion: correct dimensions, causal property, residuals, LayerNorm and FFN.
 | 8 | Code | Implement seeded sampling with torch.multinomial | Reproducible with fixed generator |
 | 9 | Code | Implement generation loop accepting a model callable returning next-token logits | Appends one token each step |
 | 10 | Code | Crop context to model block size before every forward call; select final-position logits | Model input never exceeds block size |
-| 11 | Code | Stop at EOS or max_new_tokens | Termination correct |
+| 11 | Code | Stop at EOS when an eos_token_id is configured, otherwise stop at max_new_tokens | Both configured-EOS and no-EOS cases terminate correctly |
 | 12 | Code | Compare greedy, temperature, top-k and top-p on fixed logits and multiple seeds | Differences recorded, not judged from one sample |
 | 13 | Markdown | Explain sequential generation versus parallel processing of positions during training | Distinction explained |
 
@@ -543,7 +546,7 @@ Fixed small config:
 - Optimiser: AdamW with learning_rate=3e-4; max_iters=300; eval_interval=100; eval_iters=10; batch_size=16; block_size=64.
 - First run: 300 training iterations to validate the path; increase only if runtime allows.
 - MPS if available, otherwise CPU. Record device/time.
-- Reuse Notebook 12 attention/block components where practical.
+- In Notebook 12, export the tested CausalSelfAttention, FeedForward and TransformerBlock classes to experiments/module-01/03-transformers/transformer_components.py. Import these classes into this notebook; do not depend on Notebook 12 having been run in the same kernel.
 
 | Cell | Type | Exact content and operation | Expected result / test |
 |---:|---|---|---|
@@ -555,7 +558,7 @@ Fixed small config:
 | 6 | Code | Implement batch sampler with random start positions; x is block, y is next-token-shifted block | x,y shapes (B,T) |
 | 7 | Code | Define bigram baseline and evaluate train/validation loss | Baseline finite |
 | 8 | Code | Define token and positional embeddings, sum them | (16,64,64) |
-| 9 | Code | Implement language-model head using causal multi-head attention blocks from Notebook 12 | Logits (B,T,V) |
+| 9 | Code | Define TinyGPT(nn.Module): token embedding, learned positional embedding, ModuleList of n_layers imported TransformerBlock instances, final LayerNorm and linear lm_head. Forward: token IDs (B,T) → summed embeddings → blocks → final norm → logits | Logits shape (B,T,V); no cross-token future leakage |
 | 10 | Code | Implement cross-entropy over logits.reshape(B*T,V) and targets.reshape(B*T) | Scalar finite loss |
 | 11 | Code | Implement estimate_loss using eval mode and no_grad over fixed batches | Train/validation estimates |
 | 12 | Code | Run forward/backward; inspect one parameter gradient | Gradient exists and is finite |
