@@ -14,7 +14,7 @@ By the end, the learner should be able to:
 - Use PyTorch autograd and compare it with manual gradients.
 - Explain language modelling and next-token prediction.
 - Implement a basic tokenizer, embeddings and causal attention.
-- Explain a decoder-only transformer and autoregressive generation.
+- Explain a decoder-only transformer and autoregressive generation, including greedy, temperature, top-k and top-p sampling.
 - Inspect and run a tiny GPT-style educational model.
 
 ## Concept dependency sequence
@@ -90,7 +90,7 @@ By the end, the learner should be able to:
 | 13 | 3 | Autoregressive generation and GPT walkthrough |
 | 14 | 3 | Tiny GPT, model inspection and review |
 
-The schedule is a planning target. If implementation or prerequisite understanding takes longer, record the variance and adjust; do not skip concepts to preserve dates.
+The schedule is a planning target and includes both theory and practical work. The [implementation guide](implementation-guide.md) contains a corrected practical-time budget by notebook and the Day 1 product slice. If a prerequisite or implementation takes longer, record the variance and adjust; do not skip concepts to preserve dates.
 
 ## Module learning documents
 
