@@ -473,8 +473,8 @@ Completion: shapes, stable softmax, mask and causal-invariance tests pass.
 
 ## Notebook 12 — transformer_block.ipynb
 
-- Notebook path: experiments/module-01/03-transformers/transformer_block.ipynb.
-- Reusable source path: experiments/module-01/03-transformers/transformer_components.py.
+- Notebook path: experiments/03-transformers/transformer_block.ipynb.
+- Reusable source path: experiments/03-transformers/transformer_components.py.
 - Target implementation time: 2 hours.
 - Objective: implement a small pre-LayerNorm decoder block with multi-head causal attention, residual connections and feed-forward network.
 - Framework: PyTorch.
@@ -547,7 +547,7 @@ Fixed small config:
 - Optimiser: AdamW with learning_rate=3e-4; max_iters=300; eval_interval=100; eval_iters=10; batch_size=16; block_size=64.
 - First run: 300 training iterations to validate the path; increase only if runtime allows.
 - MPS if available, otherwise CPU. Record device/time.
-- Implement the reusable CausalSelfAttention, FeedForward and TransformerBlock classes in experiments/module-01/03-transformers/transformer_components.py as the canonical source. Notebook 12 imports and tests them; Notebook 14 imports the same classes. Do not depend on Notebook 12 having been run in the same kernel.
+- Implement the reusable CausalSelfAttention, FeedForward and TransformerBlock classes in experiments/03-transformers/transformer_components.py as the canonical source. Notebook 12 imports and tests them; Notebook 14 imports the same classes. Do not depend on Notebook 12 having been run in the same kernel.
 
 | Cell | Type | Exact content and operation | Expected result / test |
 |---:|---|---|---|
