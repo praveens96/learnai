@@ -366,9 +366,9 @@ Data handling:
 | Cell | Type | Exact content and operation | Expected result / test |
 |---:|---|---|---|
 | 1 | Markdown | Explain next-character prediction from exactly one previous character | Context length=1 |
-| 2 | Code | Load sample corpus; define fixed 80% split | Both segments non-empty |
+| 2 | Code | Set text to the fixed corpus above; calculate split=int(0.8*len(text)); slice train_text and val_text | Both segments non-empty; lengths sum to original text length |
 | 3 | Code | Build sorted character vocabulary and stoi/itos | Encode/decode round-trip |
-| 4 | Code | Create adjacent pairs separately within train and validation strings | No pair crosses split |
+| 4 | Code | Implement make_pairs(segment) by mapping segment[:-1] to x IDs and segment[1:] to y IDs; call separately for train_text and val_text | Pair counts equal len(segment)-1 for each segment; no pair crosses split |
 | 5 | Code | Count train transitions in integer matrix (V,V) using np.add.at | Total count equals number of train pairs |
 | 6 | Code | Add Laplace smoothing alpha=1 and normalise each row | Every row sums to 1 |
 | 7 | Code | Calculate validation NLL as mean(-log(P[x_val,y_val])) | Finite |
@@ -428,7 +428,7 @@ Fixed dimensions: vocabulary V=12, batch B=2, sequence T=4, embedding C=8, token
 | 6 | Code | Show repeated ID retrieves same row before positions are added | Exact equality |
 | 7 | Code | Create nn.Embedding(8,8) for positions; position IDs 0–3 | Positional tensor (4,8) |
 | 8 | Code | Add token and position embeddings using broadcasting | Combined shape (2,4,8) |
-| 9 | Code | Add tiny next-token linear head and toy target; calculate CE and call backward | Embedding weights receive gradients |
+| 9 | Code | Use tokens=[[1,2,3,4],[2,3,4,5]]; define input_ids=tokens[:,:-1], targets=tokens[:,1:]; embed input_ids with position IDs 0–2; apply nn.Linear(8,12); calculate CE over logits.reshape(-1,12) and targets.reshape(-1) and call backward | Input embeddings (2,3,8), logits (2,3,12), scalar finite loss and nonzero embedding gradients |
 | 10 | Markdown | Explain which tensors are parameters and how training updates embeddings | Distinguish lookup from learning |
 
 Completion: correct dimensions and explanation of trainable embeddings.
