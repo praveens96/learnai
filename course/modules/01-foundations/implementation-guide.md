@@ -1,359 +1,350 @@
-# Module 1 — Implementation Guide
+# Module 1 — Implementation Guide (Corrected)
 
-- Module: Neural Networks and LLM Foundations
-- Duration: Weeks 1–2; 40 planned hours
-- Status: Cell-level specifications drafted; code has not yet been executed as a complete course.
-- Companion documents: [Concept sequence](concept-sequence.md) · [Resources](resources.md)
+- Duration: Weeks 1–2; 40 hours planned.
+- Status: Corrected cell-level specification; still requires learner review and execution validation.
+- Companion pages: [Concept sequence](concept-sequence.md) · [Resources](resources.md) · [Module overview](README.md).
 
-## How to use this guide
+> This document specifies what each notebook cell must contain and how it must be checked. The notebook files have not all been created or executed. A cell specification is not evidence that a notebook runs.
 
-Each notebook is specified as a sequence of cells. The table tells you what to write, what the cell should do and how to validate it. This is an implementation specification, not a claim that all notebooks have already been generated or executed.
+## 1. Corrections in this version
 
-Recommended workflow for each notebook:
+The previous guide was too vague to build from. This revision fixes:
+- Framework choices: NumPy for early numerical work and attention; plain Python for scalar autodiff; PyTorch for autograd, Transformer blocks and GPT integration.
+- Fixed dimensions and sample data.
+- The ambiguous “one or two hidden layers” instruction in the XOR exercise.
+- The exact BCE-with-logits loss and MLP backpropagation equations.
+- Train/validation boundary handling in the bigram exercise.
+- A deterministic byte-level BPE procedure and its limitations.
+- Attention axes, causal masking and causal-invariance checks.
+- A specific pre-LayerNorm decoder block.
+- Top-p sampling.
+- Practical notebook time estimates and the Day 1 capstone allocation.
 
-1. Read the learning objective and prerequisites.
-2. Study only the mapped resource sections.
-3. Create the notebook with the specified cells.
-4. Attempt the implementation before consulting a reference solution.
-5. Run the notebook top-to-bottom.
-6. Check outputs and assertions.
-7. Record observations and answer the understanding questions.
-8. Ask for review before moving to the next dependent concept.
+## 2. Environment and conventions
 
-## Environment and conventions
+Use Python 3.11 or a compatible version supported by the PyTorch release selected for execution. Use JupyterLab or VS Code notebooks.
 
-Use Python and Jupyter. The initial experiments need NumPy and Matplotlib. PyTorch is introduced when the course reaches autograd and the language-model implementation. Exact package versions should be pinned in the course environment file when the execution environment is validated; this document does not claim a tested lockfile.
+Core libraries: NumPy, Matplotlib and PyTorch. Exact tested versions must be recorded when the notebook environment is validated. This guide is not a dependency lockfile.
 
-Suggested directory:
-
-- experiments/01-neural-networks/
-- experiments/02-language-models/
-- experiments/03-transformers/
+| Notebook | Framework | Reason |
+|---|---|---|
+| 01–04 | NumPy | Make numerical operations visible |
+| 05 | Plain Python | Build a small scalar reverse-mode autodiff engine |
+| 06 | NumPy | Implement batched MLP backpropagation explicitly |
+| 07 | PyTorch | Compare autograd to a known analytical gradient |
+| 08–09 | Python + NumPy | Build a simple language model and tokenizer |
+| 10 | PyTorch | Demonstrate trainable embedding parameters |
+| 11 | NumPy | Make Q/K/V math and axes explicit |
+| 12–14 | PyTorch | Build and integrate a decoder-only Transformer |
 
 Conventions:
-- Use float64 in early NumPy gradient exercises when numerical comparisons benefit from it.
-- State tensor/array shapes in Markdown before implementing matrix operations.
-- Set random seeds for reproducible demonstrations.
-- Distinguish an illustrative hand-set parameter from a parameter learned through training.
-- Use tolerances with numerical assertions rather than exact floating-point equality.
-- Never report a notebook as tested until it has been run from a clean kernel.
+- Use fixed random seeds.
+- State every array/tensor shape in Markdown.
+- Use float64 for early finite-difference exercises.
+- Use isclose/allclose with tolerances for floating-point comparisons.
+- Use CPU first; MPS is optional after checking availability. Apple MPS results are not CUDA benchmarks.
+- Every notebook must run top-to-bottom from a clean kernel before it is marked validated.
 
----
+## 3. Track B — Day 1 capstone vertical slice
 
-# Track B — Day 1 capstone vertical slice
+### Project P0 — First Knowledge Assistant
 
-## Project P0 — First Knowledge Assistant vertical slice
+Target time: 2 hours across Day 1. Status: specification only; no code execution claimed.
 
-- Planned time: approximately 2 hours within Day 1; adjust Week 1 allocation if needed.
-- Status: File-level specification only; not implemented or tested.
+**Scope:** A small API accepts a question, searches a few synthetic Markdown documents using deterministic lexical matching, passes selected context to a replaceable model adapter and returns an answer with source IDs.
 
-### Objective
+This is deliberately not advanced RAG. Do not add embeddings, vector databases, agents or orchestration on Day 1.
 
-Create a very small application that accepts a question, searches a few local sample documents using simple lexical matching, passes the selected text to a model adapter, and returns an answer with source identifiers.
+**Files to create**
 
-This is deliberately not advanced RAG. Do not add embeddings, vector databases, agents or complex orchestration on Day 1.
+~~~text
+apps/knowledge-assistant/
+  api.py
+  schemas.py
+  retrieval.py
+  model_adapter.py
+  README.md
+datasets/sample_documents/
+  procurement-policy.md
+  approval-matrix.md
+  travel-policy.md
+tests/
+  test_retrieval.py
+  test_api.py
+~~~
 
-### Proposed files
+**Implementation sequence**
 
-- apps/knowledge-assistant/api.py — minimal FastAPI endpoint.
-- apps/knowledge-assistant/retrieval.py — simple local document selection.
-- apps/knowledge-assistant/model_adapter.py — provider-neutral interface and one initial implementation.
-- apps/knowledge-assistant/schemas.py — request and response models.
-- datasets/sample_documents/ — 3–5 synthetic Markdown documents.
-- tests/test_retrieval.py — deterministic retrieval tests.
-- README for setup and example request.
+1. Create the folders and document the deliberately limited scope.
+2. Add three short synthetic documents with stable source IDs.
+3. Define a request schema with a question string; reject blank questions.
+4. Define a response schema containing answer, sources, model and latency_ms.
+5. Implement a deterministic lexical scorer: lowercase query terms, tokenise document text, count term matches and return top-k documents with a stable tie-breaker.
+6. Return document ID, title and matching excerpt.
+7. Define a model adapter interface accepting question and context and returning answer text plus model metadata.
+8. Use a mock adapter for unit tests. Add a local adapter only after the local model endpoint is configured.
+9. Expose POST /ask using FastAPI.
+10. Test blank input, a matching query, no-match query, deterministic ranking and response schema.
+11. Run a manual end-to-end request if a model endpoint is configured.
+12. Document limitations: tiny synthetic corpus, lexical retrieval, no semantic search, no permission model, no evaluation set and no production security controls.
 
-### Implementation sequence
-
-1. Create the folders and a README explaining the deliberately limited scope.
-2. Add three synthetic documents with distinct topics and source IDs.
-3. Define a request schema with a question string.
-4. Define a response schema with answer, source IDs and basic execution metadata.
-5. Implement a simple lexical scorer such as query-term overlap. Make no claim that this is semantic search.
-6. Return the top relevant document snippets and source IDs.
-7. Define a model adapter interface that accepts a prompt/context and returns text plus model metadata.
-8. Add a local or hosted model implementation only after the chosen runtime is available and configured.
-9. Add a FastAPI endpoint that connects retrieval and generation.
-10. Add deterministic tests for retrieval and schema behaviour. Mock the model adapter in tests.
-11. Run one manual end-to-end request when a model endpoint is configured.
-12. Record limitations: lexical retrieval, tiny synthetic corpus, no permission model, no evaluation set and no production security controls.
-
-### Acceptance criteria
-
-- API accepts a non-empty question.
-- Retrieval returns deterministic source IDs for known queries.
-- Model adapter can be replaced without changing the API contract.
-- Response contains the answer and source identifiers.
+**Acceptance criteria**
+- Blank questions are rejected.
+- Retrieval is deterministic for fixed inputs.
+- Response includes answer and source identifiers.
 - Unit tests do not require a live model.
-- README clearly labels this as a learning prototype, not production RAG.
+- The model provider can change without changing the API contract.
+- README labels this a learning prototype, not production RAG.
 
 ---
 
 # Track A — First-principles notebooks
 
-# Week 1 — Neural network foundations
+# Week 1 — Neural networks and learning
 
 ## Notebook 01 — neuron_from_scratch.ipynb
 
-- Objective: implement one neuron's forward calculation for one example and a batch.
-- Prerequisites: Python functions, scalar arithmetic, NumPy arrays and dot product.
-- Main resource: Karpathy's Micrograd lecture, neuron section; see resources.md.
-- Important distinction: this notebook performs forward computation only. It does not train the neuron or compute gradients.
+- Target implementation time: 45 minutes.
+- Objective: calculate one neuron's weighted sum and activation for one example and a batch.
+- Resource: [Micrograd lecture](https://www.youtube.com/watch?v=VMj-3S1tku0), neuron chapter at 00:52:52 for conceptual/coding context. The NumPy exercise is specified here. 3Blue1Brown Gradient Descent is not the implementation resource for this notebook.
+- Prerequisites: Python functions, NumPy arrays, multiplication and addition.
+- Forward-only: this notebook does not train parameters or calculate gradients.
 
-### Cell plan
+**Fixed example**
 
-| Cell | Type | Purpose and implementation | Validation / expected result |
+~~~python
+x = np.array([2.0, 3.0])
+w = np.array([0.5, -0.25])
+b = 0.1
+~~~
+
+Expected weighted sum: dot(x,w)+b = 0.35.
+
+| Cell | Type | Exact content and operation | Expected result / test |
 |---:|---|---|---|
-| 1 | Markdown | State objective; define x, w, b, z and activation notation | Reader can distinguish pre-activation from output |
+| 1 | Markdown | Explain feature vector, one weight per feature, scalar bias, pre-activation z and activated output | Distinguish z from activation(z) |
 | 2 | Code | Import NumPy | Import succeeds |
-| 3 | Code | Define x = [2.0, 3.0], w = [0.5, -0.25], b = 0.1 | x and w both have shape (2,) |
-| 4 | Code | Calculate z = dot(x,w) + b | z = 0.35 |
-| 5 | Code | Define ReLU and tanh functions | Both accept scalar and NumPy array inputs |
-| 6 | Code | Apply activations to z | ReLU(z)=0.35; tanh(z) approximately 0.3363755 |
-| 7 | Code | Change first weight to 0.75 | New z = 0.85 |
-| 8 | Code | Change bias to 0.4 while keeping x,w fixed | New z = 0.65 |
-| 9 | Code | Change x to [1.0, 2.0] while keeping w,b fixed | New z = 0.10 |
-| 10 | Code | Define a batch X = [[2,3],[1,2],[-1,4]] and calculate X @ w + b | [0.35, 0.10, -1.40] |
-| 11 | Code | Apply ReLU elementwise to batch output | [0.35, 0.10, 0.00] |
-| 12 | Code | Add np.isclose and np.allclose assertions | All assertions pass |
-| 13 | Markdown | Record three parameter/input experiments and explain the observed changes | Explain weight contribution and bias shift |
+| 3 | Code | Define fixed x, w and b above | x.shape and w.shape are (2,) |
+| 4 | Code | Calculate z = np.dot(x,w)+b | isclose(z,0.35) |
+| 5 | Code | Implement ReLU with np.maximum(0,v) and tanh with np.tanh(v) | Both accept scalar and array inputs |
+| 6 | Code | Apply both activations to z | ReLU=0.35; tanh approximately 0.3363755443 |
+| 7 | Code | Change only w[0] from 0.5 to 0.75 | New z=0.85 |
+| 8 | Code | Restore w; change b from 0.1 to 0.4 | New z=0.65 |
+| 9 | Code | Restore b; use x_changed=[1.0,2.0] | New z=0.10 |
+| 10 | Code | Define X=[[2,3],[1,2],[-1,4]]; calculate X @ w + b | Shape (3,); values [0.35,0.10,-1.40] |
+| 11 | Code | Apply ReLU to batch output | [0.35,0.10,0.00] |
+| 12 | Code | Assert scalar and batch values with isclose/allclose | All assertions pass |
+| 13 | Markdown | Record what changed when one input, one weight or bias changed | Explain weight-specific contribution versus bias shift |
 
-### Required experiments
-
+Required experiments:
+- Test ReLU and tanh at -1.4, 0 and 0.35.
 - Change one weight at a time.
-- Change bias while keeping inputs and weights fixed.
-- Compare ReLU and tanh for positive, negative and zero inputs.
-- Add a third input and matching weight.
+- Add a third input and third weight.
 
-### Completion criteria
-
-- Notebook runs top-to-bottom.
-- Shapes and expected numerical outputs are correct.
-- Learner can explain input, weight, bias, pre-activation and activation.
-- Learner can extend the neuron to another input feature.
-- Learner understands why this is not yet training.
+Completion: notebook runs; assertions pass; learner explains input, weight, bias, pre-activation and activation; learner can add a feature.
 
 ## Notebook 02 — forward_propagation_numpy.ipynb
 
-- Objective: compose neurons into layers and calculate a batched forward pass.
-- Prerequisites: Notebook 01; NumPy dot products and array shapes.
-- Resource: Karpathy Micrograd lecture for neuron/MLP intuition. The course guide supplies the explicit vectorised NumPy implementation.
+- Target implementation time: 1 hour.
+- Objective: compose neurons into a two-layer network and calculate a batched forward pass.
+- Framework: NumPy.
+- Prerequisite: Notebook 01.
 
-### Cell plan
+**Fixed dimensions:** batch B=4, input D=2, hidden H=3, output O=1. X=(4,2), W1=(2,3), b1=(1,3), W2=(3,1), b2=(1,1).
 
-| Cell | Type | Purpose and implementation | Validation / expected result |
+| Cell | Type | Exact content and operation | Expected result / test |
 |---:|---|---|---|
-| 1 | Markdown | Define a network with 2 input features, 3 hidden units and 1 output | Layer dimensions are explicit |
-| 2 | Code | Import NumPy and set random seed | Reproducible weights |
-| 3 | Code | Create a small batch X with shape (4,2) | Shape assertion passes |
-| 4 | Code | Initialise W1 with shape (2,3) and b1 with shape (3,) | Dimensions align for X @ W1 + b1 |
-| 5 | Code | Implement affine layer function returning X @ W + b | Output shape is (4,3) |
-| 6 | Code | Apply ReLU to hidden layer | Output shape remains (4,3) |
-| 7 | Code | Initialise W2 with shape (3,1) and b2 with shape (1,) | Dimensions align |
-| 8 | Code | Calculate output layer | Output shape is (4,1) |
-| 9 | Code | Wrap the operations in a forward function | Same output as individual steps |
-| 10 | Code | Run a single-example input | Output shape is (1,1), not a silently squeezed scalar |
-| 11 | Code | Add shape and finite-value assertions | No NaNs or infinities |
-| 12 | Markdown | Draw the data flow and record matrix shapes at each stage | Every multiplication is dimensionally justified |
+| 1 | Markdown | Draw X → affine → ReLU → affine → output and explain dimensions | Every multiplication is dimensionally valid |
+| 2 | Code | Import NumPy; create rng with default_rng(7) | Reproducible |
+| 3 | Code | Define X=[[0,0],[0,1],[1,0],[1,1]] as float64 | Shape (4,2) |
+| 4 | Code | Initialise W1=rng.normal(0,0.2,(2,3)); b1=zeros((1,3)) | Shapes (2,3),(1,3) |
+| 5 | Code | Initialise W2=rng.normal(0,0.2,(3,1)); b2=zeros((1,1)) | Shapes (3,1),(1,1) |
+| 6 | Code | Implement affine(A,W,b)=A@W+b | X with W1 returns (4,3) |
+| 7 | Code | Calculate Z1 and ReLU activation A1 | Both (4,3) |
+| 8 | Code | Calculate Z2=affine(A1,W2,b2) | (4,1), finite |
+| 9 | Code | Wrap operations in forward(X), returning Z1,A1,Z2 | Matches stepwise results |
+| 10 | Code | Run one example as X[:1] | Output shape stays (1,1) |
+| 11 | Code | Add shape and finite-value assertions | All pass |
+| 12 | Markdown | Record each matrix shape and explain batch versus feature dimensions | Learner can derive W1/W2 shapes |
 
-### Required experiments
+Experiments: change H from 3 to 5; change batch size without changing parameter shapes; deliberately create a shape mismatch and explain the exception.
 
-- Change hidden-unit count from 3 to 5 and adjust matrix shapes.
-- Compare ReLU with tanh.
-- Show why changing batch size does not require changing weight dimensions.
-- Deliberately create a shape mismatch and explain the error.
-
-### Completion criteria
-
-- Forward pass works for single examples and batches.
-- Every intermediate shape is documented.
-- Learner can derive the dimensions of W1 and W2.
+Completion: single and batch forward passes work; all intermediate shapes documented.
 
 ## Notebook 03 — loss_functions.ipynb
 
-- Objective: understand how model predictions are converted into a scalar objective.
-- Prerequisites: forward propagation, targets, probability basics.
-- Resources: Karpathy Micrograd lecture's loss section; PyTorch autograd tutorial later for framework connection.
+- Target implementation time: 1 hour 15 minutes.
+- Objective: calculate regression MSE and classification cross-entropy directly from logits.
+- Framework: NumPy.
 
-### Cell plan
+Fixed examples:
+- Regression: y_true=[1,3], y_pred=[2,1], MSE=2.5.
+- Classification logits=[[2,1,0],[0,1,2]], labels=[0,2], mean cross-entropy approximately 0.407606.
 
-| Cell | Type | Purpose and implementation | Validation / expected result |
+| Cell | Type | Exact content and operation | Expected result / test |
 |---:|---|---|---|
-| 1 | Markdown | Explain prediction, target and loss | Distinguish a prediction from its error |
-| 2 | Code | Import NumPy | Import succeeds |
-| 3 | Code | Create regression predictions and target values | Shapes match |
-| 4 | Code | Implement mean squared error | Hand-computed example matches |
-| 5 | Code | Change predictions to be closer to targets | MSE decreases |
-| 6 | Code | Create a small multi-class logits example | Shape is (batch, classes) |
-| 7 | Code | Implement numerically stable softmax using max subtraction | Probabilities sum to 1 per example |
-| 8 | Code | Implement cross-entropy from integer class labels using log-softmax/log-sum-exp | Loss is finite and positive |
-| 9 | Code | Compare correct-class high versus low logits | Better correct-class confidence yields lower loss |
-| 10 | Code | Compare mean and per-example loss | Mean matches aggregation of per-example values |
-| 11 | Code | Add tests for shape and probability invariants | Assertions pass |
-| 12 | Markdown | Explain why MSE is common for regression and cross-entropy for classification | Correct conceptual distinction |
+| 1 | Markdown | Explain prediction, target, per-example loss and batch reduction | Distinguish loss from accuracy |
+| 2 | Code | Import NumPy and define regression arrays | Matching shape (2,) |
+| 3 | Code | Implement mean squared error as mean((y_true-y_pred)**2) | 2.5 |
+| 4 | Code | Change predictions to [1.5,2.5] | MSE becomes 0.25 |
+| 5 | Code | Define classification logits and labels above | Shapes (2,3) and (2,) |
+| 6 | Code | Implement stable row-wise log-sum-exp by subtracting row maximum | Finite for large logits |
+| 7 | Code | Implement CE from logits: mean(logsumexp(logits,axis=1)-logits[range(N),labels]) | Approximately 0.407606 |
+| 8 | Code | Implement stable softmax separately for probability inspection | Rows sum to 1 |
+| 9 | Code | Increase correct-class logits while holding other logits fixed | Cross-entropy decreases |
+| 10 | Code | Return per-example losses and mean loss | Mean matches reduction |
+| 11 | Code | Add shape, probability and finiteness checks | Assertions pass |
+| 12 | Markdown | Explain why stable CE is calculated from logits, not naive softmax then log | Numerical stability explained |
 
-### Required experiments
+Experiments: confidence versus cross-entropy; same argmax with different confidence; demonstrate overflow risk from naive exponentiation.
 
-- Plot or tabulate loss as predictions approach targets.
-- Change the correct-class logit while keeping other logits fixed.
-- Demonstrate why softmax should be stabilised numerically.
-- Explain the difference between accuracy and cross-entropy loss.
-
-### Completion criteria
-
-- Correctly implement MSE and multiclass cross-entropy.
-- Explain why loss is a training objective, not necessarily the business metric.
-- Avoid numerically unstable direct exponentiation.
+Completion: stable MSE and logits-based cross-entropy implemented and explained.
 
 ## Notebook 04 — derivatives_and_gradients.ipynb
 
-- Objective: understand how a scalar output changes when inputs/parameters change.
-- Prerequisites: functions, slopes, basic derivatives.
-- Resources: Karpathy Micrograd lecture chapters on single-input and multi-input derivatives; 3Blue1Brown gradient descent for visual intuition.
+- Target implementation time: 1 hour 15 minutes.
+- Objective: calculate analytical derivatives, partial derivatives and numerical approximations.
+- Framework: NumPy and Matplotlib.
+- Resources: Micrograd lecture chapters 00:08:08 and 00:14:12; 3Blue1Brown is optional visual intuition only.
 
-### Cell plan
+Fixed functions:
+- f(x)=x²+3x at x=2; derivative=7.
+- g(a,b)=a²+3ab+2b² at (1,2); partial derivatives 8 and 11.
 
-| Cell | Type | Purpose and implementation | Validation / expected result |
+| Cell | Type | Exact content and operation | Expected result / test |
 |---:|---|---|---|
-| 1 | Markdown | Define derivative as local sensitivity | State what variable changes and what remains fixed |
-| 2 | Code | Import NumPy and plotting library | Imports succeed |
-| 3 | Code | Define f(x)=x² and evaluate at selected points | Values match hand calculation |
-| 4 | Code | Implement analytical derivative for x² | f'(x)=2x |
-| 5 | Code | Implement forward finite difference | Approximation approaches analytical derivative as epsilon shrinks, within numerical limits |
-| 6 | Code | Implement central finite difference | Usually more accurate for a smooth function at a suitable epsilon |
-| 7 | Code | Compare analytical and numerical derivatives over several x values | Error is reported |
-| 8 | Code | Define a two-variable function | Inputs and partial derivatives are explicit |
-| 9 | Code | Approximate each partial derivative while holding the other input fixed | Results match analytical values within tolerance |
-| 10 | Code | Plot a one-dimensional function and tangent at a point | Visual slope matches derivative sign and magnitude |
-| 11 | Markdown | Explain gradient as the vector of partial derivatives | Distinguish derivative from gradient |
+| 1 | Markdown | Define derivative as local rate of change; define partial derivative and gradient | Explain what is held fixed |
+| 2 | Code | Import NumPy and Matplotlib | Imports succeed |
+| 3 | Code | Define f(x), evaluate f(2) | 10 |
+| 4 | Code | Define analytical derivative 2x+3 | f'(2)=7 |
+| 5 | Code | Implement forward finite difference | Close to 7 for suitable epsilon |
+| 6 | Code | Implement central finite difference | Close to 7 |
+| 7 | Code | Compare analytical/numerical estimates for eps 1e-1, 1e-3 and 1e-5 | Error table |
+| 8 | Code | Define g(a,b) | g(1,2)=15 |
+| 9 | Code | Implement central partial derivatives by perturbing one argument at a time | Values close to 8 and 11 |
+| 10 | Code | Plot f near x=2 and draw tangent with slope 7 | Tangent visually consistent |
+| 11 | Markdown | Explain derivative, partial derivative, gradient and finite-difference limitations | Correct distinction |
 
-### Required experiments
+Experiments: positive/negative/near-zero derivative; forward versus central difference; too-small epsilon and floating-point precision.
 
-- Compare finite differences for multiple epsilon values.
-- Show a positive, negative and near-zero derivative.
-- Change one variable at a time in a multivariable function.
-
-### Completion criteria
-
-- Derive a simple derivative manually.
-- Explain partial derivatives.
-- Implement a numerical approximation.
-- Recognise numerical precision limitations.
+Completion: analytical and numerical derivatives understood and implemented.
 
 ## Notebook 05 — backpropagation_from_scratch.ipynb
 
-- Objective: implement reverse-mode automatic differentiation for a small scalar computation graph and understand how it applies to a neuron.
-- Prerequisites: derivatives, chain rule, computational graph.
-- Main resource: Karpathy Micrograd lecture from manual backpropagation through MLP; inspect original Micrograd implementation after attempting the exercise.
+- Target implementation time: 2 hours 30 minutes.
+- Objective: implement a scalar-valued reverse-mode autodiff engine and verify gradients.
+- Framework: plain Python.
+- Resource: [Micrograd lecture](https://www.youtube.com/watch?v=VMj-3S1tku0), especially 00:19:09–01:27:05; inspect [Micrograd source](https://github.com/karpathy/micrograd) after attempting the exercise.
 
-### Cell plan
+Important: Micrograd's graph is scalar-valued. It decomposes neuron operations into scalar operations; this is not vectorised NumPy autodiff.
 
-| Cell | Type | Purpose and implementation | Validation / expected result |
+| Cell | Type | Exact content and operation | Expected result / test |
 |---:|---|---|---|
-| 1 | Markdown | Define computation graph, local gradient and chain rule | Explain why gradients flow from output to inputs |
-| 2 | Code | Import required Python utilities | Imports succeed |
-| 3 | Code | Create a Value class holding scalar data and gradient | Initial gradient is zero |
-| 4 | Code | Implement addition with local derivative propagation | Derivative of a+b with respect to each input is 1 |
-| 5 | Code | Implement multiplication with local derivatives | Derivatives are the other factor |
-| 6 | Code | Implement negation, subtraction and scalar power | Local derivatives are correct |
-| 7 | Code | Implement tanh or another differentiable activation | Forward value and local derivative agree with calculus |
-| 8 | Code | Store parent nodes and backward functions for each operation | Operation graph can be traversed |
-| 9 | Code | Implement topological ordering of the graph | Parents are processed before a node's backward contribution |
-| 10 | Code | Implement backward traversal from output with initial gradient 1 | Gradients reach leaf nodes |
-| 11 | Code | Add gradient accumulation for nodes reused in multiple expressions | Shared-node gradient is the sum of all paths |
-| 12 | Code | Test a compound expression with manually derived gradients | Analytical and automatic gradients agree |
-| 13 | Code | Compare automatic gradients with finite differences | Values agree within tolerance |
-| 14 | Code | Build a single neuron from Value objects | Gradients reach inputs, weights and bias |
-| 15 | Markdown | Record graph diagram and gradient explanation | Explain chain rule at each node |
+| 1 | Markdown | Draw graph for L=(a*b)+a; explain local and accumulated gradients | dL/da=b+1; dL/db=a |
+| 2 | Code | Create Value skeleton with data, grad, parents, op label and backward callback | grad initially 0 |
+| 3 | Code | Implement addition | Local derivative 1 to each input |
+| 4 | Code | Implement multiplication | Local derivative to each input is the other operand |
+| 5 | Code | Implement negation, subtraction and integer power | Match manually derived derivatives |
+| 6 | Code | Implement tanh with derivative 1-tanh(x)^2 | Analytical check |
+| 7 | Code | Implement ReLU; explicitly define derivative at zero | Positive, negative and zero tests |
+| 8 | Code | Store predecessor nodes and local backward callbacks | Forward pass builds graph |
+| 9 | Code | Implement topological sort with visited set | Parents appear before consumers |
+| 10 | Code | Implement backward(): output grad=1; traverse reverse topological order and call callbacks | Leaf gradients populated |
+| 11 | Code | Test a=2,b=3,L=a*b+a | L=8; dL/da=4; dL/db=2 |
+| 12 | Code | Test shared node x=2,L=x*x+x | dL/dx=5; catches overwrite bug |
+| 13 | Code | Implement central finite-difference checker | Autodiff and numerical gradients agree |
+| 14 | Code | Build a two-input neuron using Value objects and tanh | Gradients reach inputs, weights and bias |
+| 15 | Markdown | Explain one gradient path and shared-node accumulation | Learner traces reverse traversal |
 
-### Required experiments
+Experiments: reuse a node on two branches; deliberately overwrite gradients rather than accumulate; compare to finite differences.
 
-- Reuse the same Value in two branches and confirm gradients accumulate.
-- Compare automatic gradients to finite differences.
-- Change the activation and observe the gradient.
-- Deliberately omit gradient accumulation and show the failing test.
-
-### Completion criteria
-
-- Backward traversal works for the supported operations.
-- Reused nodes accumulate gradients correctly.
-- Numerical gradient check passes within a documented tolerance.
-- Learner can trace one parameter's gradient through the graph.
+Completion: supported operations pass manual and numerical gradient checks.
 
 ## Notebook 06 — training_a_neural_network.ipynb
 
-- Objective: train a small NumPy MLP using forward propagation, a suitable loss, manually computed backpropagation and gradient descent.
+- Target implementation time: 2 hours 30 minutes.
+- Objective: train a small NumPy MLP using explicit batched backpropagation.
+- Framework: NumPy.
 - Prerequisites: Notebooks 01–05.
-- Resource: Karpathy Micrograd lecture's MLP and optimisation chapters; course guide supplies the batch-oriented training exercise.
 
-### Cell plan
+**Fixed problem and architecture**
+- XOR: X=[[0,0],[0,1],[1,0],[1,1]], shape (4,2).
+- y=[[0],[1],[1],[0]], shape (4,1).
+- Exactly one hidden layer: 2 → 4 → 1.
+- Hidden activation tanh; output is logits.
+- Loss: BCE with logits.
+- RNG: default_rng(7); W1 normal(0,0.5), W2 normal(0,0.5), biases zero.
+- Learning rate 0.1; 10,000 full-batch updates.
 
-| Cell | Type | Purpose and implementation | Validation / expected result |
+**Required equations**
+
+Forward:
+- Z1=X@W1+b1
+- A1=tanh(Z1)
+- Z2=A1@W2+b2
+- P=sigmoid(Z2)
+
+Stable mean BCE-with-logits:
+- mean(max(Z2,0)-Z2*y+log1p(exp(-abs(Z2))))
+
+Backward, N=4:
+- dZ2=(P-y)/N
+- dW2=A1.T@dZ2
+- db2=sum(dZ2,axis=0,keepdims=True)
+- dA1=dZ2@W2.T (use pre-update W2)
+- dZ1=dA1*(1-A1**2)
+- dW1=X.T@dZ1
+- db1=sum(dZ1,axis=0,keepdims=True)
+
+Update parameters only after all gradients are computed.
+
+| Cell | Type | Exact content and operation | Expected result / test |
 |---:|---|---|---|
-| 1 | Markdown | State a small binary classification problem, such as XOR | Inputs and expected targets documented |
-| 2 | Code | Import NumPy and set seed | Reproducible setup |
-| 3 | Code | Define X and y with explicit shapes | X=(4,2), y=(4,1) |
-| 4 | Code | Initialise a 2-hidden-layer or one-hidden-layer MLP with small random weights | Shapes align; no extreme initial values |
-| 5 | Code | Implement forward pass and cache intermediate activations | Output shape=(4,1) |
-| 6 | Code | Implement sigmoid or logits-based binary cross-entropy with numerical stability | Loss finite |
-| 7 | Code | Derive and implement gradients for output layer | Gradient shapes match parameters |
-| 8 | Code | Backpropagate through activation and hidden layer | All parameter gradients have matching shapes |
-| 9 | Code | Implement one gradient-descent update | Parameters change in direction expected from gradients |
-| 10 | Code | Implement training loop with learning rate and epochs | Training loss trends down for a suitable setup |
-| 11 | Code | Record loss history and plot it | Plot generated |
-| 12 | Code | Evaluate predictions and accuracy on the tiny dataset | Report predictions and accuracy; avoid claiming generalisation from four samples |
-| 13 | Code | Add gradient/shape/finite-value assertions | Tests pass |
-| 14 | Markdown | Discuss learning rate, convergence and limitations | Explain overfitting and the tiny dataset limitation |
+| 1 | Markdown | State XOR, exact 2→4→1 architecture, tanh hidden, logits output and BCE objective | No ambiguity about layer count |
+| 2 | Code | Import NumPy; set RNG seed 7 | Reproducible |
+| 3 | Code | Define X and y exactly as above | Shapes (4,2),(4,1) |
+| 4 | Code | Initialise W1(2,4), b1(1,4), W2(4,1), b2(1,1) | Shapes asserted |
+| 5 | Code | Implement sigmoid | P shape (4,1), values in (0,1) |
+| 6 | Code | Implement forward() returning Z1,A1,Z2,P | Shapes (4,4),(4,4),(4,1),(4,1) |
+| 7 | Code | Implement stable BCE-with-logits formula above | Initial loss finite |
+| 8 | Code | Implement all gradient equations above | Gradient shapes match parameter shapes |
+| 9 | Code | Compare one selected analytic parameter gradient to central finite difference of mean loss | Error below documented tolerance |
+| 10 | Code | Apply one update at lr=0.1 after all gradients calculated | Parameters change |
+| 11 | Code | Train for 10,000 updates; record loss every 100 epochs | Loss decreases substantially |
+| 12 | Code | Run final forward; threshold P at 0.5 | Predictions [0,1,1,0]; loss below 0.01 for stated seed/config |
+| 13 | Code | Plot loss history | Labelled plot |
+| 14 | Code | Assert shapes, finite loss, expected predictions and loss threshold | Assertions pass |
+| 15 | Markdown | Explain chain from loss to output gradient to hidden gradient to updates | Learner derives each expression |
 
-### Required experiments
+Experiments: compare lr=0.01, 0.1 and 1.0 with fresh initialisation; compare two additional seeds; remove tanh and explain why a linear model cannot represent XOR.
 
-- Compare at least three learning rates.
-- Demonstrate a too-large learning rate.
-- Compare different random seeds.
-- Record loss and accuracy, and explain why accuracy alone is insufficient.
-
-### Completion criteria
-
-- Training loop updates all parameters.
-- Gradients match parameter shapes.
-- Loss is finite and generally decreases for the selected configuration.
-- Learner can explain each term in the update rule.
+Completion: explicit NumPy gradients; gradient check; XOR predictions; correct explanation of pre-update weights.
 
 ## Notebook 07 — pytorch_autograd.ipynb
 
-- Objective: reproduce a small network's forward and backward computations using PyTorch and compare with manual gradients.
-- Prerequisites: Notebooks 04–06.
-- Resource: official PyTorch Fundamentals of Autograd tutorial.
+- Target implementation time: 45 minutes.
+- Objective: compare PyTorch autograd with a known analytical gradient.
+- Framework: PyTorch.
+- Resource: [Official PyTorch autograd tutorial](https://docs.pytorch.org/tutorials/beginner/basics/autogradqs_tutorial.html).
 
-### Cell plan
+Fixed example:
+- x=[2,3], w=[0.5,-0.25], b=0.1
+- z=0.35; L=z²=0.1225
+- dL/dx=[0.35,-0.175], dL/dw=[1.4,2.1], dL/db=0.7
 
-| Cell | Type | Purpose and implementation | Validation / expected result |
+| Cell | Type | Exact content and operation | Expected result / test |
 |---:|---|---|---|
-| 1 | Markdown | Explain what autograd should automate | Distinguish model definition from gradient calculation |
-| 2 | Code | Import torch and record version/device | Version and available device displayed |
-| 3 | Code | Create tensors with requires_grad enabled | Gradient tracking is active |
-| 4 | Code | Implement a small forward computation | Output matches NumPy reference |
-| 5 | Code | Calculate loss | Scalar loss |
-| 6 | Code | Call backward | Gradients populated on leaf parameters |
-| 7 | Code | Compare PyTorch gradients with manual or finite-difference gradients | Values agree within tolerance |
-| 8 | Code | Zero gradients, perform a new forward/backward pass | No unintended accumulation across steps |
-| 9 | Code | Use torch.nn.Linear to represent the same affine layer | Output shape and parameter shapes correct |
-| 10 | Code | Use torch.optim.SGD for a single update | Parameters change |
-| 11 | Code | Run a short training loop | Loss behaviour consistent with NumPy experiment |
-| 12 | Markdown | Explain computation graph, requires_grad, backward and grad | Learner can describe what PyTorch automates |
+| 1 | Markdown | Explain that autograd tracks tensor operations and applies chain rule in backward | Distinguish graph creation from gradient retrieval |
+| 2 | Code | Import torch; print version and CPU/MPS availability | Environment visible |
+| 3 | Code | Create float64 x,w,b tensors with requires_grad=True | Leaf tensors track gradients |
+| 4 | Code | Calculate z=dot(x,w)+b and L=z**2 | z=0.35; L=0.1225 |
+| 5 | Code | Call L.backward() | Leaf gradients populated |
+| 6 | Code | Assert gradients against fixed analytical values | Exact values within tolerance |
+| 7 | Code | Clear gradients; run a second backward pass; compare accumulated versus reset gradients | Demonstrates accumulation |
+| 8 | Code | Create nn.Linear(2,1,bias=True) and inspect parameter shapes | Weight (1,2), bias (1,) |
+| 9 | Markdown | Explain requires_grad, grad_fn, backward and gradient reset | Learner can explain framework behaviour |
 
-### Required experiments
-
-- Compare manual and autograd gradients.
-- Demonstrate gradient accumulation if gradients are not cleared.
-- Inspect parameter shapes in nn.Linear.
-- Run on CPU first; MPS is optional and only used after checking availability.
-
-### Completion criteria
-
-- PyTorch outputs and gradients agree with the reference.
-- Learner can explain the purpose of requires_grad, backward and zero_grad.
-- No claim is made that PyTorch autograd and Micrograd are identical implementations.
+Completion: gradients match and autograd mechanics explained.
 
 ---
 
@@ -361,292 +352,270 @@ This is deliberately not advanced RAG. Do not add embeddings, vector databases, 
 
 ## Notebook 08 — bigram_language_model.ipynb
 
-- Objective: understand next-character prediction with a simple statistical bigram baseline.
-- Prerequisites: token IDs, probabilities, loss and train/validation split.
-- Resource: Karpathy's Makemore lecture; the course page describes its bigram character-level model, training, sampling and negative log likelihood.
+- Target implementation time: 1 hour.
+- Objective: build a statistical character bigram model and evaluate next-character prediction.
+- Framework: Python and NumPy.
+- Resource: [Karpathy Makemore lecture](https://www.youtube.com/watch?v=PaCmpygFfXo).
 
-### Cell plan
+Data handling:
+- Use a small documented sample corpus bundled in the notebook or repository.
+- Build a character vocabulary from the known corpus so validation characters have IDs.
+- Split text at a fixed character index.
+- Build train pairs only inside the train segment and validation pairs only inside the validation segment; never create a pair across the boundary.
 
-| Cell | Type | Purpose and implementation | Validation / expected result |
+| Cell | Type | Exact content and operation | Expected result / test |
 |---:|---|---|---|
-| 1 | Markdown | Explain next-character prediction | Define context token and target token |
-| 2 | Code | Load a small text corpus from a documented source or bundled sample | Text is non-empty |
-| 3 | Code | Build sorted character vocabulary and mappings | Encode/decode round trip works |
-| 4 | Code | Create input-target pairs for adjacent characters | Pair count is corpus length minus one |
-| 5 | Code | Count bigram transitions into a matrix | Matrix dimensions are vocabulary size squared |
-| 6 | Code | Convert counts to conditional probabilities with smoothing | Each row sums to 1 |
-| 7 | Code | Calculate negative log likelihood on held-out pairs | Loss finite |
-| 8 | Code | Sample next characters using conditional probabilities | Generated sequence uses known vocabulary |
-| 9 | Code | Compare sampling from a high-frequency row and low-frequency row | Distribution changes with context |
-| 10 | Code | Compare with a random/uniform baseline | Report loss difference |
-| 11 | Markdown | Explain limitations of a one-character context | No long-range context captured |
+| 1 | Markdown | Explain next-character prediction from exactly one previous character | Context length=1 |
+| 2 | Code | Load sample corpus; define fixed 80% split | Both segments non-empty |
+| 3 | Code | Build sorted character vocabulary and stoi/itos | Encode/decode round-trip |
+| 4 | Code | Create adjacent pairs separately within train and validation strings | No pair crosses split |
+| 5 | Code | Count train transitions in integer matrix (V,V) using np.add.at | Total count equals number of train pairs |
+| 6 | Code | Add Laplace smoothing alpha=1 and normalise each row | Every row sums to 1 |
+| 7 | Code | Calculate validation NLL as mean(-log(P[x_val,y_val])) | Finite |
+| 8 | Code | Calculate uniform-vocabulary baseline NLL | Equals log(V) |
+| 9 | Code | Sample next characters from one probability row using seeded RNG | IDs in vocabulary |
+| 10 | Code | Generate a short sequence from a starting character | Length and seed controlled |
+| 11 | Markdown | Explain one-character context limitation | Learner explains why longer context is needed |
 
-### Required experiments
+Experiments: alpha=0 versus alpha=1; train versus validation NLL; multiple start characters.
 
-- Compare smoothed and unsmoothed probabilities.
-- Compare training and validation loss.
-- Generate multiple samples and describe repetitive behaviour.
-
-### Completion criteria
-
-- Correctly maps characters to token IDs.
-- Builds a transition matrix with normalised probabilities.
-- Calculates held-out negative log likelihood.
-- Explains why a bigram model is not a Transformer.
+Completion: vocabulary, split, transition matrix and held-out NLL correct.
 
 ## Notebook 09 — tokenization_from_scratch.ipynb
 
-- Objective: build a simple character tokenizer and a minimal educational BPE trainer/encoder/decoder.
-- Prerequisites: Python strings, lists, dictionaries and integer sequences.
-- Primary resource: Karpathy's GPT Tokenizer lecture and minbpe repository.
+- Target implementation time: 1 hour 30 minutes.
+- Objective: implement character tokenisation and a minimal byte-level BPE trainer/encoder/decoder.
+- Framework: Python.
+- Resource: [Karpathy GPT Tokenizer lecture](https://www.youtube.com/watch?v=zduSFxRajkE): 14:56 Unicode, 18:15 UTF-8, 23:50 BPE walkthrough, 28:35 pair counts, 30:36 merges, 34:58 training loop, 42:47 decode, 48:21 encode. [minbpe](https://github.com/karpathy/minbpe) is inspect-after-attempt reference.
 
-### Cell plan
+Scope limitation: use UTF-8 bytes and BPE merges, but omit regex pre-tokenisation and production special-token handling. Merges may cross word boundaries; do not claim GPT-4/tiktoken compatibility.
 
-| Cell | Type | Purpose and implementation | Validation / expected result |
+| Cell | Type | Exact content and operation | Expected result / test |
 |---:|---|---|---|
-| 1 | Markdown | Explain vocabulary, token IDs, encode and decode | Define round-trip invariant |
-| 2 | Code | Import collections and required utilities | Imports succeed |
-| 3 | Code | Inspect characters, Unicode code points and UTF-8 bytes on sample text | Show that character and byte lengths can differ |
-| 4 | Code | Build character vocabulary | Unique characters map bijectively to IDs |
-| 5 | Code | Implement character encode/decode | Exact text round trip |
-| 6 | Code | Convert sample strings into UTF-8 byte sequences | Every value is in 0–255 |
-| 7 | Code | Implement a function counting adjacent token pairs | Known toy pair counts match hand calculation |
-| 8 | Code | Implement merging one selected pair | Only the selected adjacent pair is merged |
-| 9 | Code | Train a small BPE vocabulary by repeatedly selecting the most frequent pair | Merge table is recorded |
-| 10 | Code | Implement BPE encode using the learned merge order | Output IDs belong to learned vocabulary |
-| 11 | Code | Implement decode using token byte/string representations | Round trip restores original bytes/text |
-| 12 | Code | Compare character and BPE sequence lengths on sample corpus | Compression ratio reported |
-| 13 | Code | Add tests for empty input, repeated pairs and Unicode text | Expected edge cases pass |
-| 14 | Markdown | Explain why production tokenizers add pre-tokenisation rules and special-token handling | State limitations of simplified BPE |
+| 1 | Markdown | Define vocabulary, token IDs, encode/decode and BPE merge rank | Distinguish ID from token bytes |
+| 2 | Code | Import collections/counter utilities | Imports succeed |
+| 3 | Code | Compare Python characters, Unicode code points and UTF-8 bytes | Byte count may differ from character count |
+| 4 | Code | Build character stoi/itos and encode/decode functions | Exact round-trip |
+| 5 | Code | Encode a fixed toy corpus such as low low lower lowest into UTF-8 byte IDs 0–255 | All IDs in range |
+| 6 | Code | Count adjacent integer-token pairs | Hand-built pair-count test passes |
+| 7 | Code | Implement merge_pair scanning left-to-right and merging non-overlapping pair occurrences | Toy merge result exact |
+| 8 | Code | Train BPE: initialise byte vocabulary; count pairs; choose max frequency; tie-break lexicographically; merge all occurrences; store merge and token bytes; stop after target merges/no pairs | Deterministic merge list |
+| 9 | Code | Encode: bytes → apply learned merges in ascending merge-rank order → token IDs | All IDs exist |
+| 10 | Code | Decode IDs by concatenating stored byte sequences and UTF-8 decoding | Exact round-trip for valid UTF-8 |
+| 11 | Code | Compare sequence lengths before/after BPE | Compression ratio reported |
+| 12 | Code | Test empty text, repeated pairs, Unicode and invalid IDs | Tests pass or documented exception |
+| 13 | Markdown | Explain missing pre-tokenisation and special-token handling | Limitations clear |
 
-### Required experiments
+Experiments: two merge counts; prose/code/whitespace/non-English token counts; compare with minbpe after independent attempt.
 
-- Train with two different target vocabulary sizes.
-- Compare token counts for English, code, whitespace and non-English examples.
-- Demonstrate that BPE is a learned merge process, not simply splitting on spaces.
-- Compare the exercise with minbpe's implementation after the first attempt.
-
-### Completion criteria
-
-- Character encode/decode round-trips.
-- BPE merge loop is deterministic for fixed tie-breaking.
-- BPE encode/decode round-trips supported inputs.
-- Learner explains why a production tokenizer needs more than the minimal exercise.
+Completion: deterministic BPE, supported UTF-8 round-trip and limitations understood.
 
 ## Notebook 10 — token_embeddings.ipynb
 
-- Objective: map token IDs to learned vectors and represent positions.
-- Prerequisites: token IDs, matrix indexing and vector dimensions.
-- Resources: Karpathy GPT walkthrough and Illustrated Transformer input-embedding/positional sections.
+- Target implementation time: 45 minutes.
+- Objective: map token IDs to trainable vectors and add learned positional vectors.
+- Framework: PyTorch.
 
-### Cell plan
+Fixed dimensions: vocabulary V=12, batch B=2, sequence T=4, embedding C=8, token IDs shape (2,4).
 
-| Cell | Type | Purpose and implementation | Validation / expected result |
+| Cell | Type | Exact content and operation | Expected result / test |
 |---:|---|---|---|
-| 1 | Markdown | Explain discrete token IDs versus dense vector representations | State vocabulary size and embedding dimension |
-| 2 | Code | Create a small vocabulary and token ID sequence | IDs are in range |
-| 3 | Code | Create an embedding matrix with shape (vocab_size, embedding_dim) | Shape assertion passes |
-| 4 | Code | Perform embedding lookup using token IDs | Output shape=(sequence_length, embedding_dim) |
-| 5 | Code | Demonstrate that repeated IDs retrieve the same row before training | Exact equality |
-| 6 | Code | Create position IDs and positional embedding table | Position vectors have matching embedding dimension |
-| 7 | Code | Add token and positional embeddings | Combined shape unchanged |
-| 8 | Code | Show that changing token position changes the combined vector | Values differ when positions differ |
-| 9 | Code | Optional PyTorch nn.Embedding comparison | Output shape and lookup behaviour match |
-| 10 | Markdown | Explain initial random embeddings versus learned embeddings | Do not claim random vectors already encode semantic meaning |
+| 1 | Markdown | Explain discrete IDs versus vectors; random initial vectors have no guaranteed semantic meaning | No semantic claim about random values |
+| 2 | Code | Import torch and nn; set seed | Reproducible |
+| 3 | Code | Define token_ids shape (2,4), values 0–11 | Range assertion |
+| 4 | Code | Create nn.Embedding(12,8) | Weight shape (12,8) |
+| 5 | Code | Lookup token embeddings | Shape (2,4,8) |
+| 6 | Code | Show repeated ID retrieves same row before positions are added | Exact equality |
+| 7 | Code | Create nn.Embedding(8,8) for positions; position IDs 0–3 | Positional tensor (4,8) |
+| 8 | Code | Add token and position embeddings using broadcasting | Combined shape (2,4,8) |
+| 9 | Code | Add tiny next-token linear head and toy target; calculate CE and call backward | Embedding weights receive gradients |
+| 10 | Markdown | Explain which tensors are parameters and how training updates embeddings | Distinguish lookup from learning |
 
-### Required experiments
-
-- Change embedding dimension.
-- Change sequence length.
-- Compare token-only and token-plus-position representations.
-- Explain why embedding values are learned during model training.
-
-### Completion criteria
-
-- Correctly perform embedding lookup.
-- Track dimensions and sequence positions.
-- Distinguish embedding index from embedding vector.
+Completion: correct dimensions and explanation of trainable embeddings.
 
 ## Notebook 11 — attention_from_scratch.ipynb
 
-- Objective: implement causal scaled dot-product self-attention with explicit tensor shapes.
-- Prerequisites: matrix multiplication, softmax, embeddings and sequence/batch dimensions.
-- Main resources: Karpathy GPT walkthrough and Illustrated Transformer. The original Illustrated Transformer is encoder-decoder focused; the implementation here is causal decoder self-attention.
+- Target implementation time: 2 hours.
+- Objective: implement causal scaled dot-product self-attention with explicit batch/head dimensions.
+- Framework: NumPy.
+- Resources: [Karpathy GPT walkthrough](https://www.youtube.com/watch?v=kCc8FmEb1nY) and [Illustrated Transformer](https://jalammar.github.io/illustrated-transformer/). The latter explains the original encoder-decoder Transformer visually; this notebook implements causal decoder self-attention.
 
-### Shape convention
+Shape contract:
+- B=2, T=4, C=8, H=4.
+- X=(B,T,C)=(2,4,8)
+- Wq/Wk/Wv=(C,H)=(8,4)
+- Q/K/V=(B,T,H)=(2,4,4)
+- Scores/weights=(B,T,T)=(2,4,4)
+- Output=(B,T,H)=(2,4,4)
 
-Use batch B, sequence length T, channel/embedding width C, and head dimension H.
-
-### Cell plan
-
-| Cell | Type | Purpose and implementation | Validation / expected result |
+| Cell | Type | Exact content and operation | Expected result / test |
 |---:|---|---|---|
-| 1 | Markdown | Define self-attention and shape symbols B,T,C,H | Shape contract documented |
-| 2 | Code | Import NumPy or PyTorch and set seed | Reproducible setup |
-| 3 | Code | Create input X with shape (B,T,C) | Example B=2,T=4,C=8 |
-| 4 | Code | Initialise Wq, Wk, Wv with shape (C,H) | Projection dimensions align |
-| 5 | Code | Calculate Q=XWq, K=XWk and V=XWv | Each projected tensor is (B,T,H) |
-| 6 | Code | Calculate attention scores QK-transpose across sequence positions | Score shape=(B,T,T) |
-| 7 | Code | Scale scores by square root of H | Values remain finite |
-| 8 | Code | Create lower-triangular causal mask | Future positions are masked |
-| 9 | Code | Apply mask with negative infinity before softmax | Masked probabilities become zero |
-| 10 | Code | Apply softmax over key positions | Each unmasked query row sums to 1 |
-| 11 | Code | Multiply attention weights by V | Output shape=(B,T,H) |
-| 12 | Code | Add assertions that future-token attention weights are zero | Causal property passes |
-| 13 | Code | Inspect one example's attention weights | Rows show allowed context only |
-| 14 | Markdown | Explain Q, K and V using the actual tensor operation | Avoid unsupported anthropomorphic interpretations |
+| 1 | Markdown | Explain Q/K/V projections, score matrix and value aggregation; define B,T,C,H | Shape contract explicit |
+| 2 | Code | Import NumPy; set RNG seed | Reproducible |
+| 3 | Code | Create X from seeded normal distribution, shape (2,4,8) | Shape correct |
+| 4 | Code | Create Wq,Wk,Wv shape (8,4) | Projection shapes correct |
+| 5 | Code | Calculate Q=X@Wq, K=X@Wk, V=X@Wv | Each (2,4,4) |
+| 6 | Code | Calculate scores = Q @ K.transpose(0,2,1) | (2,4,4) |
+| 7 | Code | Scale scores by sqrt(H) | Shape unchanged |
+| 8 | Code | Create boolean upper-triangular mask with diagonal offset 1 | Shape (4,4) |
+| 9 | Code | Broadcast mask over batch; replace future scores with -inf | Future scores masked |
+| 10 | Code | Stable row softmax over last axis | Each row sums to 1; future weights zero |
+| 11 | Code | Calculate output=weights@V | (2,4,4) |
+| 12 | Code | Assert future weights zero and allowed rows sum to 1 | Causal and normalisation tests pass |
+| 13 | Code | Perturb only final input token and recompute | Outputs at earlier positions 0–2 unchanged within tolerance |
+| 14 | Markdown | Explain why causal masking is needed for next-token training | No-future-token constraint understood |
 
-### Required experiments
+Experiments: remove mask; change H; change T; compare batches.
 
-- Remove causal masking and show future positions can receive attention.
-- Change head dimension H and verify scaling.
-- Change sequence length T.
-- Confirm that attention is computed independently for each batch item.
-
-### Completion criteria
-
-- All tensor shapes are correct.
-- Softmax rows normalise.
-- Causal mask prevents future-position attention.
-- Learner can explain the weighted aggregation.
+Completion: shapes, stable softmax, mask and causal-invariance tests pass.
 
 ## Notebook 12 — transformer_block.ipynb
 
-- Objective: combine multi-head causal self-attention with feed-forward layers, residual connections and normalisation.
-- Prerequisites: Notebook 11 and tensor reshaping/transposition.
-- Resource: Karpathy GPT video chapters for multi-head attention, FFN, residuals and LayerNorm; Illustrated Transformer for visual reinforcement.
+- Target implementation time: 2 hours.
+- Objective: implement a small pre-LayerNorm decoder block with multi-head causal attention, residual connections and feed-forward network.
+- Framework: PyTorch.
+- Prerequisites: Notebook 11; tensor reshape/transpose.
 
-### Cell plan
+Fixed config:
+- B=2,T=4,C=32; heads=4; head_dim=8; FFN width=128.
+- Pre-LN structure: x = x + attention(LayerNorm(x)); then x = x + feed_forward(LayerNorm(x)).
+- No dropout in the first implementation, to keep tests deterministic.
 
-| Cell | Type | Purpose and implementation | Validation / expected result |
+| Cell | Type | Exact content and operation | Expected result / test |
 |---:|---|---|---|
-| 1 | Markdown | Draw a decoder block and define all dimensions | Flow and shapes documented |
-| 2 | Code | Import framework modules and define configuration | Small reproducible configuration |
-| 3 | Code | Implement one attention head using Notebook 11 logic | Output shape=(B,T,head_dim) |
-| 4 | Code | Implement multiple heads and concatenate outputs | Concatenated width equals configured embedding width |
-| 5 | Code | Apply output projection | Output shape=(B,T,C) |
-| 6 | Code | Implement a position-wise feed-forward network | Shape returns to C |
-| 7 | Code | Implement residual connections | Sequence shape preserved |
-| 8 | Code | Implement LayerNorm over embedding dimension | Normalised output shape preserved |
-| 9 | Code | Compose attention and FFN into a block | Input and output shapes match |
-| 10 | Code | Add causal-mask test through the block | No future-token information path through attention |
-| 11 | Code | Add parameter-count and shape reporting | Counts are finite and reproducible |
-| 12 | Markdown | Explain multi-head attention, residual path, normalisation and FFN roles | Learner can explain each component |
+| 1 | Markdown | Draw pre-LN decoder block and state dimensions | Norm order unambiguous |
+| 2 | Code | Import torch, nn and functional; set seed/config | head_dim=C/heads=8 |
+| 3 | Code | Create x shape (2,4,32) | Shape assertion |
+| 4 | Code | Implement QKV linear projection C→3C; reshape/permute to (B,heads,T,head_dim) | Q/K/V shape (2,4,4,8) |
+| 5 | Code | Calculate scaled scores Q@K.transpose(-2,-1)/sqrt(head_dim) | (2,4,4,4) |
+| 6 | Code | Apply upper-triangular causal mask before softmax | Future probabilities zero |
+| 7 | Code | Multiply weights by V; transpose/reshape to (B,T,C); apply output projection | (2,4,32) |
+| 8 | Code | Implement FFN Linear(32,128) → GELU → Linear(128,32) | (2,4,32) |
+| 9 | Code | Implement LayerNorm and pre-LN residual block | Input/output (2,4,32) |
+| 10 | Code | Run forward pass and assert finite output | No NaN/Inf |
+| 11 | Code | In eval mode, perturb final token input and compare earlier outputs | Earlier positions unchanged within tolerance |
+| 12 | Code | Report parameter count and named parameter shapes | Reproducible |
+| 13 | Markdown | Explain attention, FFN, residual and LayerNorm roles | Learner describes data flow |
 
-### Required experiments
+Experiments: one versus four heads; FFN width 2C versus 4C; optional pre-LN versus post-LN comparison.
 
-- Compare one head with multiple heads.
-- Remove residual connection in an experimental copy and observe optimisation implications; do not claim a universal outcome from a tiny test.
-- Compare pre-norm and post-norm only as an extension.
-- Change feed-forward hidden width and parameter count.
-
-### Completion criteria
-
-- Transformer block has the required subcomponents.
-- All dimensions align.
-- Causal property is preserved.
-- Learner can describe the data flow through the block.
+Completion: correct dimensions, causal property, residuals, LayerNorm and FFN.
 
 ## Notebook 13 — autoregressive_generation.ipynb
 
-- Objective: turn model logits into a sequence one token at a time.
-- Prerequisites: token vocabulary, next-token model output, softmax and causal context.
-- Resource: Karpathy GPT walkthrough generation section; Hugging Face generation documentation is supplementary when later using pretrained models.
+- Target implementation time: 1 hour.
+- Objective: turn next-token logits into sequences using greedy, temperature, top-k and top-p.
+- Framework: PyTorch for tensor operations; start with toy logits.
 
-### Cell plan
-
-| Cell | Type | Purpose and implementation | Validation / expected result |
+| Cell | Type | Exact content and operation | Expected result / test |
 |---:|---|---|---|
-| 1 | Markdown | Explain autoregressive loop and stopping criteria | State model input and next-token output |
-| 2 | Code | Create a deterministic toy vocabulary and logits | Shape=(vocab_size,) |
+| 1 | Markdown | Explain logits, probability distribution, decoding and stop conditions | Input/output of a generation step defined |
+| 2 | Code | Define toy logits for vocabulary size 5: [1.0,2.0,0.5,0.1,-1.0] | Shape (5,) |
 | 3 | Code | Implement stable softmax | Probabilities sum to 1 |
-| 4 | Code | Implement greedy decoding | Selects the maximum-logit token |
-| 5 | Code | Implement temperature scaling | Temperature changes distribution sharpness |
-| 6 | Code | Implement top-k filtering | Only up to k candidate tokens remain possible |
-| 7 | Code | Implement multinomial sampling with a seed | Reproducible sample for fixed seed |
-| 8 | Code | Implement the generation loop: context → logits → sampling → append | Sequence grows by one token each iteration |
-| 9 | Code | Add context-window cropping | Model input never exceeds configured block size |
-| 10 | Code | Add maximum token count and optional end-of-sequence stopping | Generation terminates |
-| 11 | Code | Compare greedy, temperature and top-k outputs | Differences are recorded, not judged on one sample |
-| 12 | Markdown | Explain why generation is sequential even though the model processes a context in parallel | Learner can distinguish training batch computation from generation loop |
+| 4 | Code | Implement greedy argmax | Token ID 1 |
+| 5 | Code | Implement temperature softmax(logits/T), rejecting T≤0 | Lower T sharpens distribution |
+| 6 | Code | Implement top-k by setting all but k largest logits to -inf before softmax | At most k nonzero probabilities |
+| 7 | Code | Implement top-p: sort probabilities; retain the smallest descending prefix whose cumulative mass reaches p; always retain the highest-probability token | Remaining probabilities renormalise to 1 |
+| 8 | Code | Implement seeded sampling with torch.multinomial | Reproducible with fixed generator |
+| 9 | Code | Implement generation loop accepting a model callable returning next-token logits | Appends one token each step |
+| 10 | Code | Crop context to model block size before every forward call; select final-position logits | Model input never exceeds block size |
+| 11 | Code | Stop at EOS or max_new_tokens | Termination correct |
+| 12 | Code | Compare greedy, temperature, top-k and top-p on fixed logits and multiple seeds | Differences recorded, not judged from one sample |
+| 13 | Markdown | Explain sequential generation versus parallel processing of positions during training | Distinction explained |
 
-### Required experiments
+Experiments: temperature 0.5/1.0/1.5; top-k 1/3/5; top-p 0.7/0.9; EOS/max token checks.
 
-- Temperature below 1, equal to 1 and above 1.
-- Greedy versus sampled generation.
-- Different top-k settings.
-- Verify maximum context and stopping behaviour.
-
-### Completion criteria
-
-- Generation loop is deterministic with fixed seed and toy logits.
-- Token IDs remain valid.
-- Context and stopping conditions are enforced.
-- Learner explains the role of logits and sampling.
+Completion: valid distributions; IDs in range; context and stopping rules enforced.
 
 ## Notebook 14 — tiny_gpt_end_to_end.ipynb
 
-- Objective: integrate tokenisation, data loading, decoder-only Transformer, loss, optimisation and autoregressive generation.
-- Prerequisites: Notebooks 08–13.
-- Main resource: Karpathy's "Let's build GPT" lecture and its associated educational notebook/repository.
-- Scope: a small character-level model on a small corpus, not a performant general-purpose LLM.
+- Target implementation time: 2 hours for guided integration; further training/experiments optional.
+- Objective: connect tokenisation, data batches, decoder-only Transformer, loss, optimisation and autoregressive generation.
+- Framework: PyTorch.
+- Resource: [Karpathy — Let's build GPT](https://www.youtube.com/watch?v=kCc8FmEb1nY). The author recommends earlier Makemore material for comfort with autoregressive language modelling and PyTorch tensors.
+- Scope: educational character-level GPT, not production LLM.
 
-### Cell plan
+Fixed small config:
+- Tiny Shakespeare text; record exact download URL and checksum.
+- Character vocabulary.
+- First 90% train, final 10% validation.
+- B=16, block_size=64, C=64, n_heads=4, n_layers=2, dropout=0.
+- First run: 300 training iterations to validate path; increase only if runtime allows.
+- MPS if available, otherwise CPU. Record device/time.
+- Reuse Notebook 12 attention/block components where practical.
 
-| Cell | Type | Purpose and implementation | Validation / expected result |
+| Cell | Type | Exact content and operation | Expected result / test |
 |---:|---|---|---|
-| 1 | Markdown | State scope, dataset provenance, compute assumptions and limitations | Learner understands this is educational scale |
-| 2 | Code | Import PyTorch, NumPy and utility libraries; set seeds and device | Device availability recorded |
-| 3 | Code | Load a small text corpus and inspect it | Text non-empty; source documented |
-| 4 | Code | Build character vocabulary and encode/decode helpers | Text round trip succeeds |
-| 5 | Code | Split token IDs into train and validation portions | No accidental overlap at split boundary |
-| 6 | Code | Create batch sampler for input-target windows | x and y shapes=(batch, block_size) |
-| 7 | Code | Implement and train a bigram baseline | Baseline train/validation loss recorded |
-| 8 | Code | Define token and positional embeddings | Input representation shape=(B,T,C) |
-| 9 | Code | Implement causal multi-head self-attention | Output shape=(B,T,C) |
-| 10 | Code | Implement Transformer block with FFN, residuals and normalisation | Input/output shape preserved |
-| 11 | Code | Stack a small number of blocks and define language-model head | Logits shape=(B,T,vocab_size) |
-| 12 | Code | Implement cross-entropy loss over flattened batch/time dimensions | Loss finite |
-| 13 | Code | Add evaluation function using no-gradient context | Train and validation loss recorded |
-| 14 | Code | Implement optimiser and training loop | Training loss trends down for suitable settings |
-| 15 | Code | Compare Transformer against bigram baseline | Same dataset and split; compare validation loss |
-| 16 | Code | Implement autoregressive generation using learned model | Generated text uses vocabulary |
-| 17 | Code | Save minimal model configuration and weights | Reload reproduces logits within tolerance |
-| 18 | Markdown | Explain model limitations, compute used, observed quality and next learning questions | Results are reproducible and honestly described |
+| 1 | Markdown | State scope, data provenance, config and compute limits | No general-purpose model claim |
+| 2 | Code | Import torch/NumPy/urllib/pathlib; set seeds; detect device | Device recorded |
+| 3 | Code | Download/load Tiny Shakespeare; record URL, file size and checksum | Non-empty text with provenance |
+| 4 | Code | Build character vocabulary and encode/decode | Exact round-trip |
+| 5 | Code | Split encoded tokens at 90% boundary | Train/validation segments disjoint by index |
+| 6 | Code | Implement batch sampler with random start positions; x is block, y is next-token-shifted block | x,y shapes (B,T) |
+| 7 | Code | Define bigram baseline and evaluate train/validation loss | Baseline finite |
+| 8 | Code | Define token and positional embeddings, sum them | (16,64,64) |
+| 9 | Code | Implement language-model head using causal multi-head attention blocks from Notebook 12 | Logits (B,T,V) |
+| 10 | Code | Implement cross-entropy over logits.reshape(B*T,V) and targets.reshape(B*T) | Scalar finite loss |
+| 11 | Code | Implement estimate_loss using eval mode and no_grad over fixed batches | Train/validation estimates |
+| 12 | Code | Run forward/backward; inspect one parameter gradient | Gradient exists and is finite |
+| 13 | Code | Train with AdamW or Adam at a declared learning rate; log periodic losses | Training loop runs |
+| 14 | Code | Generate characters from a short prompt using Notebook 13 generation logic | Output contains vocabulary characters |
+| 15 | Code | Save state_dict/config; reload same architecture | Reloaded logits match within tolerance |
+| 16 | Markdown | Compare bigram baseline and GPT validation loss; describe generation and limitations | No invented quality claim |
 
-### Required experiments
+Experiments: context length; one versus two blocks; baseline versus Transformer on same split; training duration; record runtime/device.
 
-- Change context length.
-- Change embedding dimension or number of heads.
-- Compare bigram baseline and Transformer on the same held-out split.
-- Change training steps and inspect train/validation loss.
-- Generate several samples from fixed prompts.
-- Record runtime and device used.
-
-### Completion criteria
-
-- Notebook runs from clean kernel on the declared environment.
-- Data split, training and evaluation are reproducible.
-- Model outputs have correct shapes.
-- Loss and generation execute.
-- Learner can explain the end-to-end path from characters to next-character probabilities.
-- Limitations and compute costs are documented.
+Completion: clean-kernel run; provenance and split recorded; shapes correct; training and generation work; save/load consistency; learner explains full text-to-token-to-logit-to-generation path.
 
 ---
 
-# Module 1 final review questions
+## 4. Workload and schedule check
 
-Before marking Module 1 approved, review these questions:
+The previous guide listed 14 notebook outlines without credible time estimates. This is the revised target, not a guaranteed runtime.
 
-1. Does the concept order feel coherent and sufficiently deep for your background?
-2. Is the balance between manual NumPy implementation and PyTorch appropriate?
-3. Is the character-level tiny GPT a sufficient first model, or should we include a subword-token GPT as an extension?
-4. Is the two-week workload realistic given that Day 1 also starts the Knowledge Assistant?
-5. Are any exercises redundant or missing?
+| Work item | Practical target |
+|---|---:|
+| Notebook 01 | 0.75 h |
+| Notebook 02 | 1.00 h |
+| Notebook 03 | 1.25 h |
+| Notebook 04 | 1.25 h |
+| Notebook 05 | 2.00 h |
+| Notebook 06 | 2.00 h |
+| Notebook 07 | 0.75 h |
+| Notebook 08 | 1.00 h |
+| Notebook 09 | 1.50 h |
+| Notebook 10 | 0.75 h |
+| Notebook 11 | 2.00 h |
+| Notebook 12 | 2.00 h |
+| Notebook 13 | 1.00 h |
+| Notebook 14 | 2.00 h |
+| Day 1 Knowledge Assistant | 2.00 h |
+| Review/debugging/progress notes | 2.75 h |
+| **Total practical target** | **24.00 h** |
 
-## Provenance and validation state
+The remaining 16 hours are theory and resource study, preserving the agreed 40% theory / 60% implementation split.
 
-- Resource descriptions and source mappings are based on the linked upstream pages and lecture descriptions listed in resources.md.
-- The cell plans and acceptance criteria are original course specifications.
-- The notebooks themselves have not yet been created and executed as a complete module.
-- Exact dependency versions, notebook outputs and runtime claims remain pending execution validation.
+Week 1 target: 8 hours theory; Notebooks 01–07 (9.75 hours); first 1 hour of capstone; 1.25 hours review/debugging = 20 hours.
+
+Week 2 target: 8 hours theory; Notebooks 08–14 (10.25 hours); remaining 1 hour of capstone; 0.75 hour review/debugging = 20 hours.
+
+If a prerequisite takes longer, do not skip it to meet the calendar. Record actual time and adjust the plan.
+
+## 5. Module 1 approval gate
+
+- [ ] Concept sequence approved.
+- [ ] Resource mapping reviewed; theory, visual intuition and implementation are distinguished.
+- [ ] Inputs, outputs, tensor shapes and equations reviewed.
+- [ ] Every notebook cell specification is actionable.
+- [ ] XOR configuration and gradients are unambiguous.
+- [ ] Causal-attention and Transformer tests are specified.
+- [ ] Workload reviewed.
+- [ ] Learner approves the module.
+
+## 6. Validation and provenance
+
+- Micrograd, GPT Tokenizer and GPT lecture chapter data should be checked against published YouTube chapter descriptions; see resources.md.
+- PyTorch autograd semantics are based on official PyTorch documentation.
+- Cell specifications and exercises are original course-authored guidance.
+- The XOR equations and stated seed/configuration were sanity-checked with NumPy; the Jupyter notebook itself has not yet been generated or run.
+- All other notebook specifications remain unexecuted until their notebook files are created and run from a clean kernel.
