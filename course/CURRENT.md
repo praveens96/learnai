@@ -10,7 +10,7 @@ Repository quality correction and Module 1 design review.
 
 - Overall programme: 30 weeks, 10 modules.
 - Repository duplicate-path issue: corrected; the accidental course/modules/modules directory is removed.
-- Module 1: concept sequence, resource map and corrected implementation guide for notebooks 01–14 are committed as drafts; awaiting learner review and approval.
+- Module 1: concept sequence, resource map and corrected implementation guide for notebooks 01–14 are committed as drafts; remaining specifications now include pinned sample data, a specific XOR gradient-check target, explicit EOS-optional generation, canonical Transformer helper-file reuse and a consistent experiments/ directory layout. Awaiting learner review and approval.
 - Module 1 notebooks: not yet generated or executed as a complete module.
 - Modules 2–10: roadmap and module overview pages committed; detailed concept/resource/implementation documents pending.
 - Learning execution: not started.
@@ -62,4 +62,4 @@ First assignment:
 
 ## Last updated
 
-2026-12-25 — repository duplicates removed and Module 1 implementation guide corrected; awaiting learner review.
+2026-12-25 — duplicate paths removed; Module 1 implementation guide refined and path/data/algorithm details tightened; awaiting learner review.
