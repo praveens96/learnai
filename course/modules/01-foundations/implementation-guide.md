@@ -540,7 +540,8 @@ Fixed small config:
 - Character vocabulary.
 - First 90% train, final 10% validation.
 - B=16, block_size=64, C=64, n_heads=4, n_layers=2, dropout=0.
-- First run: 300 training iterations to validate path; increase only if runtime allows.
+- Optimiser: AdamW with learning_rate=3e-4; max_iters=300; eval_interval=100; eval_iters=10; batch_size=16; block_size=64.
+- First run: 300 training iterations to validate the path; increase only if runtime allows.
 - MPS if available, otherwise CPU. Record device/time.
 - Reuse Notebook 12 attention/block components where practical.
 
@@ -558,7 +559,7 @@ Fixed small config:
 | 10 | Code | Implement cross-entropy over logits.reshape(B*T,V) and targets.reshape(B*T) | Scalar finite loss |
 | 11 | Code | Implement estimate_loss using eval mode and no_grad over fixed batches | Train/validation estimates |
 | 12 | Code | Run forward/backward; inspect one parameter gradient | Gradient exists and is finite |
-| 13 | Code | Train with AdamW or Adam at a declared learning rate; log periodic losses | Training loop runs |
+| 13 | Code | Train with AdamW at learning_rate=3e-4 for max_iters=300; evaluate every 100 steps using 10 batches; log periodic train/validation losses | Training loop runs and loss values are finite |
 | 14 | Code | Generate characters from a short prompt using Notebook 13 generation logic | Output contains vocabulary characters |
 | 15 | Code | Save state_dict/config; reload same architecture | Reloaded logits match within tolerance |
 | 16 | Markdown | Compare bigram baseline and GPT validation loss; describe generation and limitations | No invented quality claim |
