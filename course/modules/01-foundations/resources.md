@@ -1,69 +1,75 @@
 # Module 1 — Resource-to-Concept Map
 
-Status: Resource candidates checked against their public source pages on 2026-12-25. This is not module approval; individual sections still need to be followed during study and implementation.
+Status: Source pages and mapped chapters checked on 2026-12-25. This is still a draft for learner review; it is not module approval.
 
-## How to read this page
+## How to use this page
 
 Resource types:
-- **Implementation walkthrough:** the author builds code during the lesson or provides runnable notebooks.
-- **Theory / explanation:** explains mechanisms; does not necessarily teach our exact implementation.
-- **Visual intuition:** builds conceptual understanding through visual explanation.
-- **Official documentation:** authoritative reference for framework behaviour and APIs.
-- **Source-code reference:** useful for inspection after attempting an independent implementation.
+- **Implementation walkthrough:** author writes code or links runnable notebooks.
+- **Theory/explanation:** explains concepts; does not necessarily teach our exact implementation.
+- **Visual intuition:** supports conceptual understanding through diagrams or animation.
+- **Official documentation:** authoritative framework/API reference.
+- **Source-code reference:** inspect after attempting the independent implementation.
+- **Dataset:** data used in a reproducible experiment.
 
-Every coding assignment also has a course-authored implementation specification in [implementation-guide.md](implementation-guide.md). A conceptual resource is never treated as a substitute for those instructions.
+Every coding assignment also has a course-authored specification in [implementation-guide.md](implementation-guide.md). A theory resource is never presented as a substitute for the implementation guide.
 
-## Ordered resource map
+## Ordered resource-to-concept map
 
-| Learning order | Resource and type | Concepts it supports | Exact focus | What it does not replace |
+| Order | Resource and type | Concepts mapped | Relevant sections / chapters | What it does not replace |
 |---:|---|---|---|---|
-| 1 | [Karpathy — Zero to Hero](https://karpathy.ai/zero-to-hero.html) — course index and guided coding lectures | Neurons, backpropagation, language modelling, MLPs, gradients and GPT | Follow the Micrograd lecture first, then Makemore, then the GPT lecture only after the prerequisites | Our explicit NumPy notebook steps and acceptance tests |
-| 2 | [Micrograd lecture](https://www.youtube.com/watch?v=VMj-3S1tku0) — implementation walkthrough | Derivatives, computational graphs, neuron, backpropagation, MLP, loss and optimisation | Chapters: 00:08:08 single-variable derivative; 00:14:12 multi-input derivative; 00:19:09 Value object; 00:32:10 manual backprop; 00:52:52 neuron; 01:09:02 backward operations; 01:17:32 whole graph; 01:39:31 PyTorch comparison; 01:43:55 MLP; 01:51:04 loss; 02:01:12 gradient descent | It uses a scalar autograd engine and its own teaching sequence; it is not the same as our vectorised NumPy notebooks |
-| 3 | [Micrograd repository](https://github.com/karpathy/micrograd) — source-code reference | Value object, local derivatives, backward graph, MLP abstraction | Inspect after trying Notebook 05; compare operation functions and the demo notebook | Do not copy the repository wholesale as the assignment solution |
-| 4 | [3Blue1Brown — Gradient Descent](https://www.3blue1brown.com/lessons/gradient-descent/) — visual intuition | Cost landscape and iterative parameter optimisation | Use after derivatives and before/alongside Notebook 06 | It does not teach how to implement Notebook 01 or a NumPy neuron |
-| 5 | [PyTorch — Fundamentals of Autograd](https://docs.pytorch.org/tutorials/beginner/introyt/autogradyt_tutorial.html) — official tutorial | Tensors, autograd, dynamic computation graph, backward pass and training | Read Introduction, Tensors, Autograd, Building Models and Training Models after manual backprop | Does not replace manual derivative or backpropagation exercises |
-| 6 | [Makemore lecture](https://www.youtube.com/watch?v=PaCmpygFfXo) — implementation walkthrough | Bigram character language model, tensors, training, sampling and negative log likelihood | Follow after Week 1; use the lecture's bigram baseline before moving to attention | Does not cover BPE tokenisation or modern Transformer architecture |
-| 7 | [Zero to Hero lecture notebooks](https://github.com/karpathy/nn-zero-to-hero/tree/master/lectures) — runnable examples | Original course code for Micrograd and Makemore | Inspect the notebook associated with the current lecture; run it separately from our course notebooks | Not a substitute for completing our exercises independently |
-| 8 | [Karpathy — GPT Tokenizer](https://www.youtube.com/watch?v=zduSFxRajkE) — implementation walkthrough | Unicode, byte encoding, BPE, vocabulary, encode/decode and special tokens | Chapters: 14:56 Unicode code points; 18:15 byte encodings; 23:50 BPE walkthrough; 27:02 implementation starts; 28:35 pair counts; 30:36 pair merge; 34:58 training loop; 42:47 decoding; 48:21 encoding; 57:36 regex pre-tokenisation; 01:18:15 special tokens; 01:25:28 minbpe exercise | We implement a deliberately smaller BPE exercise; production tokenizer parity is not an expected outcome |
-| 9 | [minbpe repository](https://github.com/karpathy/minbpe) — source-code reference and exercise | Minimal BPE implementation, training and encoding/decoding | Review the README, lecture.md, exercise.md and implementation after attempting Notebook 09 | Do not start by copying the complete production-like implementation |
-| 10 | [The Illustrated Transformer](https://jalammar.github.io/illustrated-transformer/) — visual explanation | Embeddings, positional encoding, encoder/decoder, attention and multi-head attention | Read the input embedding, positional encoding, encoder, decoder and attention sections | It explains the original encoder-decoder Transformer; our GPT implementation is decoder-only and causal |
-| 11 | [Karpathy — Let's build GPT](https://www.youtube.com/watch?v=kCc8FmEb1nY) — implementation walkthrough | Bigram baseline, data loader, self-attention, masking, multi-head attention, FFN, residuals, LayerNorm and generation | Chapters: 00:07:52 data; 00:09:28 tokenisation and split; 00:14:27 data loader; 00:22:11 bigram baseline; 00:42:13 attention intuition; 00:47:11 matrix attention; 00:54:42 softmax; 01:00:18 positional encoding; 01:02:00 self-attention; 01:16:56 scaling; 01:21:59 multi-head; 01:24:25 FFN; 01:26:48 residuals; 01:32:51 LayerNorm; 01:42:39 encoder versus decoder | The lecture assumes earlier tensor and language-modelling familiarity; do not use it as the first introduction to all concepts |
-| 12 | [Hugging Face LLM Course](https://huggingface.co/learn/llm-course/) — structured supplementary course | Tokenizers, Transformers library, models and practical ecosystem | Use selected early chapters after first-principles exercises to map concepts to library APIs | Supplementary; not the core manual implementation sequence |
+| 1 | [Karpathy — Zero to Hero](https://karpathy.ai/zero-to-hero.html) — course index | Overall progression from neural network fundamentals to language models and GPT | Use as the series index; follow Micrograd → Makemore → GPT in that order | Does not supply our exact course schedule or all 14 assignment specifications |
+| 2 | [Micrograd lecture](https://www.youtube.com/watch?v=VMj-3S1tku0) — implementation walkthrough | Derivatives, computation graphs, neuron, backpropagation, MLP, loss and manual gradient descent | 00:08:08 single-variable derivative; 00:14:12 multi-input derivative; 00:19:09 Value object; 00:32:10 manual backprop example; 00:52:52 neuron; 01:09:02 backward functions; 01:17:32 whole expression graph; 01:22:28 shared-node backprop bug; 01:27:05 tanh/more ops; 01:39:31 PyTorch comparison; 01:43:55 MLP; 01:51:04 dataset/loss; 01:57:56 parameter collection; 02:01:12 manual gradient descent | Scalar-valued engine; not the same implementation as our vectorised NumPy notebooks |
+| 3 | [Micrograd repository](https://github.com/karpathy/micrograd) — source-code reference | Scalar reverse-mode autodiff, operation callbacks, graph traversal and small neural-network abstractions | Read README; inspect engine.py and nn.py; run demo.ipynb after attempting Notebook 05 | Do not copy it wholesale as the assignment; its graph is scalar-valued |
+| 4 | [3Blue1Brown — Gradient Descent](https://www.3blue1brown.com/lessons/gradient-descent/) — visual intuition | Loss landscape, parameter changes and iterative optimisation | Use after Notebook 04 and before/alongside Notebook 06 | Not a Python coding tutorial; does not teach how to build Notebook 01 |
+| 5 | [PyTorch — Automatic Differentiation with torch.autograd](https://docs.pytorch.org/tutorials/beginner/basics/autogradqs_tutorial.html) — official tutorial | requires_grad, computation graph, grad_fn, backward, leaf gradients and gradient accumulation | Read tensors/functions/computational graph, computing gradients, disabling gradient tracking and graph notes | Does not replace manual derivative/backpropagation work |
+| 6 | [Makemore — language modelling lecture](https://www.youtube.com/watch?v=PaCmpygFfXo) — implementation walkthrough | Character bigram counting, conditional probabilities, sampling, NLL, smoothing, neural bigram model and PyTorch training | 00:03:03 dataset; 00:06:24 bigram exploration; 00:09:24 dictionary counts; 00:12:45 2D tensor counts; 00:24:02 sampling; 00:36:17 vectorised normalisation; 00:50:14 NLL; 01:00:50 smoothing; 01:02:57 neural approach; 01:05:26 dataset for neural net; 01:13:53 linear layer; 01:18:46 softmax; 01:35:49 vectorised loss; 01:38:36 backward/update; 01:54:31 neural sampling | The lecture uses its own dataset and PyTorch; our Notebook 08 is a smaller NumPy statistical baseline |
+| 7 | [Zero to Hero lecture notebooks](https://github.com/karpathy/nn-zero-to-hero/tree/master/lectures) — runnable source examples | Original notebooks accompanying neural-network and language-modelling lectures | Open the notebook associated with the current video after attempting the corresponding course exercise | Not a substitute for completing our exercises independently |
+| 8 | [Karpathy — Let's build the GPT Tokenizer](https://www.youtube.com/watch?v=zduSFxRajkE) — implementation walkthrough | Unicode, UTF-8 bytes, BPE pair counting/merging, training, encode/decode, pre-tokenisation and special tokens | 14:56 Unicode code points; 18:15 byte encodings; 23:50 BPE walkthrough; 27:02 implementation starts; 28:35 pair counting; 30:36 pair merge; 34:58 BPE training loop; 42:47 decoding; 48:21 encoding; 57:36 regex pre-tokenisation; 01:18:26 special tokens; 01:25:28 minbpe exercise | Our notebook implements a simplified byte-level BPE without production regex pre-tokenisation or special-token handling |
+| 9 | [minbpe repository](https://github.com/karpathy/minbpe) — source-code reference/exercise | Minimal BPE trainer, encoder, decoder and tokenizer variants | Review README and exercise/lecture notes after Notebook 09 attempt | Do not start by copying the full implementation; our exercise intentionally implements a smaller subset |
+| 10 | [The Illustrated Transformer](https://jalammar.github.io/illustrated-transformer/) — visual explanation | Embeddings, positional encoding, attention, multi-head attention, encoder/decoder structure | Read input embeddings, positional encoding, encoder, decoder and self-attention portions | Explains the original encoder-decoder Transformer; our GPT implementation is decoder-only and causal |
+| 11 | [Karpathy — Let's build GPT](https://www.youtube.com/watch?v=kCc8FmEb1nY) — implementation walkthrough | Data loader, bigram baseline, attention, causal masking, positional encoding, multi-head attention, FFN, residuals, LayerNorm and generation | 00:07:52 data; 00:09:28 tokenisation/split; 00:14:27 data loader; 00:22:11 bigram baseline; 00:42:13 averaging past context; 00:47:11 weighted aggregation; 00:51:54 matrix attention; 00:54:42 softmax; 01:00:18 positional encoding; 01:02:00 self-attention; 01:16:56 scaling; 01:21:59 multi-head; 01:24:25 FFN; 01:26:48 residuals; 01:32:51 LayerNorm; 01:37:49 scaling/dropout; 01:42:39 encoder versus decoder; 01:46:22 nanoGPT walkthrough | The lecture assumes comfort with autoregressive language modelling, tensors and PyTorch nn; it is not the first introduction to these prerequisites |
+| 12 | [Tiny Shakespeare dataset](https://github.com/karpathy/char-rnn/blob/master/data/tinyshakespeare/input.txt) — dataset | Character-level corpus for Notebook 14 | Use raw file at https://raw.githubusercontent.com/karpathy/char-rnn/master/data/tinyshakespeare/input.txt; record checksum and split locally | Dataset, not a tutorial; cite its source and record preprocessing |
+| 13 | [Hugging Face LLM Course](https://huggingface.co/learn/llm-course/) — supplementary structured course | Practical tokenizer/Transformers ecosystem and model usage | Use selected tokenizer and Transformers chapters after the first-principles notebooks | Supplementary reference; not the manual implementation sequence |
 
-## Resource verification notes
+## Learning sequence using these resources
 
-### Checked source facts
+1. Start with the Micrograd lecture's derivative and neuron sections; complete Notebook 01 using this repository's implementation guide.
+2. Continue through the MLP and loss portions; complete Notebooks 02–04.
+3. Build the scalar autodiff engine in Notebook 05; only then inspect Micrograd's source.
+4. Use 3Blue1Brown for intuition on optimisation; complete NumPy training in Notebook 06.
+5. Use the official PyTorch autograd tutorial in Notebook 07 after manual gradients.
+6. Learn a bigram statistical model from Makemore before moving to Transformers; complete Notebook 08.
+7. Study the tokenizer video and minbpe exercise for BPE; complete Notebook 09.
+8. Learn embeddings and positional information before attention; complete Notebook 10.
+9. Use Illustrated Transformer for visual orientation, then the causal attention chapters of Let's build GPT for decoder-specific details; complete Notebooks 11–12.
+10. Use the generation and integration portions of Let's build GPT for Notebooks 13–14.
 
-- Karpathy's course page identifies Zero to Hero as a code-building course and lists Micrograd, Makemore and later language-model lessons in sequence.
-- The Micrograd video description includes chapter markers for derivatives, a neuron, backward operations, MLP, loss and manual gradient descent.
-- The PyTorch Autograd tutorial describes dynamic computation graphs and gradient computation.
-- The tokenizer video description contains chapters for BPE pair counting, merging, encoding and decoding.
-- The Illustrated Transformer describes the original encoder-decoder Transformer and explicitly presents its components visually.
-- The GPT lecture description and chapter list cover data loading, bigram baseline, self-attention, causal masking, multi-head attention, feed-forward layers, residual connections, LayerNorm and generation.
+## Important mapping decisions
 
-### Mapping decisions
-
-- Micrograd is the main coding walkthrough for the neuron/backpropagation concepts. Our Notebook 01 is a simpler NumPy forward-only exercise, so the course guide supplies the actual steps.
-- 3Blue1Brown is only a visual companion for gradient descent. It is not linked as the implementation source for the neuron.
-- The Illustrated Transformer is used for intuition. The causal decoder-specific implementation is taught through the GPT walkthrough and Notebook 11.
-- The tokenizer lecture and minbpe source are used for BPE. The assignment intentionally implements a smaller educational version.
-- PyTorch Autograd comes after manual differentiation so the framework is understood as an abstraction over gradient computation.
+- Micrograd is a coding walkthrough for a scalar neuron and reverse-mode autodiff. It is not a NumPy implementation of our first notebook.
+- 3Blue1Brown is only a visual-intuition companion for gradient descent. It must not be listed as the implementation resource for a neuron.
+- Makemore introduces bigram language modelling and then a neural version; our Notebook 08 is a deliberately smaller statistical model.
+- The tokenizer assignment is byte-level BPE without regex pre-tokenisation; do not claim equivalence to tiktoken or minbpe.
+- The Illustrated Transformer shows the original encoder-decoder design. The GPT implementation uses decoder-only causal self-attention.
+- Notebook 14 uses the Tiny Shakespeare text file; it is a small educational corpus, not a general language-model training dataset.
 
 ## Verification status
 
-| Resource | Source page checked | Relevant content checked | Status |
+| Resource | Source checked | Relevant content checked | Status |
 |---|---|---|---|
-| Karpathy Zero to Hero | Yes | Course sequence and descriptions | Verified for course scope |
-| Micrograd lecture | Yes | Video description and chapter list | Verified for mapped topics |
-| Micrograd repository | Yes | Repository description and files | Verified as source reference |
-| 3Blue1Brown Gradient Descent | Yes | Lesson purpose and content | Verified as visual intuition |
-| PyTorch Autograd | Yes | Official tutorial sections and explanation | Verified for mapped topics |
-| Makemore lecture | Course page | Course-page description; individual chapter details not listed here | Partially verified |
-| Zero to Hero notebooks | Repository page | Repository states that lecture notebooks are provided | Verified as notebook collection |
-| GPT Tokenizer lecture | Yes | Video description and chapter list | Verified for mapped topics |
-| minbpe repository | Yes | Repository description, exercise and lecture files | Verified as implementation reference |
-| Illustrated Transformer | Yes | Article sections and encoder-decoder scope | Verified for visual explanation |
-| Let's build GPT | Yes | Video description and chapter list | Verified for mapped topics |
-| Hugging Face LLM Course | Yes | Course landing page | Partially verified for specific chapter mapping |
+| Karpathy Zero to Hero | Yes | Course overview and lecture ordering | Verified for course scope |
+| Micrograd lecture | Yes | Published chapter list | Verified for mapped chapters |
+| Micrograd repository | Yes | README, demo and scalar-value description | Verified as source reference |
+| 3Blue1Brown Gradient Descent | Yes | Lesson purpose | Verified as visual intuition |
+| PyTorch Autograd | Yes | Official tutorial explains graph, gradients and accumulation | Verified for mapped concepts |
+| Makemore lecture | Yes | Published chapter list and description | Verified for mapped chapters |
+| Zero to Hero lecture notebooks | Yes | Repository notebook collection | Verified as notebook source |
+| GPT Tokenizer lecture | Yes | Published chapter list | Verified for mapped chapters |
+| minbpe repository | Yes | Repository purpose and exercise reference | Verified as source reference |
+| Illustrated Transformer | Yes | Article scope and original Transformer architecture | Verified for visual explanation |
+| Let's build GPT | Yes | Published chapter list and prerequisite note | Verified for mapped chapters |
+| Tiny Shakespeare dataset | Yes | Dataset file exists in Karpathy's public repository | Verified as dataset source |
+| Hugging Face LLM Course | Yes | Course landing page | Partially verified for individual chapter mapping |
 
-Last checked: 2026-12-25. Recheck version-sensitive library documentation when implementing. This table records source inspection, not proof that every learner exercise has been run.
+Last checked: 2026-12-25. Recheck version-sensitive library documentation when implementing. Source verification does not prove that our course notebooks have been executed.
