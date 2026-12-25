@@ -32,3 +32,15 @@ Record design decisions, study sessions, experiment outcomes and assessment evid
 - Updated Module 1 resources with published lecture chapter lists, more precise resource roles and the Tiny Shakespeare dataset source.
 - Made the Notebook 01 assignment a pointer to the authoritative cell specification to avoid keeping two divergent versions.
 - The corrected guide remains a draft. Only the XOR equations/configuration were sanity-checked in a separate NumPy run; the Jupyter notebooks have not yet been generated or run end-to-end.
+
+
+## 2026-12-25 — Final Module 1 cell-spec refinement
+
+- Pinned the exact toy corpus for the bigram notebook and clarified train/validation pair construction.
+- Specified the exact W2[0,0] finite-difference check for the XOR MLP. A separate NumPy sanity check produced matching analytical and numerical gradients within the prescribed tolerance.
+- Clarified stable sigmoid implementation for the XOR exercise.
+- Made EOS handling optional for character-level generation; max_new_tokens is always available as the stopping condition.
+- Defined one canonical reusable Transformer source module under experiments/03-transformers/ and made Notebook 14 import it rather than relying on hidden notebook execution state.
+- Clarified the TinyGPT model composition, batch sampling and optimizer training loop.
+- Re-checked the recursive Git tree: no nested course/modules/modules path remains and one README exists for each module 01–10.
+- Module 1 remains a draft; notebook files still need to be generated and run from clean kernels.
