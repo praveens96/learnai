@@ -9,36 +9,41 @@ Course design review — Module 1.
 ## Current status
 
 - Overall programme: 30 weeks, 10 modules.
-- Module 1: detailed draft exists; awaiting review and approval.
-- Modules 2–10: included in the roadmap; detailed design and resource verification pending.
+- Module 1: concept sequence, resource map and 14-notebook implementation guide committed as draft; awaiting learner review and approval.
+- Modules 2–10: roadmap and module overview pages committed; detailed concept/resource/implementation documents pending.
 - Learning execution: not started.
 - Capstone: Day 1 build planned; implementation not yet started.
 
 ## Current focus
 
-Review Module 1's concept sequence, resource mapping and implementation guides.
+Review the three Module 1 learning documents:
+
+1. [Concept sequence](modules/01-foundations/concept-sequence.md)
+2. [Resource mapping](modules/01-foundations/resources.md)
+3. [Implementation guide](modules/01-foundations/implementation-guide.md)
 
 First assignment:
-modules/01-foundations/assignments/01-neuron-from-scratch.md
+[Neuron from scratch](modules/01-foundations/assignments/01-neuron-from-scratch.md)
 
 ## Next actions
 
-1. Review and approve or revise Module 1's concept order and resources.
-2. Complete cell-level implementation specifications for notebooks 02–14.
-3. Check the 40-hour schedule against realistic implementation effort.
-4. Approve Module 1 only after it passes the learning standard.
-5. Start the learning sprint and the Day 1 Knowledge Assistant vertical slice.
+1. Review whether Module 1's concept sequence and dependencies are correct.
+2. Review resource mappings, types, sections, and limitations.
+3. Review the cell-by-cell implementation plan for notebooks 01–14.
+4. Agree revisions before marking Module 1 approved.
+5. Only after approval, create and execute the notebooks and Day 1 Knowledge Assistant vertical slice.
 
 ## Decisions to preserve
 
 - Build the capstone from Day 1.
 - Maintain two tracks: first-principles learning labs and one evolving AI Engineering Platform.
 - Python for model and ML experiments; TypeScript for application integration where appropriate.
-- Keep ten modules and the 30-week sequence unless a review identifies a substantive reason to change them.
+- Keep ten modules and the 30-week sequence unless review identifies a substantive reason to change them.
 - Every core resource must map to concepts and be labelled by purpose: theory, visual intuition, implementation walkthrough or official reference.
 - Every coding task must have implementation steps and validation. A theory link alone is not an implementation guide.
+- Design the full course upfront, module by module; validate actual code and environment as we execute.
 - Never mark untested code or unverified resources as verified.
 
-## Last reviewed
+## Last updated
 
-2026-12-25 — initial course baseline.
+2026-12-25 — Module 1 learning documents committed for review.
