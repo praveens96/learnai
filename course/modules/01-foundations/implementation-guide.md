@@ -498,7 +498,7 @@ Fixed config:
 | 9 | Code | Implement LayerNorm and pre-LN residual block | Input/output (2,4,32) |
 | 10 | Code | Run forward pass and assert finite output | No NaN/Inf |
 | 11 | Code | In eval mode, perturb final token input and compare earlier outputs | Earlier positions unchanged within tolerance |
-| 12 | Code + file | Move the tested CausalSelfAttention, FeedForward and TransformerBlock classes into the sibling transformer_components.py module; import them back into the notebook and rerun the forward/causality tests | A clean-kernel import succeeds; module output matches the in-notebook implementation within tolerance |
+| 12 | Code/test | Import CausalSelfAttention, FeedForward and TransformerBlock from the canonical sibling transformer_components.py source; run clean-kernel shape, finite-value and causality tests | Import succeeds; expected shapes and tests pass |
 | 13 | Markdown | Explain attention, FFN, residual and LayerNorm roles | Learner describes data flow |
 
 Experiments: one versus four heads; FFN width 2C versus 4C; optional pre-LN versus post-LN comparison.
