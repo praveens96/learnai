@@ -92,13 +92,14 @@ By the end, the learner should be able to:
 
 The schedule is a planning target. If implementation or prerequisite understanding takes longer, record the variance and adjust; do not skip concepts to preserve dates.
 
-## Module resources
+## Module learning documents
 
-See [resources.md](resources.md) for resource-to-concept mapping and verification status.
+- [Concept sequence and dependencies](concept-sequence.md)
+- [Resource-to-concept mapping](resources.md)
+- [Cell-by-cell implementation guide for notebooks 01–14](implementation-guide.md)
+- [First assignment: neuron from scratch](assignments/01-neuron-from-scratch.md)
 
-## Assignment guides
-
-See [assignments/](assignments/). Every assignment must follow the [course learning standard](../../LEARNING_STANDARD.md).
+Every assignment must follow the [course learning standard](../../LEARNING_STANDARD.md).
 
 ## Capstone relationship
 
