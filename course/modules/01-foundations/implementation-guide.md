@@ -308,7 +308,7 @@ Update parameters only after all gradients are computed.
 | 6 | Code | Implement forward() returning Z1,A1,Z2,P | Shapes (4,4),(4,4),(4,1),(4,1) |
 | 7 | Code | Implement stable BCE-with-logits formula above | Initial loss finite |
 | 8 | Code | Implement all gradient equations above | Gradient shapes match parameter shapes |
-| 9 | Code | Compare one selected analytic parameter gradient to central finite difference of mean loss | Error below documented tolerance |
+| 9 | Code | Compare analytic gradient dW2[0,0] with central finite difference of mean loss, perturbing only W2[0,0] by eps=1e-5 in copied parameter arrays | np.isclose(analytic, numerical, rtol=1e-4, atol=1e-6) passes |
 | 10 | Code | Apply one update at lr=0.1 after all gradients calculated | Parameters change |
 | 11 | Code | Train for 10,000 updates; record loss every 100 epochs | Loss decreases substantially |
 | 12 | Code | Run final forward; threshold P at 0.5 | Predictions [0,1,1,0]; loss below 0.01 for stated seed/config |
@@ -536,7 +536,7 @@ Completion: valid distributions; IDs in range; context and stopping rules enforc
 - Scope: educational character-level GPT, not production LLM.
 
 Fixed small config:
-- Tiny Shakespeare text; record exact download URL and checksum.
+- Tiny Shakespeare text from https://raw.githubusercontent.com/karpathy/char-rnn/master/data/tinyshakespeare/input.txt; record exact download URL, file size and SHA-256 checksum.
 - Character vocabulary.
 - First 90% train, final 10% validation.
 - B=16, block_size=64, C=64, n_heads=4, n_layers=2, dropout=0.
@@ -549,7 +549,7 @@ Fixed small config:
 |---:|---|---|---|
 | 1 | Markdown | State scope, data provenance, config and compute limits | No general-purpose model claim |
 | 2 | Code | Import torch/NumPy/urllib/pathlib; set seeds; detect device | Device recorded |
-| 3 | Code | Download/load Tiny Shakespeare; record URL, file size and checksum | Non-empty text with provenance |
+| 3 | Code | Download/load the exact Tiny Shakespeare raw file URL above; record URL, byte size and SHA-256 checksum | Non-empty text; checksum is a 64-character hex digest |
 | 4 | Code | Build character vocabulary and encode/decode | Exact round-trip |
 | 5 | Code | Split encoded tokens at 90% boundary | Train/validation segments disjoint by index |
 | 6 | Code | Implement batch sampler with random start positions; x is block, y is next-token-shifted block | x,y shapes (B,T) |
