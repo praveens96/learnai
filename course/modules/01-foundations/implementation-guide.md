@@ -595,7 +595,7 @@ The previous guide listed 14 notebook outlines without credible time estimates. 
 
 The remaining 16 hours are theory and resource study, preserving the agreed 40% theory / 60% implementation split.
 
-Week 1 target: 8 hours theory; Notebooks 01–07 (9.75 hours); first 1 hour of capstone; 1.25 hours review/debugging = 20 hours.
+Week 1 target: 8 hours theory; Notebooks 01–07 (9.0 hours); first 1 hour of capstone; 2.0 hours review/debugging = 20 hours.
 
 Week 2 target: 8 hours theory; Notebooks 08–14 (10.25 hours); remaining 1 hour of capstone; 0.75 hour review/debugging = 20 hours.
 
