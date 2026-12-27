@@ -139,7 +139,7 @@ You will:
 
 The starter parameters are chosen for teaching visibility: the hidden neurons respond differently to the inputs. Later, we will introduce random initialisation and learn why parameter initialisation matters.
 
-For the exact notebook cell plan and checks, open [Module 1 implementation guide — Notebook 02](../../implementation-guide.md#notebook-02--forward_propagation_numpyipynb). For the location of every module's guide, see the [course master implementation index](../../../../IMPLEMENTATION_GUIDE.md).
+For the exact notebook cell plan and checks, open [Module 1 implementation guide — Notebook 02](../../implementation-guide.md#notebook-02-forward-propagation). For the location of every module's guide, see the [course master implementation index](../../../../IMPLEMENTATION_GUIDE.md).
 
 ## 6. What you should take away
 
