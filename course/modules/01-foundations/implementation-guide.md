@@ -1,12 +1,12 @@
-# Module 1 — Implementation Guide (Corrected)
+# Module 1 — Implementation Specifications (Course Contributors)
 
 - Duration: Weeks 1–2; 40 hours planned.
-- Status: Module 1 cell-level guide. Pilot notebooks 01 and 02 have been created and clean-kernel executed; notebooks 03–14 remain specifications only.
-- Companion pages: [Module overview and lesson path](README.md) · [Lesson 01](lessons/01-neuron/README.md) · [Lesson 02](lessons/02-forward-propagation/README.md) · [Concept sequence](concept-sequence.md) · [Resources](resources.md) · [Course master implementation index](../../IMPLEMENTATION_GUIDE.md).
+- Status: Technical implementation reference. Notebooks 01–02 are published and locally executed; notebooks 03–14 are specifications only.
+- Maintainer record: [Module 1 design review, workload and validation evidence](../../docs/maintainers/module-01-design-review.md).
 
-> **Learner route:** start with the Module 1 README and follow the lesson pages. This file is the Module 1 implementation reference, not the first reading assignment. For the entire course, use the [master implementation index](../../IMPLEMENTATION_GUIDE.md).
+> **Audience:** course contributors, not learners. Learners should use the [Module 1 landing page](README.md), follow the lesson pages and work inside the published notebooks. Do not read this large specification file as a substitute for the lesson.
 >
-> This document specifies what each notebook cell must contain and how it must be checked. Only notebooks 01 and 02 have been created and executed so far; notebooks 03–14 remain specifications. A specification is not evidence that a notebook runs.
+> For notebooks 01–02, explanations and activity prompts now live beside the relevant code cells in the notebooks; this guide records only their objective, framework and acceptance summary. For notebooks 03–14, the cell-level outlines below are temporary authoring specifications. When each notebook is published, move learner-facing explanations into the notebook and replace its long cell table with a concise status and acceptance summary.
 
 ## 1. Corrections in this version
 
@@ -108,120 +108,30 @@ tests/
 
 ## Notebook 01: Neuron
 
-- Notebook: [01_neuron_from_scratch.ipynb](notebooks/01_neuron_from_scratch.ipynb)
-- Lesson: [Lesson 01 — Understand a Neuron](lessons/01-neuron/README.md)
-- Target implementation time: 45 minutes.
-- Objective: calculate one neuron's weighted sum and activation for one example and a batch.
+- Runnable notebook: [01_neuron_from_scratch.ipynb](notebooks/01_neuron_from_scratch.ipynb).
+- Learner lesson: [Lesson 01 — Understand a Neuron](lessons/01-neuron/README.md).
 - Framework: NumPy.
-- Prerequisites: Python functions, NumPy arrays, multiplication and addition.
+- Target hands-on time: 45 minutes.
+- Objective: calculate one neuron's weighted sum and activation for one example and a batch.
 - Scope: forward computation only; no loss, gradients or parameter updates.
+- Acceptance checks: weighted sum 0.35; ReLU/tanh comparison; parameter-change experiments; batch output and assertions.
 
-**Fixed example**
-
-```python
-x = np.array([2.0, 3.0])
-w = np.array([0.5, -0.25])
-b = 0.1
-```
-
-Expected weighted sum: dot(x, w) + b = 0.35.
-
-| Notebook cell | Type | Learner activity | Expected result / test |
-|---:|---|---|---|
-| 1 | Markdown | State objective, prerequisites, scope and how to work through the notebook | Learner knows this is a forward-only exercise |
-| 2 | Markdown | Introduce inputs, weights and bias | Terms are explained before code |
-| 3 | Code | Import NumPy and define fixed x, w and b | x and w shapes are (2,) |
-| 4 | Markdown | Explain weighted sum and pre-activation | Equation and distinction from activated output |
-| 5 | Code | Calculate dot(x,w)+b | 0.35 |
-| 6 | Markdown | Explain why non-linearity is useful; introduce ReLU and tanh | Significance and behaviour introduced |
-| 7 | Code | Implement ReLU and tanh; print results for z | ReLU=0.35; tanh≈0.3363755443 |
-| 8 | Markdown | Ask learner to predict activation of -1.4 | Pause-before-running prompt |
-| 9 | Code | Compare ReLU and tanh for -1.4, 0 and 0.35 | ReLU=[0,0,0.35] |
-| 10 | Markdown | Explain how one input's weight controls its contribution | Only one weight changes |
-| 11 | Code | Change first weight from 0.5 to 0.75 | New weighted sum=0.85 |
-| 12 | Markdown | Explain the bias as a shared offset | Bias is independent of any one feature |
-| 13 | Code | Change bias from 0.1 to 0.4 | New weighted sum=0.65 |
-| 14 | Markdown | Explain the effect of changing an input | Parameters remain fixed |
-| 15 | Code | Change input to [1,2] | New weighted sum=0.10 |
-| 16 | Markdown | Explain batch rows and shared weights | Multiple examples use the same neuron |
-| 17 | Code | Process three examples with X @ w + b, then apply ReLU | Shapes and expected values [0.35,0.10,-1.40] and [0.35,0.10,0.00] |
-| 18 | Markdown | Summarise vocabulary and give learner-led experiments | Add a feature/weight; explain why this is not training |
-
-Required experiments:
-- Compare ReLU and tanh for negative, zero and positive inputs.
-- Change one weight at a time, then change the bias.
-- Add a third input and matching weight.
-
-Completion: notebook runs top-to-bottom; assertions pass; learner can explain input, weight, bias, pre-activation and activation; learner can add a feature without breaking array dimensions.
+The teaching notes, prompts, code and expected results are embedded beside the relevant code cells in the notebook. This specification intentionally does not duplicate the notebook cell by cell.
 
 ## Notebook 02: Forward Propagation
 
-- Notebook: [02_forward_propagation_numpy.ipynb](notebooks/02_forward_propagation_numpy.ipynb)
-- Lesson: [Lesson 02 — From One Neuron to a Network](lessons/02-forward-propagation/README.md)
-- Target implementation time: 60 minutes.
-- Objective: compose neurons into a two-layer network and calculate a batched forward pass.
+- Runnable notebook: [02_forward_propagation_numpy.ipynb](notebooks/02_forward_propagation_numpy.ipynb).
+- Learner lesson: [Lesson 02 — From One Neuron to a Network](lessons/02-forward-propagation/README.md).
 - Framework: NumPy.
-- Prerequisite: Notebook 01 and basic matrix/array operations.
-- Scope: forward propagation only; weights are fixed and are not trained.
+- Target hands-on time: 1 hour.
+- Objective: compose neurons into a two-layer network and calculate a batched forward pass.
+- Fixed dimensions: B=4, D=2, H=3, O=1; X=(4,2), W1=(2,3), b1=(1,3), W2=(3,1), b2=(1,1), Z2=(4,1).
+- Acceptance checks: hidden activations match the fixed expected matrix; output values match [0.4, -0.075, 0.875, 0.475]; single-example and batch passes work; shape and finiteness assertions pass.
+- Pedagogical choice: deliberately selected parameters make distinct hidden activations visible. Random initialisation is a later experiment.
 
-**Network dimensions**
+The teaching notes, prompts, calculations and expected results are embedded beside the relevant code cells in the notebook. This specification intentionally does not duplicate the notebook cell by cell.
 
-- Batch B=4, input features D=2, hidden neurons H=3, output O=1.
-- X=(4,2), W1=(2,3), b1=(1,3), Z1/A1=(4,3), W2=(3,1), b2=(1,1), Z2=(4,1).
-
-**Pedagogical parameter values**
-
-Use deliberately chosen parameters for the first walkthrough so the hidden layer has visible, different activations. Random initialisation is a later experiment, not the first demonstration.
-
-```python
-W1 = np.array([[1.0, -1.0, 0.5],
-               [0.5,  0.5, -1.0]])
-b1 = np.array([[-0.25, 0.25, 0.75]])
-W2 = np.array([[0.2], [-0.3], [0.5]])
-b2 = np.array([[0.1]])
-```
-
-For X=[[0,0],[0,1],[1,0],[1,1]], expected A1 is:
-```text
-[[0.00, 0.25, 0.75],
- [0.25, 0.75, 0.00],
- [0.75, 0.00, 1.25],
- [1.25, 0.00, 0.25]]
-```
-Expected output Z2 flattened: [0.4, -0.075, 0.875, 0.475].
-
-| Notebook cell | Type | Learner activity | Expected result / test |
-|---:|---|---|---|
-| 1 | Markdown | State objective, prerequisites and forward-only scope | No training claim |
-| 2 | Markdown | Explain why one neuron is extended into layers | Network purpose understood |
-| 3 | Markdown | Explain B, D, H, O and derive every array shape | Shape contract explicit |
-| 4 | Code | Import NumPy and define four two-feature examples | X shape=(4,2) |
-| 5 | Markdown | Explain why deliberately chosen parameters are used first | Visible activations, random init deferred |
-| 6 | Code | Define W1 and b1 | Shapes (2,3) and (1,3) |
-| 7 | Markdown | Explain affine transformation Z=XW+b and matrix dimensions | Inner dimensions must match; bias broadcasts |
-| 8 | Code | Implement affine(A,W,b) and calculate Z1 | Z1 shape=(4,3) |
-| 9 | Markdown | Explain hidden ReLU activation | Same batch and neuron axes retained |
-| 10 | Code | Calculate A1 and compare with expected matrix | All values match |
-| 11 | Markdown | Explain how the output layer consumes hidden activations | Three hidden values become one output |
-| 12 | Code | Define W2/b2 and calculate Z2 | Shape=(4,1); expected outputs match |
-| 13 | Markdown | Explain why the forward pass should be reusable | Intermediate values useful for inspection |
-| 14 | Code | Define forward(inputs) returning Z1, A1 and Z2 | Matches stepwise calculations |
-| 15 | Markdown | Explain single-example versus batched input | Batch dimension remains present |
-| 16 | Code | Run forward on X[:1] | Input=(1,2), output=(1,1), output=0.4 |
-| 17 | Markdown | Explain executable shape/finiteness checks | Assertions are part of the engineering workflow |
-| 18 | Code | Assert all matrix shapes and finite values | All checks pass |
-| 19 | Markdown | Set three experiments and explain what this notebook has not done | Batch-size, hidden-width and shape-mismatch experiments; no training |
-
-Required experiments:
-- Change batch size to two; parameter shapes must remain unchanged.
-- Increase hidden width and update W1, b1 and W2 consistently.
-- Deliberately create a matrix-shape mismatch and explain the error.
-
-Completion: full-batch and single-example forward passes work; all shapes and finite-value checks pass; learner can derive W1/W2 shapes and explain why this remains a fixed-parameter network.
-
-**Pilot validation:** both pilot notebooks were executed from clean Python kernels during this review using Python 3.13.5 and NumPy 2.3.5. Notebook 01 produced all expected scalar and batch values. Notebook 02 produced the expected hidden activation matrix and output values. This validates the two pilot notebooks only; it does not validate the remaining Module 1 specifications or the learner's local Mac environment.
-
-## Notebook 03 — loss_functions.ipynb
+## Notebook 03: Loss Functions
 
 - Target implementation time: 1 hour 15 minutes.
 - Objective: calculate regression MSE and classification cross-entropy directly from logits.
@@ -250,7 +160,7 @@ Experiments: confidence versus cross-entropy; same argmax with different confide
 
 Completion: stable MSE and logits-based cross-entropy implemented and explained.
 
-## Notebook 04 — derivatives_and_gradients.ipynb
+## Notebook 04: Derivatives and Gradients
 
 - Target implementation time: 1 hour 15 minutes.
 - Objective: calculate analytical derivatives, partial derivatives and numerical approximations.
@@ -279,7 +189,7 @@ Experiments: positive/negative/near-zero derivative; forward versus central diff
 
 Completion: analytical and numerical derivatives understood and implemented.
 
-## Notebook 05 — backpropagation_from_scratch.ipynb
+## Notebook 05: Backpropagation from Scratch
 
 - Target implementation time: 2 hours 30 minutes.
 - Objective: implement a scalar-valued reverse-mode autodiff engine and verify gradients.
@@ -310,7 +220,7 @@ Experiments: reuse a node on two branches; deliberately overwrite gradients rath
 
 Completion: supported operations pass manual and numerical gradient checks.
 
-## Notebook 06 — training_a_neural_network.ipynb
+## Notebook 06: Training a Neural Network
 
 - Target implementation time: 2 hours 30 minutes.
 - Objective: train a small NumPy MLP using explicit batched backpropagation.
@@ -370,7 +280,7 @@ Experiments: compare lr=0.01, 0.1 and 1.0 with fresh initialisation; compare two
 
 Completion: explicit NumPy gradients; gradient check; XOR predictions; correct explanation of pre-update weights.
 
-## Notebook 07 — pytorch_autograd.ipynb
+## Notebook 07: PyTorch Autograd
 
 - Target implementation time: 45 minutes.
 - Objective: compare PyTorch autograd with a known analytical gradient.
@@ -400,7 +310,7 @@ Completion: gradients match and autograd mechanics explained.
 
 # Week 2 — Language models and Transformers
 
-## Notebook 08 — bigram_language_model.ipynb
+## Notebook 08: Bigram Language Model
 
 - Target implementation time: 1 hour.
 - Objective: build a statistical character bigram model and evaluate next-character prediction.
@@ -432,7 +342,7 @@ Experiments: alpha=0 versus alpha=1; train versus validation NLL; multiple start
 
 Completion: vocabulary, split, transition matrix and held-out NLL correct.
 
-## Notebook 09 — tokenization_from_scratch.ipynb
+## Notebook 09: Tokenization from Scratch
 
 - Target implementation time: 1 hour 30 minutes.
 - Objective: implement character tokenisation and a minimal byte-level BPE trainer/encoder/decoder.
@@ -461,7 +371,7 @@ Experiments: two merge counts; prose/code/whitespace/non-English token counts; c
 
 Completion: deterministic BPE, supported UTF-8 round-trip and limitations understood.
 
-## Notebook 10 — token_embeddings.ipynb
+## Notebook 10: Token Embeddings
 
 - Target implementation time: 45 minutes.
 - Objective: map token IDs to trainable vectors and add learned positional vectors.
@@ -484,7 +394,7 @@ Fixed dimensions: vocabulary V=12, batch B=2, sequence T=4, embedding C=8, token
 
 Completion: correct dimensions and explanation of trainable embeddings.
 
-## Notebook 11 — attention_from_scratch.ipynb
+## Notebook 11: Attention from Scratch
 
 - Target implementation time: 2 hours.
 - Objective: implement causal scaled dot-product self-attention with explicit batch/head dimensions.
@@ -520,7 +430,7 @@ Experiments: remove mask; change H; change T; compare batches.
 
 Completion: shapes, stable softmax, mask and causal-invariance tests pass.
 
-## Notebook 12 — transformer_block.ipynb
+## Notebook 12: Transformer Block
 
 - Notebook path: experiments/03-transformers/transformer_block.ipynb.
 - Reusable source path: experiments/03-transformers/transformer_components.py.
@@ -554,7 +464,7 @@ Experiments: one versus four heads; FFN width 2C versus 4C; optional pre-LN vers
 
 Completion: correct dimensions, causal property, residuals, LayerNorm and FFN.
 
-## Notebook 13 — autoregressive_generation.ipynb
+## Notebook 13: Autoregressive Generation
 
 - Target implementation time: 1 hour.
 - Objective: turn next-token logits into sequences using greedy, temperature, top-k and top-p.
@@ -580,7 +490,7 @@ Experiments: temperature 0.5/1.0/1.5; top-k 1/3/5; top-p 0.7/0.9; EOS/max token 
 
 Completion: valid distributions; IDs in range; context and stopping rules enforced.
 
-## Notebook 14 — tiny_gpt_end_to_end.ipynb
+## Notebook 14: Tiny GPT End to End
 
 - Target implementation time: 2 hours for guided integration; further training/experiments optional.
 - Objective: connect tokenisation, data batches, decoder-only Transformer, loss, optimisation and autoregressive generation.
@@ -623,53 +533,8 @@ Completion: clean-kernel run; provenance and split recorded; shapes correct; tra
 
 ---
 
-## 4. Workload and schedule check
+## Workload, approval and validation records
 
-The previous guide listed 14 notebook outlines without credible time estimates. This is the revised target, not a guaranteed runtime.
+The learner-facing study plan is in the [Module 1 README](README.md), with direct links to each published notebook or planned specification.
 
-| Work item | Practical target |
-|---|---:|
-| Notebook 01 | 0.75 h |
-| Notebook 02 | 1.00 h |
-| Notebook 03 | 1.25 h |
-| Notebook 04 | 1.25 h |
-| Notebook 05 | 2.00 h |
-| Notebook 06 | 2.00 h |
-| Notebook 07 | 0.75 h |
-| Notebook 08 | 1.00 h |
-| Notebook 09 | 1.50 h |
-| Notebook 10 | 0.75 h |
-| Notebook 11 | 2.00 h |
-| Notebook 12 | 2.00 h |
-| Notebook 13 | 1.00 h |
-| Notebook 14 | 2.00 h |
-| Day 1 Knowledge Assistant | 2.00 h |
-| Review/debugging/progress notes | 2.75 h |
-| **Total practical target** | **24.00 h** |
-
-The remaining 16 hours are theory and resource study, preserving the agreed 40% theory / 60% implementation split.
-
-Week 1 target: 8 hours theory; Notebooks 01–07 (9.0 hours); first 1 hour of capstone; 2.0 hours review/debugging = 20 hours.
-
-Week 2 target: 8 hours theory; Notebooks 08–14 (10.25 hours); remaining 1 hour of capstone; 0.75 hour review/debugging = 20 hours.
-
-If a prerequisite takes longer, do not skip it to meet the calendar. Record actual time and adjust the plan.
-
-## 5. Module 1 approval gate
-
-- [ ] Concept sequence approved.
-- [ ] Resource mapping reviewed; theory, visual intuition and implementation are distinguished.
-- [ ] Inputs, outputs, tensor shapes and equations reviewed.
-- [ ] Every notebook cell specification is actionable.
-- [ ] XOR configuration and gradients are unambiguous.
-- [ ] Causal-attention and Transformer tests are specified.
-- [ ] Workload reviewed.
-- [ ] Learner approves the module.
-
-## 6. Validation and provenance
-
-- Micrograd, GPT Tokenizer and GPT lecture chapter data should be checked against published YouTube chapter descriptions; see resources.md.
-- PyTorch autograd semantics are based on official PyTorch documentation.
-- Cell specifications and exercises are original course-authored guidance.
-- The XOR equations and stated seed/configuration were sanity-checked with NumPy; the Jupyter notebook itself has not yet been generated or run.
-- All other notebook specifications remain unexecuted until their notebook files are created and run from a clean kernel.
+The workload model, course-design approval checklist, resource provenance and notebook execution evidence are maintained separately in [Module 1 maintainer review](../../docs/maintainers/module-01-design-review.md). Learners do not need to read or complete those records.
