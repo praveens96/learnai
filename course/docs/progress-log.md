@@ -81,3 +81,14 @@ Internal course-maintainer log for design decisions, publishing changes, validat
 - Updated the public learner guide with a macOS uv/JupyterLab setup that separates the JupyterLab tool environment from the project notebook kernel. Added root ignore entries for local virtual environments and notebook caches.
 - Checked internal relative links in the updated roadmap, implementation index and module overviews; no broken relative links were found.
 - This was a curriculum-scope update only. It does not mean later-module resources have been verified or that their detailed implementation guides, lessons, notebooks or projects are complete.
+
+
+## 2026-12-27 — Knowledge graphs and GraphRAG added to Module 3
+
+- Made graph-based knowledge representation explicit in the core curriculum rather than leaving it as a passing mention.
+- Added graph fundamentals, schemas/ontologies, entity and relationship extraction, entity resolution, provenance and graph database trade-offs to Module 3.
+- Added GraphRAG patterns: vector/lexical entry-point retrieval plus graph traversal, multi-hop and community/global retrieval, and safe structured graph queries.
+- Added a comparison against vector/hybrid RAG so graph complexity is justified by evaluated task needs, not adopted by default.
+- Added Microsoft GraphRAG, Neo4j GraphRAG and Neo4j GraphAcademy as resource candidates; they are not yet a verified/approved reading list.
+- Distinguished Knowledge Graphs/GraphRAG from Graph Neural Networks. GNNs remain an optional advanced topic because they address graph-structured prediction/representation rather than graph-based retrieval.
+- Updated the roadmap, master implementation index and capstone scope to carry graph knowledge into the Enterprise Knowledge Assistant.
