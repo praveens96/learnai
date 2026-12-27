@@ -14,6 +14,18 @@ Resource types:
 
 Every coding assignment also has a course-authored specification in [implementation-guide.md](implementation-guide.md). A theory resource is never presented as a substitute for the implementation guide.
 
+## Start with the learner-facing lessons
+
+The catalogue below is a reference, not the starting point for study. Begin with [Lesson 01](lessons/01-neuron/README.md), which explains why the neuron concepts matter and tells you which resource to use first. Continue to [Lesson 02](lessons/02-forward-propagation/README.md) for layers and forward propagation.
+
+### Primary resources for Lessons 01–02
+
+| Resource | How to use it | Why it is here |
+|---|---|---|
+| [3Blue1Brown — But what is a neural network?](https://www.youtube.com/watch?v=aircAruvnKk) | Watch the entire 18-minute video from 0:00 in Lesson 01. Revisit the chapter markers for neurons (02:42), layers (03:35), weights and biases (11:34), and ReLU vs sigmoid (17:03). | Establishes the visual mental model before formulas and code. Do not jump directly to a chapter if you have not watched the opening context. |
+| [OpenStax — Introduction to Neural Networks, section 7.1](https://openstax.org/books/principles-data-science/pages/7-1-introduction-to-neural-networks) | Read the subsection “Neurons, Weights, Biases, and Activation Functions” and Example 7.1 while studying Lesson 01. Revisit the layer diagram in Lesson 02. | A slower written explanation and worked numerical example. |
+| [NumPy — matmul](https://numpy.org/doc/stable/reference/generated/numpy.matmul.html) | Optional API reference during Lesson 02, after the lesson explains the shape rules. | Clarifies the matrix multiplication used by the notebook; not a prerequisite reading. |
+
 ## Ordered resource-to-concept map
 
 | Order | Resource and type | Concepts mapped | Relevant sections / chapters | What it does not replace |
