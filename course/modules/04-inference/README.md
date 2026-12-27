@@ -39,11 +39,11 @@ Understand the full inference lifecycle and engineer serving systems around late
 
 ## Planned notebooks
 
-27. inference_baseline.ipynb
-28. prefill_decode_kv_cache.ipynb
-29. serving_engine_benchmark.ipynb
-30. batching_and_memory_experiments.ipynb
-31. agent_workload_routing_and_capacity.ipynb
+29. inference_baseline.ipynb
+30. prefill_decode_kv_cache.ipynb
+31. serving_engine_benchmark.ipynb
+32. batching_and_memory_experiments.ipynb
+33. agent_workload_routing_and_capacity.ipynb
 
 ## Core resource candidates
 
