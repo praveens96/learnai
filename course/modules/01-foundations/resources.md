@@ -23,6 +23,7 @@ The catalogue below is a reference, not the starting point for study. Begin with
 | Resource | How to use it | Why it is here |
 |---|---|---|
 | [3Blue1Brown — But what is a neural network?](https://www.youtube.com/watch?v=aircAruvnKk) | Watch the entire 18-minute video from 0:00 in Lesson 01. Revisit the chapter markers for neurons (02:42), layers (03:35), weights and biases (11:34), and ReLU vs sigmoid (17:03). | Establishes the visual mental model before formulas and code. Do not jump directly to a chapter if you have not watched the opening context. |
+| [3Blue1Brown — The Structure of a Neural Network](https://www.3blue1brown.com/lessons/neural-networks/) | Use the written/interactive companion after the full video; focus on Neurons and How Information Passes Between Layers. | Lets learners revisit the diagrams and explore how information flows through layers. |
 | [OpenStax — Introduction to Neural Networks, section 7.1](https://openstax.org/books/principles-data-science/pages/7-1-introduction-to-neural-networks) | Read the subsection “Neurons, Weights, Biases, and Activation Functions” and Example 7.1 while studying Lesson 01. Revisit the layer diagram in Lesson 02. | A slower written explanation and worked numerical example. |
 | [NumPy — matmul](https://numpy.org/doc/stable/reference/generated/numpy.matmul.html) | Optional API reference during Lesson 02, after the lesson explains the shape rules. | Clarifies the matrix multiplication used by the notebook; not a prerequisite reading. |
 
@@ -73,6 +74,7 @@ Follow the lesson pages first; they explain what to learn and when to use each r
 | Resource | Source checked | Relevant content checked | Status |
 |---|---|---|---|
 | 3Blue1Brown — But what is a Neural Network? | Yes | Full-video description and published chapter list, including neurons, layers, weights/biases and ReLU vs sigmoid | Verified as learner-first visual introduction for Lessons 01–02 |
+| 3Blue1Brown — The Structure of a Neural Network | Yes | Written/interactive page explains neurons and information passing between layers | Verified as interactive companion for Lessons 01–02 |
 | OpenStax — Introduction to Neural Networks, section 7.1 | Yes | Neurons, weights, biases, activation functions and worked example | Verified as written companion for Lessons 01–02 |
 | NumPy — matmul | Yes | API reference for matrix multiplication | Verified as optional Lesson 02 reference |
 | Karpathy Zero to Hero | Yes | Course overview and lecture ordering | Verified for course scope |
