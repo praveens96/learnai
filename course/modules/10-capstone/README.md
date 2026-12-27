@@ -12,7 +12,7 @@ Integrate the course into one coherent AI Engineering Platform and defend the ar
 | Week | Focus | Deliverable |
 |---|---|---|
 | 24 | Business requirements, SDD artefacts, NFRs, reference architecture, threat boundaries and ADRs | Architecture blueprint and specification baseline |
-| 25 | Ingestion, retrieval, permissions, context assembly and memory boundaries | Enterprise Knowledge Assistant core |
+| 25 | Ingestion, vector/hybrid retrieval, knowledge graphs/GraphRAG, permissions, context assembly and memory boundaries | Enterprise Knowledge Assistant core |
 | 26 | Model gateway, task-aware routing, serving, retries, fallback and cost controls | Model-serving and routing platform |
 | 27 | Evaluation, tracing, monitoring, continuous assurance and release gates | Shared reliability framework |
 | 28 | Agent runtime, MCP/A2A boundaries, durable state, event triggers, policy and approvals | Governed agent runtime and proactive workflow |
@@ -23,7 +23,7 @@ Integrate the course into one coherent AI Engineering Platform and defend the ar
 
 - Model gateway, model catalogue and inference adapters.
 - Task-aware routing, quotas, retries and fallback policies.
-- Data ingestion, retrieval and permission enforcement.
+- Data ingestion, lexical/vector/hybrid retrieval, optional knowledge graph/GraphRAG retrieval and permission enforcement.
 - Context assembly service with provenance, freshness and token-budget controls.
 - Agent orchestration, workflow state and durable execution.
 - Event ingestion and trigger handling for proactive workflows.
@@ -38,7 +38,7 @@ Integrate the course into one coherent AI Engineering Platform and defend the ar
 
 ### Enterprise Knowledge Assistant
 
-Enterprise documents, ingestion, hybrid retrieval, reranking, access control, context assembly, grounded answers, quality evaluation and observability.
+Enterprise documents, ingestion, hybrid retrieval, optional graph-based entity and relationship retrieval for multi-hop questions, reranking, access control, context assembly, grounded answers, quality evaluation and observability.
 
 Proactive extension: when an approved policy or knowledge document changes, identify the affected knowledge areas, assemble permission-aware context, evaluate the likely impact and prepare a concise notification for the relevant owner. A human review or configured policy controls external notifications.
 
@@ -55,7 +55,7 @@ The capstone must demonstrate a correct no-op decision as well as successful act
 Be able to defend:
 
 1. Model selection, task routing and fallback.
-2. Data ingestion, retrieval and context assembly.
+2. Data ingestion, retrieval strategy (including graph versus vector trade-offs) and context assembly.
 3. Context provenance, freshness, memory and permission boundaries.
 4. Inference engine, capacity and agent-workload cost decisions.
 5. Evaluation strategy, continuous assurance and regression controls.
