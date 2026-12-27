@@ -54,11 +54,11 @@ The harness is the engineered environment around the model: it supplies context,
 
 ## Planned projects
 
-43. coding_agent_environment/
-44. repository_context_engineering/
-45. coding_agent_feedback_loop/
-46. agent_checkpoint_recovery/
-47. spec_driven_development_and_ai_software_factory/
+45. coding_agent_environment/
+46. repository_context_engineering/
+47. coding_agent_feedback_loop/
+48. agent_checkpoint_recovery/
+49. spec_driven_development_and_ai_software_factory/
 
 ## Core resource candidates
 
