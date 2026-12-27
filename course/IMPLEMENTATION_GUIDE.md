@@ -18,7 +18,7 @@ The master index is a directory, not another reading assignment.
 
 | Module | Focus | Guide | Practical work |
 |---|---|---|---|
-| 01 | Neural Networks and LLM Foundations | [Module 1 guide](modules/01-foundations/implementation-guide.md) | 14 notebooks; first two pilot notebooks linked below |
+| 01 | Neural Networks and LLM Foundations | [Module 1 guide](modules/01-foundations/implementation-guide.md) | 14 planned notebooks; 2 runnable pilot notebooks and 12 specifications |
 | 02 | Model Engineering and Selection | Planned | Local model runs, quantisation and fine-tuning |
 | 03 | Data and Knowledge Architecture | Planned | Ingestion, chunking, embeddings, hybrid retrieval and reranking |
 | 04 | Inference Engineering | Planned | Serving, batching, caching, latency and throughput |
