@@ -159,7 +159,7 @@ The notebook follows the same order as the lesson. It will ask you to:
 
 **How to work:** read each notebook explanation, predict the result, run the cell, and explain the result in your own words. Do not just run every cell and move on.
 
-For the complete Module 1 reference catalogue and concept mapping, see [Resources](../../resources.md). For the precise cell sequence and acceptance checks, see [Module 1 implementation guide — Notebook 01](../../implementation-guide.md#notebook-01-neuron). The [course master implementation index](../../../../IMPLEMENTATION_GUIDE.md) explains where implementation guides for every module live.
+For the complete Module 1 reference catalogue and concept mapping, see [Resources](../../resources.md). The notebook contains the full hands-on sequence, expected results and checks. You do not need to open the implementation guide to complete this lesson.
 
 ## 6. What you should take away
 
