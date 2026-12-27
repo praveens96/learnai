@@ -1,39 +1,42 @@
-# Module 3 — Data and Knowledge Architecture
+# Module 3 — Data, Knowledge and Context Architecture
 
 - Weeks: 5–6
 - Status: Planned; detailed resource and implementation verification pending.
 
 ## Objective
 
-Design enterprise document ingestion, indexing and retrieval systems with reliable metadata, ranking and access controls.
+Design enterprise knowledge systems that retrieve the right information and assemble trustworthy, permission-aware context for a specific task. Retrieval is one input to context engineering, not the whole context architecture.
 
-## Week 5 — Ingestion and document representation
+## Week 5 — Ingestion, indexing and retrieval
 
-1. Data sources and connectors.
-2. Parsing PDF, Office, Markdown and HTML.
-3. Normalisation and extraction quality.
-4. Metadata and document identity.
-5. Chunking, overlap and structure-aware splitting.
-6. Indexing, incremental updates and deletion propagation.
+1. Data sources, connectors and source-of-truth ownership.
+2. Parsing PDF, Office, Markdown and HTML; extraction quality and normalisation.
+3. Stable document identity, metadata, versions and provenance.
+4. Chunking, overlap and structure-aware splitting.
+5. Embeddings, lexical search and vector representations.
+6. Hybrid retrieval, rank fusion, reranking and query transformation.
+7. Incremental updates, deletion propagation and stale-index detection.
+8. Metadata filters and document-level permissions.
 
-## Week 6 — Retrieval and permissions
+## Week 6 — Context engineering and ContextOps
 
-1. Embeddings and vector representations.
-2. Similarity measures and vector search.
-3. Lexical search and BM25.
-4. Hybrid retrieval and rank fusion.
-5. Reranking and query transformation.
-6. Metadata filtering and document permissions.
-7. Retrieval failure analysis.
+1. Context engineering versus prompt wording: assemble the information a task needs, not just a longer prompt.
+2. A runtime context envelope: governing instructions, retrieved knowledge, task/user/session state, relevant application state, memory, tool outputs and prior feedback.
+3. Source trust, provenance, freshness, authority and conflict resolution.
+4. Permission-aware context assembly and protection against cross-user or cross-tenant leakage.
+5. Context selection, just-in-time retrieval, token budgets, prioritisation and compression.
+6. Short-term task memory versus durable user, workflow or organisational memory.
+7. Context quality: relevance, completeness, freshness, provenance, permission correctness and usefulness to the task.
+8. ContextOps lifecycle: creation, refresh, invalidation, governance, observability and evaluation of context sources and assembly policies.
 
 ## Planned notebooks
 
-21. document_ingestion.ipynb
+21. document_ingestion_and_provenance.ipynb
 22. chunking_and_metadata.ipynb
 23. embedding_and_retrieval.ipynb
-24. hybrid_search.ipynb
-25. reranking_and_query_transformation.ipynb
-26. retrieval_permissions.ipynb
+24. hybrid_search_and_reranking.ipynb
+25. runtime_context_assembly.ipynb
+26. contextops_memory_and_permissions.ipynb
 
 ## Core resource candidates
 
@@ -43,12 +46,12 @@ Design enterprise document ingestion, indexing and retrieval systems with reliab
 - [Sentence Transformers documentation](https://www.sbert.net/)
 - [Qdrant documentation](https://qdrant.tech/documentation/)
 
-The specific chapters, version choices and exercises require verification before approval.
+The specific chapters, version choices and exercises require verification before approval. Context engineering examples should remain architecture-led and should not be tied to one retrieval or orchestration framework.
 
 ## Exit assessment
 
-Demonstrate how parsing, chunking, metadata, retrieval strategy, ranking and permission filters affect answer quality and security.
+Given a task and a set of enterprise sources, design the context assembly policy. Demonstrate how source provenance, freshness, conflicts, token budgets, memory and permissions affect the final context. Show how you detect and correct stale, irrelevant or unauthorised context.
 
 ## Capstone contribution
 
-Enterprise knowledge ingestion, indexing and retrieval engine.
+Enterprise ingestion, retrieval, context assembly, memory boundaries and ContextOps controls.
