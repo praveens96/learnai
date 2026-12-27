@@ -4,7 +4,7 @@ Update this file at the end of every course-design review or study session.
 
 ## Current phase
 
-Repository quality correction and Module 1 design review.
+Module 1 learner-experience pilot: Lessons 01–02.
 
 ## Current status
 
@@ -18,7 +18,15 @@ Repository quality correction and Module 1 design review.
 
 ## Current focus
 
-Review the corrected Module 1 documents:
+Review the first two guided lessons and their hands-on notebooks:
+
+1. [Lesson 01 — Understand a Neuron](modules/01-foundations/lessons/01-neuron/README.md)
+2. [Notebook 01](modules/01-foundations/notebooks/01_neuron_from_scratch.ipynb)
+3. [Lesson 02 — From One Neuron to a Network](modules/01-foundations/lessons/02-forward-propagation/README.md)
+4. [Notebook 02](modules/01-foundations/notebooks/02_forward_propagation_numpy.ipynb)
+5. [Course master implementation index](IMPLEMENTATION_GUIDE.md)
+
+Supporting reference documents:
 
 1. [Concept sequence](modules/01-foundations/concept-sequence.md)
 2. [Resource mapping](modules/01-foundations/resources.md)
@@ -62,4 +70,4 @@ First assignment:
 
 ## Last updated
 
-2026-12-25 — duplicate paths removed; Module 1 implementation guide refined and path/data/algorithm details tightened; awaiting learner review.
+2026-12-27 — added learner-guided Lesson 01–02 pages, pilot notebooks, course-level implementation index and navigation links; pilot notebooks executed locally from clean kernels.
