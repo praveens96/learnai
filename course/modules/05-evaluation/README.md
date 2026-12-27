@@ -36,11 +36,11 @@ Build repeatable evaluation into development and operations. Evaluate retrieval,
 
 ## Planned notebooks
 
-32. golden_dataset_builder.ipynb
-33. retrieval_evaluation.ipynb
-34. generation_and_context_evaluation.ipynb
-35. agent_trajectory_and_action_evaluation.ipynb
-36. evaluation_regression_pipeline.ipynb
+34. golden_dataset_builder.ipynb
+35. retrieval_evaluation.ipynb
+36. generation_and_context_evaluation.ipynb
+37. agent_trajectory_and_action_evaluation.ipynb
+38. evaluation_regression_pipeline.ipynb
 
 ## Core resource candidates
 
