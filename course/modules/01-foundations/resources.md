@@ -69,26 +69,13 @@ Follow the lesson pages first; they explain what to learn and when to use each r
 - The Illustrated Transformer shows the original encoder-decoder design. The GPT implementation uses decoder-only causal self-attention.
 - Notebook 14 uses the Tiny Shakespeare text file; it is a small educational corpus, not a general language-model training dataset.
 
-## Verification status
+## Scope notes
 
-| Resource | Source checked | Relevant content checked | Status |
-|---|---|---|---|
-| 3Blue1Brown — But what is a Neural Network? | Yes | Full-video description and published chapter list, including neurons, layers, weights/biases and ReLU vs sigmoid | Verified as learner-first visual introduction for Lessons 01–02 |
-| 3Blue1Brown — The Structure of a Neural Network | Yes | Written/interactive page explains neurons and information passing between layers | Verified as interactive companion for Lessons 01–02 |
-| OpenStax — Introduction to Neural Networks, section 7.1 | Yes | Neurons, weights, biases, activation functions and worked example | Verified as written companion for Lessons 01–02 |
-| NumPy — matmul | Yes | API reference for matrix multiplication | Verified as optional Lesson 02 reference |
-| Karpathy Zero to Hero | Yes | Course overview and lecture ordering | Verified for course scope |
-| Micrograd lecture | Yes | Published chapter list | Verified for mapped chapters |
-| Micrograd repository | Yes | README, demo and scalar-value description | Verified as source reference |
-| 3Blue1Brown Gradient Descent | Yes | Lesson purpose | Verified as visual intuition |
-| PyTorch Autograd | Yes | Official tutorial explains graph, gradients and accumulation | Verified for mapped concepts |
-| Makemore lecture | Yes | Published chapter list and description | Verified for mapped chapters |
-| Zero to Hero lecture notebooks | Yes | Repository notebook collection | Verified as notebook source |
-| GPT Tokenizer lecture | Yes | Published chapter list | Verified for mapped chapters |
-| minbpe repository | Yes | Repository purpose and exercise reference | Verified as source reference |
-| Illustrated Transformer | Yes | Article scope and original Transformer architecture | Verified for visual explanation |
-| Let's build GPT | Yes | Published chapter list and prerequisite note | Verified for mapped chapters |
-| Tiny Shakespeare dataset | Yes | Dataset file exists in Karpathy's public repository | Verified as dataset source |
-| Hugging Face LLM Course | Yes | Course landing page | Partially verified for individual chapter mapping |
+- Micrograd is a coding walkthrough for a scalar neuron and reverse-mode autodiff. It is not a NumPy implementation of our first notebook.
+- 3Blue1Brown's neural-network primer is the learner-first visual introduction for Lessons 01–02; its Gradient Descent lesson is a separate visual-intuition companion for optimisation.
+- Makemore introduces bigram language modelling and then a neural version; our Notebook 08 is a deliberately smaller statistical model.
+- The tokenizer assignment is byte-level BPE without regex pre-tokenisation; do not claim equivalence to tiktoken or minbpe.
+- The Illustrated Transformer shows the original encoder-decoder design. The GPT implementation uses decoder-only causal self-attention.
+- Notebook 14 uses the Tiny Shakespeare text file; it is a small educational corpus, not a general language-model training dataset.
 
-Last checked: 2026-12-27 for the learner-first resources above; remaining original source mappings last checked 2026-12-25. Recheck version-sensitive library documentation when implementing. Source verification does not prove that our course notebooks have been executed.
+Use the lesson pages for the recommended learning sequence. This catalogue is optional reference material; learners do not need to read it before starting.
