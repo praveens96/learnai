@@ -124,7 +124,7 @@ Before completing the module, explain and demonstrate:
 
 ### Track A — First-principles learning lab
 
-Work through notebooks 01–14 in order. Each notebook has a cell-level plan in [implementation-guide.md](implementation-guide.md). The reference implementation is a learning aid; learners should attempt each step before consulting it.
+The first two notebooks are published with explanations and prompts inside the notebook. Follow [Lesson 01](lessons/01-neuron/README.md) and [Lesson 02](lessons/02-forward-propagation/README.md) as the learner route. The remaining notebook specifications are being turned into runnable lessons and notebooks.
 
 ### Track B — AI Engineering Platform, starting Day 1
 
@@ -146,19 +146,21 @@ The 40-hour schedule is an initial target, not a reason to skip prerequisites.
 - Keep the first network and GPT intentionally tiny.
 - Prefer correctness and understanding over model size or training duration.
 - Use CPU or Apple MPS for suitable experiments; do not interpret these as CUDA performance measurements.
-- Record any schedule variance in the progress log.
+- Record your observations in your own notes or in your forked notebooks.
 - If a prerequisite is not understood, pause and repair the gap before continuing.
 
-## 7. Completion gate
+## 7. Learner completion checkpoint
 
-Module 1 can be approved for study only after:
+Use this page as a reference for the ideas that connect the lessons; it is not a course-design approval checklist.
 
-- [ ] All 14 notebook specifications are actionable.
-- [ ] Every core resource is checked and mapped to concepts it actually teaches.
-- [ ] The difference between theory resources and implementation guides is explicit.
-- [ ] Expected outputs, shape checks and tests are specified.
-- [ ] The Day 1 capstone slice has an appropriately small scope.
-- [ ] The 40-hour schedule has been reviewed for realism.
-- [ ] The learner has approved the module design.
+By the end of Module 1, you should be able to:
 
-Learning completion is separate: the learner must run the notebooks, record experiments and pass the exit assessment.
+- explain the neural-network learning sequence from a single neuron through training and gradient-based updates;
+- explain why language models predict tokens and how tokenisation and embeddings represent text;
+- describe how causal attention and Transformer blocks build context-aware representations;
+- explain how logits become generated tokens and how the Tiny GPT exercise connects the pieces;
+- run the practical work, change inputs or parameters, inspect outputs and explain the behaviour.
+
+At the time of this pilot, only notebooks 01 and 02 are published as runnable files. The remaining notebook work will be linked from the Module 1 README as it is released. Do not treat an implementation specification as a runnable notebook.
+
+For the actual learning path, start at the [Module 1 README](README.md).
