@@ -17,6 +17,17 @@ By the end, the learner should be able to:
 - Explain a decoder-only transformer and autoregressive generation, including greedy, temperature, top-k and top-p sampling.
 - Inspect and run a tiny GPT-style educational model.
 
+## Start here — follow the lessons in order
+
+This is the module landing page. You do not need to read every supporting document before starting.
+
+1. [Lesson 01 — Understand a Neuron](lessons/01-neuron/README.md) → [Hands-on Notebook 01](notebooks/01_neuron_from_scratch.ipynb)
+2. [Lesson 02 — From One Neuron to a Network](lessons/02-forward-propagation/README.md) → [Hands-on Notebook 02](notebooks/02_forward_propagation_numpy.ipynb)
+
+Continue with the remaining lessons as they are developed. Each lesson page explains the concept, recommends the resource to use at that point, and marks exactly where the hands-on work begins.
+
+**Reference documents:** [Module 1 implementation guide](implementation-guide.md) · [Course master implementation index](../../IMPLEMENTATION_GUIDE.md) · [Concept sequence](concept-sequence.md) · [Resource catalogue](resources.md)
+
 ## Concept dependency sequence
 
 ### Week 1 — How a neural network learns
@@ -49,8 +60,8 @@ By the end, the learner should be able to:
 
 | ID | Notebook | Purpose |
 |---:|---|---|
-| 01 | neuron_from_scratch.ipynb | Weighted sum, bias and activations |
-| 02 | forward_propagation_numpy.ipynb | Multi-layer forward computation |
+| 01 | [neuron_from_scratch.ipynb](notebooks/01_neuron_from_scratch.ipynb) | Weighted sum, bias and activations |
+| 02 | [forward_propagation_numpy.ipynb](notebooks/02_forward_propagation_numpy.ipynb) | Multi-layer forward computation |
 | 03 | loss_functions.ipynb | MSE and cross-entropy |
 | 04 | derivatives_and_gradients.ipynb | Analytical and numerical gradients |
 | 05 | backpropagation_from_scratch.ipynb | Computational graph and chain rule |
@@ -92,12 +103,13 @@ By the end, the learner should be able to:
 
 The schedule is a planning target and includes both theory and practical work. The [implementation guide](implementation-guide.md) contains a corrected practical-time budget by notebook and the Day 1 product slice. If a prerequisite or implementation takes longer, record the variance and adjust; do not skip concepts to preserve dates.
 
-## Module learning documents
+## Supporting documents
 
+- [Module 1 implementation guide — cell-by-cell specifications for notebooks 01–14](implementation-guide.md)
+- [Course master implementation index — all ten modules](../../IMPLEMENTATION_GUIDE.md)
 - [Concept sequence and dependencies](concept-sequence.md)
-- [Resource-to-concept mapping](resources.md)
-- [Cell-by-cell implementation guide for notebooks 01–14](implementation-guide.md)
-- [First assignment: neuron from scratch](assignments/01-neuron-from-scratch.md)
+- [Resource catalogue and concept mapping](resources.md)
+- [Legacy assignment reference: neuron from scratch](assignments/01-neuron-from-scratch.md)
 
 Every assignment must follow the [course learning standard](../../LEARNING_STANDARD.md).
 
