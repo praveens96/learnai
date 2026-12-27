@@ -36,38 +36,64 @@ You can still read the lessons directly on GitHub without forking. Forking is re
 
 The first two pilot notebooks use Python and NumPy. You do not need to install the full toolchain for all ten modules at once; later modules will list their own additional dependencies.
 
-Create a virtual environment from the repository folder:
+### macOS with uv (recommended)
+
+Install JupyterLab once as a command-line tool:
 
 ```bash
-python3 -m venv .venv
+uv tool install jupyterlab --with pip
 ```
 
-Activate it:
+That creates an isolated JupyterLab tool environment. It does not install NumPy or other notebook libraries into your course project, so create a separate project environment for the notebook kernel.
+
+From the repository folder:
+
+```bash
+uv venv --python 3.13
+uv pip install --python .venv/bin/python numpy ipykernel
+.venv/bin/python -m ipykernel install --user --name learnai --display-name "Python (learnai)"
+```
+
+Launch JupyterLab from the repository folder:
+
+```bash
+jupyter lab course/modules/01-foundations/notebooks
+```
+
+Open a notebook, then select **Python (learnai)** as its kernel if it is not selected automatically. Run the current cell with **Shift + Enter**. The kernel uses the project's `.venv`, where NumPy is installed.
+
+If macOS says `jupyter: command not found`, add uv's tool executable directory to your shell path and open a new Terminal window:
+
+```bash
+uv tool update-shell
+```
+
+You can check that the command is available with `jupyter lab --version`.
+
+### Alternative: standard Python venv
+
+If you are not using uv, create and activate a virtual environment:
 
 **macOS / Linux**
 ```bash
+python3 -m venv .venv
 source .venv/bin/activate
 ```
 
 **Windows PowerShell**
 ```powershell
-.venv\Scripts\Activate.ps1
+python -m venv .venv
+.venv\\Scripts\\Activate.ps1
 ```
 
-Install the packages needed for the first two notebooks:
+Install the packages and launch JupyterLab:
 
 ```bash
 python -m pip install --upgrade pip
-python -m pip install numpy jupyterlab
-```
-
-Start JupyterLab:
-
-```bash
+python -m pip install numpy jupyterlab ipykernel
+python -m ipykernel install --user --name learnai --display-name "Python (learnai)"
 jupyter lab
 ```
-
-Then open the notebook linked from the lesson page. You can also open the repository folder in VS Code and use its Python and Jupyter notebook support.
 
 **Note:** GitHub can display an `.ipynb` notebook, but the displayed page is not an execution environment. Run the notebook locally in JupyterLab or VS Code to change code and preserve outputs.
 
