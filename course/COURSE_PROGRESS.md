@@ -32,9 +32,7 @@ Internal course-maintainer tracker for curriculum design, resource verification 
 | 2026-12-25 | Module 1 first draft | Concept sequence, resource map and notebook outlines committed | Not accepted; cell specifications were too vague/ambiguous | Correct guide and review |
 | 2026-12-25 | Repository audit | Recursive tree and module directories inspected | Six duplicate nested README files removed; duplicate directory gone | Continue Module 1 review |
 | 2026-12-25 | Module 1 corrected draft | Fixed data, shapes, formulas, architecture choices, specific gradient check, tokenizer limitations, reusable Transformer source, EOS handling, resource chapters and time budget | Awaiting learner review; notebooks not generated or executed | Review corrected documents |
-
 | 2026-12-27 | Module 1 learner-experience pilot | Added learner-first Lessons 01–02, runnable notebooks 01–02, course-level implementation index, direct roadmap module links and fork-and-learn instructions | Pilot notebooks executed from clean kernels; navigation links checked | Obtain learner and external reviewer feedback before scaling the lesson template |
-
 | 2026-12-27 | Module 1 learner/maintainer separation | Revised module README, notebook inventory, linked two-week study plan, optional reference links, concise pilot specifications, and maintainer-only review records | Fourteen planned notebooks now distinguished from two runnable pilot files; workload and verification records separated from learner pages | Review updated module landing page and optional references |
 
 ## Notebook completion rule
