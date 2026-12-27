@@ -6,6 +6,15 @@
 - Status: Draft for review; not approved
 - Companion documents: [Resources](resources.md) · [Implementation guide](implementation-guide.md) · [Module overview](README.md)
 
+## Start learning
+
+Use the [Module 1 README](README.md) as the landing page. For the first two concepts, follow the learner-facing pages in order:
+
+1. [Lesson 01 — Understand a Neuron](lessons/01-neuron/README.md), then [Notebook 01](notebooks/01_neuron_from_scratch.ipynb).
+2. [Lesson 02 — From One Neuron to a Network](lessons/02-forward-propagation/README.md), then [Notebook 02](notebooks/02_forward_propagation_numpy.ipynb).
+
+The concept sequence below is the curriculum map for reference. It is not intended to replace the guided lesson pages.
+
 ## 1. Why this order
 
 The module moves from a single numerical computation to a trained neural network, then from a simple language model to the decoder-only Transformer used by GPT-style models.
