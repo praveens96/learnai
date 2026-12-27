@@ -1,6 +1,6 @@
-# Current Course Position
+# Course Development Status — Maintainers
 
-Update this file at the end of every course-design review or study session.
+Internal course-maintainer record. This file tracks curriculum design and publishing status; learners should follow the Learner Guide and their module lessons instead.
 
 ## Current phase
 
@@ -14,10 +14,10 @@ Module 1 learner-experience pilot: Lessons 01–02.
 - Pilot notebooks 01–02: created and their executable cells were run from clean Python kernels locally using Python 3.13.5 and NumPy 2.3.5. Expected values and assertions passed.
 - Module 1 notebooks 03–14: implementation specifications exist; notebook files have not yet been generated or executed.
 - Modules 2–10: roadmap and module overview pages committed; detailed lesson/resource/implementation documents pending.
-- Learner course execution: not started. The pilot notebooks still need to be tried in the learner's own environment.
+- Learner course execution: not started. The learner is invited to try the pilot notebooks in their own environment.
 - Capstone: Day 1 Knowledge Assistant slice planned; implementation not yet started.
 
-## Current focus
+## Maintainer focus
 
 Review the guided learning experience, especially whether the concepts, vocabulary, resource sequence and hands-on transition are clear:
 
