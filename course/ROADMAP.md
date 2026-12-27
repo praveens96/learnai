@@ -10,20 +10,22 @@
 
 | # | Module | Weeks | Learning sequence | Main deliverable |
 |---:|---|---:|---|---|
-| 1 | Neural Networks and LLM Foundations | 1–2 | Neurons → forward pass → loss → gradients → backpropagation → training → language modelling → tokenisation → embeddings → attention → transformers → generation | NumPy neural network, autograd exercise, tokenizer, attention and tiny GPT |
-| 2 | Model Engineering and Selection | 3–4 | Model families → checkpoints → weight formats → memory → precision → quantisation → sampling → fine-tuning → LoRA/QLoRA → selection | Model inspection, memory estimation, quantisation comparison, fine-tuning and model-selection scorecard |
-| 3 | Data and Knowledge Architecture | 5–6 | Ingestion → parsing → metadata → chunking → embeddings → lexical/vector search → hybrid retrieval → reranking → permissions | Enterprise ingestion and retrieval pipeline with permission tests |
-| 4 | Inference Engineering | 7–9 | Prefill/decode → KV cache → memory and compute → serving engines → batching/scheduling → caching → benchmarking → capacity | Serving benchmarks, concurrency tests and capacity model |
-| 5 | Evaluation and AI Reliability | 10–12 | Evaluation goals → datasets → retrieval metrics → generation metrics → judges/human review → agent trajectories → regression → monitoring | Golden dataset, evaluation framework and release gates |
-| 6 | Agent Engineering | 13–15 | Workflow versus agent → tools → structured outputs → planning → context → memory/state → MCP → retries/recovery/approval | Custom tool-using agent, MCP server/client and framework comparison |
-| 7 | Harness Engineering and AI-native SDLC | 16–18 | Repository context → tools/environment → sandbox → checkpoints → test feedback → trace/recovery → specification → coding/test/review | Controlled coding agent and specification-driven workflow |
-| 8 | Multi-agent Systems and Reinforcement Learning | 19–20 | Single versus multi-agent → supervisor/worker → delegation → shared state → coordination → RL state/action/reward/policy → preference optimisation | Multi-agent comparison and small GridWorld RL exercise |
-| 9 | AI Infrastructure, Security and Governance | 21–23 | Containers → Kubernetes → GPU/inference deployment → AWS → scaling/observability → threat modelling → permissions/governance | Deployed platform, load tests and threat model |
-| 10 | Enterprise AI Architecture and Capstone | 24–30 | Requirements/NFRs → reference architecture → integration → production readiness → cost/security/reliability → architecture defence | Integrated AI Engineering Platform and final architecture review |
+| 1 | [Neural Networks and LLM Foundations](modules/01-foundations/README.md) | 1–2 | Neurons → forward pass → loss → gradients → backpropagation → training → language modelling → tokenisation → embeddings → attention → transformers → generation | NumPy neural network, autograd exercise, tokenizer, attention and tiny GPT |
+| 2 | [Model Engineering and Selection](modules/02-model-engineering/README.md) | 3–4 | Model families → checkpoints → weight formats → memory → precision → quantisation → sampling → fine-tuning → LoRA/QLoRA → selection | Model inspection, memory estimation, quantisation comparison, fine-tuning and model-selection scorecard |
+| 3 | [Data and Knowledge Architecture](modules/03-data-knowledge/README.md) | 5–6 | Ingestion → parsing → metadata → chunking → embeddings → lexical/vector search → hybrid retrieval → reranking → permissions | Enterprise ingestion and retrieval pipeline with permission tests |
+| 4 | [Inference Engineering](modules/04-inference/README.md) | 7–9 | Prefill/decode → KV cache → memory and compute → serving engines → batching/scheduling → caching → benchmarking → capacity | Serving benchmarks, concurrency tests and capacity model |
+| 5 | [Evaluation and AI Reliability](modules/05-evaluation/README.md) | 10–12 | Evaluation goals → datasets → retrieval metrics → generation metrics → judges/human review → agent trajectories → regression → monitoring | Golden dataset, evaluation framework and release gates |
+| 6 | [Agent Engineering](modules/06-agent-engineering/README.md) | 13–15 | Workflow versus agent → tools → structured outputs → planning → context → memory/state → MCP → retries/recovery/approval | Custom tool-using agent, MCP server/client and framework comparison |
+| 7 | [Harness Engineering and AI-native SDLC](modules/07-harness-sdlc/README.md) | 16–18 | Repository context → tools/environment → sandbox → checkpoints → test feedback → trace/recovery → specification → coding/test/review | Controlled coding agent and specification-driven workflow |
+| 8 | [Multi-agent Systems and Reinforcement Learning](modules/08-multi-agent-rl/README.md) | 19–20 | Single versus multi-agent → supervisor/worker → delegation → shared state → coordination → RL state/action/reward/policy → preference optimisation | Multi-agent comparison and small GridWorld RL exercise |
+| 9 | [AI Infrastructure, Security and Governance](modules/09-infrastructure-security/README.md) | 21–23 | Containers → Kubernetes → GPU/inference deployment → AWS → scaling/observability → threat modelling → permissions/governance | Deployed platform, load tests and threat model |
+| 10 | [Enterprise AI Architecture and Capstone](modules/10-capstone/README.md) | 24–30 | Requirements/NFRs → reference architecture → integration → production readiness → cost/security/reliability → architecture defence | Integrated AI Engineering Platform and final architecture review |
+
+Select any module name in the table to open its module page. The detailed sections below also link directly to those pages.
 
 ## Module detail
 
-### Module 1 — Neural Networks and LLM Foundations (Weeks 1–2)
+### [Module 1 — Neural Networks and LLM Foundations](modules/01-foundations/README.md) (Weeks 1–2)
 
 Objective: understand how neural networks learn and how transformers generate text.
 
@@ -33,7 +35,7 @@ Week 2: language modelling, tokenisation, embeddings, positional information, se
 
 Deliverables: first Knowledge Assistant vertical slice; NumPy neuron and network; backpropagation exercise; tokenizer; attention implementation; tiny GPT.
 
-### Module 2 — Model Engineering and Selection (Weeks 3–4)
+### [Module 2 — Model Engineering and Selection](modules/02-model-engineering/README.md) (Weeks 3–4)
 
 Objective: inspect, compare, adapt and select models using quality, resource, latency, cost, licensing and privacy constraints.
 
@@ -43,7 +45,7 @@ Week 4: FP32/FP16/BF16/INT8/INT4, quantisation, sampling, fine-tuning, LoRA/QLoR
 
 Deliverable: model comparison and adaptation laboratory.
 
-### Module 3 — Data and Knowledge Architecture (Weeks 5–6)
+### [Module 3 — Data and Knowledge Architecture](modules/03-data-knowledge/README.md) (Weeks 5–6)
 
 Objective: design reliable enterprise ingestion and retrieval systems.
 
@@ -53,7 +55,7 @@ Week 6: embeddings, vector and lexical retrieval, hybrid search, rank fusion, re
 
 Deliverable: enterprise knowledge ingestion and retrieval pipeline.
 
-### Module 4 — Inference Engineering (Weeks 7–9)
+### [Module 4 — Inference Engineering](modules/04-inference/README.md) (Weeks 7–9)
 
 Objective: understand model serving, compute/memory constraints and performance engineering.
 
@@ -65,7 +67,7 @@ Week 9: TTFT, TPOT, throughput, concurrency, latency, cost per token and capacit
 
 Deliverable: serving and performance laboratory. Apple Silicon local experiments are not treated as CUDA benchmarks; cloud NVIDIA GPUs are used when necessary.
 
-### Module 5 — Evaluation and AI Reliability (Weeks 10–12)
+### [Module 5 — Evaluation and AI Reliability](modules/05-evaluation/README.md) (Weeks 10–12)
 
 Objective: measure task quality and system reliability.
 
@@ -77,7 +79,7 @@ Week 12: agent trajectory evaluation, regression, tracing, failure analysis, pro
 
 Deliverable: reusable evaluation framework.
 
-### Module 6 — Agent Engineering (Weeks 13–15)
+### [Module 6 — Agent Engineering](modules/06-agent-engineering/README.md) (Weeks 13–15)
 
 Objective: build controlled agents that use tools and manage state safely.
 
@@ -89,7 +91,7 @@ Week 15: persistence, timeouts, retries, recovery, permissions, approval gates a
 
 Deliverable: custom tool-using agent and MCP integration.
 
-### Module 7 — Harness Engineering and AI-native SDLC (Weeks 16–18)
+### [Module 7 — Harness Engineering and AI-native SDLC](modules/07-harness-sdlc/README.md) (Weeks 16–18)
 
 Objective: engineer the environment and feedback loops that make agents reliable.
 
@@ -101,7 +103,7 @@ Week 18: requirements, specifications, acceptance criteria, implementation plans
 
 Deliverable: controlled coding-agent harness and specification-driven SDLC workflow.
 
-### Module 8 — Multi-agent Systems and Reinforcement Learning (Weeks 19–20)
+### [Module 8 — Multi-agent Systems and Reinforcement Learning](modules/08-multi-agent-rl/README.md) (Weeks 19–20)
 
 Objective: understand agent coordination and RL foundations without turning the programme into an RL research course.
 
@@ -111,7 +113,7 @@ Week 20: state, action, reward, policy, value, exploration, reward hacking, SFT,
 
 Deliverable: compare single-agent and multi-agent approaches; complete a small GridWorld RL exercise.
 
-### Module 9 — AI Infrastructure, Security and Governance (Weeks 21–23)
+### [Module 9 — AI Infrastructure, Security and Governance](modules/09-infrastructure-security/README.md) (Weeks 21–23)
 
 Objective: deploy and operate secure, scalable AI workloads.
 
@@ -123,7 +125,7 @@ Week 23: threat modelling, prompt injection, secrets, PII, least privilege, tool
 
 Deliverable: deployed AI platform, load-test report and threat model.
 
-### Module 10 — Enterprise AI Architecture and Capstone (Weeks 24–30)
+### [Module 10 — Enterprise AI Architecture and Capstone](modules/10-capstone/README.md) (Weeks 24–30)
 
 Objective: integrate the platform and defend architecture decisions.
 
