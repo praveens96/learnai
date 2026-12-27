@@ -62,7 +62,7 @@ Follow the lesson pages first; they explain what to learn and when to use each r
 ## Important mapping decisions
 
 - Micrograd is a coding walkthrough for a scalar neuron and reverse-mode autodiff. It is not a NumPy implementation of our first notebook.
-- 3Blue1Brown is only a visual-intuition companion for gradient descent. It must not be listed as the implementation resource for a neuron.
+- 3Blue1Brown's neural-network primer is the learner-first visual introduction for Lessons 01–02; its Gradient Descent lesson is a separate visual-intuition companion for optimisation. Neither replaces the course-authored implementation guide.
 - Makemore introduces bigram language modelling and then a neural version; our Notebook 08 is a deliberately smaller statistical model.
 - The tokenizer assignment is byte-level BPE without regex pre-tokenisation; do not claim equivalence to tiktoken or minbpe.
 - The Illustrated Transformer shows the original encoder-decoder design. The GPT implementation uses decoder-only causal self-attention.
@@ -72,6 +72,9 @@ Follow the lesson pages first; they explain what to learn and when to use each r
 
 | Resource | Source checked | Relevant content checked | Status |
 |---|---|---|---|
+| 3Blue1Brown — But what is a Neural Network? | Yes | Full-video description and published chapter list, including neurons, layers, weights/biases and ReLU vs sigmoid | Verified as learner-first visual introduction for Lessons 01–02 |
+| OpenStax — Introduction to Neural Networks, section 7.1 | Yes | Neurons, weights, biases, activation functions and worked example | Verified as written companion for Lessons 01–02 |
+| NumPy — matmul | Yes | API reference for matrix multiplication | Verified as optional Lesson 02 reference |
 | Karpathy Zero to Hero | Yes | Course overview and lecture ordering | Verified for course scope |
 | Micrograd lecture | Yes | Published chapter list | Verified for mapped chapters |
 | Micrograd repository | Yes | README, demo and scalar-value description | Verified as source reference |
@@ -86,4 +89,4 @@ Follow the lesson pages first; they explain what to learn and when to use each r
 | Tiny Shakespeare dataset | Yes | Dataset file exists in Karpathy's public repository | Verified as dataset source |
 | Hugging Face LLM Course | Yes | Course landing page | Partially verified for individual chapter mapping |
 
-Last checked: 2026-12-25. Recheck version-sensitive library documentation when implementing. Source verification does not prove that our course notebooks have been executed.
+Last checked: 2026-12-27 for the learner-first resources above; remaining original source mappings last checked 2026-12-25. Recheck version-sensitive library documentation when implementing. Source verification does not prove that our course notebooks have been executed.
