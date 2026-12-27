@@ -65,3 +65,19 @@ Internal course-maintainer log for design decisions, publishing changes, validat
 - Moved workload arithmetic, course-design approval checks, execution evidence and resource provenance into the maintainer design-review record.
 - Reframed concept-sequence completion guidance as learner outcomes rather than module-design approval.
 - Marked concept sequence, resource catalogue and implementation specifications as optional references rather than required learner reading.
+
+
+## 2026-12-27 — Curriculum scope refresh and Jupyter onboarding
+
+- Refreshed the 30-week roadmap and module overviews 02–10 without changing the ten-module structure or the overall schedule.
+- Added task-aware model selection/routing and local-versus-hosted model trade-offs to Module 2.
+- Expanded Module 3 into Data, Knowledge and Context Architecture, including runtime context assembly, provenance, freshness, permissions, memory and ContextOps.
+- Added agent-workload economics and task-aware routing to Module 4.
+- Expanded Module 5 around eval-driven development, CI quality gates and continuous evaluation/assurance.
+- Added event-driven, proactive agent workflows to Module 6. “Zero-prompt” is documented as a working label for proactive interaction, not a claim that the system has no instructions or policies; no-op is a valid decision.
+- Reframed Module 7 around the full SDD lifecycle, harness engineering and an AI Software Factory, including brownfield and greenfield workflows.
+- Added MCP/A2A interoperability concepts to Module 8 and secure agent sandboxes, policy gateways and durable execution to Module 9.
+- Expanded the capstone to one shared platform with the Enterprise Knowledge Assistant and Agentic SDLC applications, including a review-gated proactive workflow.
+- Updated the public learner guide with a macOS uv/JupyterLab setup that separates the JupyterLab tool environment from the project notebook kernel. Added root ignore entries for local virtual environments and notebook caches.
+- Checked internal relative links in the updated roadmap, implementation index and module overviews; no broken relative links were found.
+- This was a curriculum-scope update only. It does not mean later-module resources have been verified or that their detailed implementation guides, lessons, notebooks or projects are complete.
