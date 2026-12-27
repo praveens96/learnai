@@ -124,6 +124,12 @@ Useful points to revisit after the full viewing:
 - 11:34 — counting weights and biases
 - 17:03 — ReLU versus sigmoid
 
+### Read / interact when you want to explore the diagrams at your own pace
+
+[3Blue1Brown — The Structure of a Neural Network](https://www.3blue1brown.com/lessons/neural-networks/)
+
+This is the written, interactive companion to the visual introduction. Focus on **Neurons** and **How Information Passes Between Layers**. Try the interactive parts rather than only reading the text.
+
 ### Read when you want a slower written explanation
 
 [OpenStax — Introduction to Neural Networks, section 7.1](https://openstax.org/books/principles-data-science/pages/7-1-introduction-to-neural-networks)
