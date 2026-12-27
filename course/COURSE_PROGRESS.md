@@ -4,7 +4,7 @@ Internal course-maintainer tracker for curriculum design, resource verification 
 
 | Module | Design review | Resource verification | Implementation specs | Learning | Assessment |
 |---|---|---|---|---|---|
-| 1. Foundations | In review — learner-first pilot | Core resources mapped; learner-first resources for Lessons 01–02 checked | Detailed specifications for notebooks 01–14; pilot notebooks 01–02 created and clean-kernel executed | Learner review in progress | Not attempted |
+| 1. Foundations | In review — learner-first pilot | Resources mapped; first-lesson resource set checked | 14 planned; 2 runnable notebooks clean-kernel executed; 12 specifications only | Learner review in progress | Not attempted |
 | 2. Model engineering | Planned | Not started | Module overview only | Not started | Not attempted |
 | 3. Data and knowledge | Planned | Not started | Module overview only | Not started | Not attempted |
 | 4. Inference | Planned | Not started | Module overview only | Not started | Not attempted |
@@ -34,6 +34,8 @@ Internal course-maintainer tracker for curriculum design, resource verification 
 | 2026-12-25 | Module 1 corrected draft | Fixed data, shapes, formulas, architecture choices, specific gradient check, tokenizer limitations, reusable Transformer source, EOS handling, resource chapters and time budget | Awaiting learner review; notebooks not generated or executed | Review corrected documents |
 
 | 2026-12-27 | Module 1 learner-experience pilot | Added learner-first Lessons 01–02, runnable notebooks 01–02, course-level implementation index, direct roadmap module links and fork-and-learn instructions | Pilot notebooks executed from clean kernels; navigation links checked | Obtain learner and external reviewer feedback before scaling the lesson template |
+
+| 2026-12-27 | Module 1 learner/maintainer separation | Revised module README, notebook inventory, linked two-week study plan, optional reference links, concise pilot specifications, and maintainer-only review records | Fourteen planned notebooks now distinguished from two runnable pilot files; workload and verification records separated from learner pages | Review updated module landing page and optional references |
 
 ## Notebook completion rule
 
