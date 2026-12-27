@@ -3,8 +3,7 @@
 - Module: 01 — Neural Networks and LLM Foundations
 - Duration: 2 weeks
 - Planned study time: 40 hours (20 hours per week)
-- Status: Draft for review; not approved
-- Companion documents: [Resources](resources.md) · [Implementation guide](implementation-guide.md) · [Module overview](README.md)
+This is an optional reference map. The learner path is the [Module 1 README](README.md) and the lesson pages.
 
 ## Start learning
 
