@@ -53,3 +53,15 @@ Internal course-maintainer log for design decisions, publishing changes, validat
 - Removed maintainer resume/status files from the learner's required path and labelled them as internal course-maintainer records.
 - Updated the repository front page so new learners are directed to the learner guide rather than the maintainer's current development status.
 - Module 1 remains in review; only the first two lessons and notebooks are the current learner-facing pilot.
+
+
+## 2026-12-27 — Module 1 learner and maintainer material separated
+
+- Clarified that Module 1 contains 14 planned notebooks but only notebooks 01 and 02 are published as runnable files.
+- Replaced the unlinked notebook inventory with a status-aware map: runnable links for 01–02 and specification links for 03–14.
+- Rewrote the Module 1 two-week schedule so each day points to the actual lesson, runnable notebook or planned specification.
+- Replaced the duplicated cell tables for notebooks 01–02 in the implementation guide with short technical summaries; learner explanations remain beside the code cells in each notebook.
+- Retained cell-level specifications for notebooks 03–14 as temporary authoring documents until runnable notebooks are published.
+- Moved workload arithmetic, course-design approval checks, execution evidence and resource provenance into the maintainer design-review record.
+- Reframed concept-sequence completion guidance as learner outcomes rather than module-design approval.
+- Marked concept sequence, resource catalogue and implementation specifications as optional references rather than required learner reading.
