@@ -1,10 +1,12 @@
 # Module 1 — Implementation Guide (Corrected)
 
 - Duration: Weeks 1–2; 40 hours planned.
-- Status: Corrected cell-level specification; still requires learner review and execution validation.
-- Companion pages: [Concept sequence](concept-sequence.md) · [Resources](resources.md) · [Module overview](README.md).
+- Status: Module 1 cell-level guide. Pilot notebooks 01 and 02 have been created and clean-kernel executed; notebooks 03–14 remain specifications only.
+- Companion pages: [Module overview and lesson path](README.md) · [Lesson 01](lessons/01-neuron/README.md) · [Lesson 02](lessons/02-forward-propagation/README.md) · [Concept sequence](concept-sequence.md) · [Resources](resources.md) · [Course master implementation index](../../IMPLEMENTATION_GUIDE.md).
 
-> This document specifies what each notebook cell must contain and how it must be checked. The notebook files have not all been created or executed. A cell specification is not evidence that a notebook runs.
+> **Learner route:** start with the Module 1 README and follow the lesson pages. This file is the Module 1 implementation reference, not the first reading assignment. For the entire course, use the [master implementation index](../../IMPLEMENTATION_GUIDE.md).
+>
+> This document specifies what each notebook cell must contain and how it must be checked. Only notebooks 01 and 02 have been created and executed so far; notebooks 03–14 remain specifications. A specification is not evidence that a notebook runs.
 
 ## 1. Corrections in this version
 
@@ -103,74 +105,121 @@ tests/
 
 # Week 1 — Neural networks and learning
 
-## Notebook 01 — neuron_from_scratch.ipynb
 
+## Notebook 01: Neuron
+
+- Notebook: [01_neuron_from_scratch.ipynb](notebooks/01_neuron_from_scratch.ipynb)
+- Lesson: [Lesson 01 — Understand a Neuron](lessons/01-neuron/README.md)
 - Target implementation time: 45 minutes.
 - Objective: calculate one neuron's weighted sum and activation for one example and a batch.
-- Resource: [Micrograd lecture](https://www.youtube.com/watch?v=VMj-3S1tku0), neuron chapter at 00:52:52 for conceptual/coding context. The NumPy exercise is specified here. 3Blue1Brown Gradient Descent is not the implementation resource for this notebook.
+- Framework: NumPy.
 - Prerequisites: Python functions, NumPy arrays, multiplication and addition.
-- Forward-only: this notebook does not train parameters or calculate gradients.
+- Scope: forward computation only; no loss, gradients or parameter updates.
 
 **Fixed example**
 
-~~~python
+```python
 x = np.array([2.0, 3.0])
 w = np.array([0.5, -0.25])
 b = 0.1
-~~~
+```
 
-Expected weighted sum: dot(x,w)+b = 0.35.
+Expected weighted sum: dot(x, w) + b = 0.35.
 
-| Cell | Type | Exact content and operation | Expected result / test |
+| Notebook cell | Type | Learner activity | Expected result / test |
 |---:|---|---|---|
-| 1 | Markdown | Explain feature vector, one weight per feature, scalar bias, pre-activation z and activated output | Distinguish z from activation(z) |
-| 2 | Code | Import NumPy | Import succeeds |
-| 3 | Code | Define fixed x, w and b above | x.shape and w.shape are (2,) |
-| 4 | Code | Calculate z = np.dot(x,w)+b | isclose(z,0.35) |
-| 5 | Code | Implement ReLU with np.maximum(0,v) and tanh with np.tanh(v) | Both accept scalar and array inputs |
-| 6 | Code | Apply both activations to z | ReLU=0.35; tanh approximately 0.3363755443 |
-| 7 | Code | Change only w[0] from 0.5 to 0.75 | New z=0.85 |
-| 8 | Code | Restore w; change b from 0.1 to 0.4 | New z=0.65 |
-| 9 | Code | Restore b; use x_changed=[1.0,2.0] | New z=0.10 |
-| 10 | Code | Define X=[[2,3],[1,2],[-1,4]]; calculate X @ w + b | Shape (3,); values [0.35,0.10,-1.40] |
-| 11 | Code | Apply ReLU to batch output | [0.35,0.10,0.00] |
-| 12 | Code | Assert scalar and batch values with isclose/allclose | All assertions pass |
-| 13 | Markdown | Record what changed when one input, one weight or bias changed | Explain weight-specific contribution versus bias shift |
+| 1 | Markdown | State objective, prerequisites, scope and how to work through the notebook | Learner knows this is a forward-only exercise |
+| 2 | Markdown | Introduce inputs, weights and bias | Terms are explained before code |
+| 3 | Code | Import NumPy and define fixed x, w and b | x and w shapes are (2,) |
+| 4 | Markdown | Explain weighted sum and pre-activation | Equation and distinction from activated output |
+| 5 | Code | Calculate dot(x,w)+b | 0.35 |
+| 6 | Markdown | Explain why non-linearity is useful; introduce ReLU and tanh | Significance and behaviour introduced |
+| 7 | Code | Implement ReLU and tanh; print results for z | ReLU=0.35; tanh≈0.3363755443 |
+| 8 | Markdown | Ask learner to predict activation of -1.4 | Pause-before-running prompt |
+| 9 | Code | Compare ReLU and tanh for -1.4, 0 and 0.35 | ReLU=[0,0,0.35] |
+| 10 | Markdown | Explain how one input's weight controls its contribution | Only one weight changes |
+| 11 | Code | Change first weight from 0.5 to 0.75 | New weighted sum=0.85 |
+| 12 | Markdown | Explain the bias as a shared offset | Bias is independent of any one feature |
+| 13 | Code | Change bias from 0.1 to 0.4 | New weighted sum=0.65 |
+| 14 | Markdown | Explain the effect of changing an input | Parameters remain fixed |
+| 15 | Code | Change input to [1,2] | New weighted sum=0.10 |
+| 16 | Markdown | Explain batch rows and shared weights | Multiple examples use the same neuron |
+| 17 | Code | Process three examples with X @ w + b, then apply ReLU | Shapes and expected values [0.35,0.10,-1.40] and [0.35,0.10,0.00] |
+| 18 | Markdown | Summarise vocabulary and give learner-led experiments | Add a feature/weight; explain why this is not training |
 
 Required experiments:
-- Test ReLU and tanh at -1.4, 0 and 0.35.
-- Change one weight at a time.
-- Add a third input and third weight.
+- Compare ReLU and tanh for negative, zero and positive inputs.
+- Change one weight at a time, then change the bias.
+- Add a third input and matching weight.
 
-Completion: notebook runs; assertions pass; learner explains input, weight, bias, pre-activation and activation; learner can add a feature.
+Completion: notebook runs top-to-bottom; assertions pass; learner can explain input, weight, bias, pre-activation and activation; learner can add a feature without breaking array dimensions.
 
-## Notebook 02 — forward_propagation_numpy.ipynb
+## Notebook 02: Forward Propagation
 
-- Target implementation time: 1 hour.
+- Notebook: [02_forward_propagation_numpy.ipynb](notebooks/02_forward_propagation_numpy.ipynb)
+- Lesson: [Lesson 02 — From One Neuron to a Network](lessons/02-forward-propagation/README.md)
+- Target implementation time: 60 minutes.
 - Objective: compose neurons into a two-layer network and calculate a batched forward pass.
 - Framework: NumPy.
-- Prerequisite: Notebook 01.
+- Prerequisite: Notebook 01 and basic matrix/array operations.
+- Scope: forward propagation only; weights are fixed and are not trained.
 
-**Fixed dimensions:** batch B=4, input D=2, hidden H=3, output O=1. X=(4,2), W1=(2,3), b1=(1,3), W2=(3,1), b2=(1,1).
+**Network dimensions**
 
-| Cell | Type | Exact content and operation | Expected result / test |
+- Batch B=4, input features D=2, hidden neurons H=3, output O=1.
+- X=(4,2), W1=(2,3), b1=(1,3), Z1/A1=(4,3), W2=(3,1), b2=(1,1), Z2=(4,1).
+
+**Pedagogical parameter values**
+
+Use deliberately chosen parameters for the first walkthrough so the hidden layer has visible, different activations. Random initialisation is a later experiment, not the first demonstration.
+
+```python
+W1 = np.array([[1.0, -1.0, 0.5],
+               [0.5,  0.5, -1.0]])
+b1 = np.array([[-0.25, 0.25, 0.75]])
+W2 = np.array([[0.2], [-0.3], [0.5]])
+b2 = np.array([[0.1]])
+```
+
+For X=[[0,0],[0,1],[1,0],[1,1]], expected A1 is:
+```text
+[[0.00, 0.25, 0.75],
+ [0.25, 0.75, 0.00],
+ [0.75, 0.00, 1.25],
+ [1.25, 0.00, 0.25]]
+```
+Expected output Z2 flattened: [0.4, -0.075, 0.875, 0.475].
+
+| Notebook cell | Type | Learner activity | Expected result / test |
 |---:|---|---|---|
-| 1 | Markdown | Draw X → affine → ReLU → affine → output and explain dimensions | Every multiplication is dimensionally valid |
-| 2 | Code | Import NumPy; create rng with default_rng(7) | Reproducible |
-| 3 | Code | Define X=[[0,0],[0,1],[1,0],[1,1]] as float64 | Shape (4,2) |
-| 4 | Code | Initialise W1=rng.normal(0,0.2,(2,3)); b1=zeros((1,3)) | Shapes (2,3),(1,3) |
-| 5 | Code | Initialise W2=rng.normal(0,0.2,(3,1)); b2=zeros((1,1)) | Shapes (3,1),(1,1) |
-| 6 | Code | Implement affine(A,W,b)=A@W+b | X with W1 returns (4,3) |
-| 7 | Code | Calculate Z1 and ReLU activation A1 | Both (4,3) |
-| 8 | Code | Calculate Z2=affine(A1,W2,b2) | (4,1), finite |
-| 9 | Code | Wrap operations in forward(X), returning Z1,A1,Z2 | Matches stepwise results |
-| 10 | Code | Run one example as X[:1] | Output shape stays (1,1) |
-| 11 | Code | Add shape and finite-value assertions | All pass |
-| 12 | Markdown | Record each matrix shape and explain batch versus feature dimensions | Learner can derive W1/W2 shapes |
+| 1 | Markdown | State objective, prerequisites and forward-only scope | No training claim |
+| 2 | Markdown | Explain why one neuron is extended into layers | Network purpose understood |
+| 3 | Markdown | Explain B, D, H, O and derive every array shape | Shape contract explicit |
+| 4 | Code | Import NumPy and define four two-feature examples | X shape=(4,2) |
+| 5 | Markdown | Explain why deliberately chosen parameters are used first | Visible activations, random init deferred |
+| 6 | Code | Define W1 and b1 | Shapes (2,3) and (1,3) |
+| 7 | Markdown | Explain affine transformation Z=XW+b and matrix dimensions | Inner dimensions must match; bias broadcasts |
+| 8 | Code | Implement affine(A,W,b) and calculate Z1 | Z1 shape=(4,3) |
+| 9 | Markdown | Explain hidden ReLU activation | Same batch and neuron axes retained |
+| 10 | Code | Calculate A1 and compare with expected matrix | All values match |
+| 11 | Markdown | Explain how the output layer consumes hidden activations | Three hidden values become one output |
+| 12 | Code | Define W2/b2 and calculate Z2 | Shape=(4,1); expected outputs match |
+| 13 | Markdown | Explain why the forward pass should be reusable | Intermediate values useful for inspection |
+| 14 | Code | Define forward(inputs) returning Z1, A1 and Z2 | Matches stepwise calculations |
+| 15 | Markdown | Explain single-example versus batched input | Batch dimension remains present |
+| 16 | Code | Run forward on X[:1] | Input=(1,2), output=(1,1), output=0.4 |
+| 17 | Markdown | Explain executable shape/finiteness checks | Assertions are part of the engineering workflow |
+| 18 | Code | Assert all matrix shapes and finite values | All checks pass |
+| 19 | Markdown | Set three experiments and explain what this notebook has not done | Batch-size, hidden-width and shape-mismatch experiments; no training |
 
-Experiments: change H from 3 to 5; change batch size without changing parameter shapes; deliberately create a shape mismatch and explain the exception.
+Required experiments:
+- Change batch size to two; parameter shapes must remain unchanged.
+- Increase hidden width and update W1, b1 and W2 consistently.
+- Deliberately create a matrix-shape mismatch and explain the error.
 
-Completion: single and batch forward passes work; all intermediate shapes documented.
+Completion: full-batch and single-example forward passes work; all shapes and finite-value checks pass; learner can derive W1/W2 shapes and explain why this remains a fixed-parameter network.
+
+**Pilot validation:** both pilot notebooks were executed from clean Python kernels during this review using Python 3.13.5 and NumPy 2.3.5. Notebook 01 produced all expected scalar and batch values. Notebook 02 produced the expected hidden activation matrix and output values. This validates the two pilot notebooks only; it does not validate the remaining Module 1 specifications or the learner's local Mac environment.
 
 ## Notebook 03 — loss_functions.ipynb
 
