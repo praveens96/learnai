@@ -79,13 +79,16 @@ The daily hours include lesson reading, resource study, hands-on work and review
 
 This is a guide, not a deadline. If a concept takes longer, spend the time to understand it and adjust the schedule.
 
-## Optional reference documents
+## Optional learner references
 
 You can skip these on your first pass. The lesson pages already tell you what to read and when.
 
-- [Concept sequence](concept-sequence.md) — the dependency map for the full module.
-- [Resource catalogue](resources.md) — a broader list of books, videos, papers and documentation. Use the lesson pages for the recommended order.
-- [Module 1 implementation guide](implementation-guide.md) — a technical specification for course contributors and for notebooks that have not yet been published. It is not a second lesson or required reading.
+- [Concept sequence](concept-sequence.md) — a dependency map if you want to see how the topics connect.
+- [Resource catalogue](resources.md) — a broader list of videos, books and documentation. Use the lesson pages for the recommended order.
+
+## Course contributor reference
+
+The [Module 1 implementation specification](implementation-guide.md) is for people authoring or reviewing the course, especially the 12 notebooks that are not published yet. Learners do not need to open it.
 
 ## Parallel engineering project (optional)
 
