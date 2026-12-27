@@ -57,10 +57,10 @@ uv pip install --python .venv/bin/python numpy ipykernel
 Launch JupyterLab from the repository folder:
 
 ```bash
-jupyter lab course/modules/01-foundations/notebooks
+jupyter lab
 ```
 
-Open a notebook, then select **Python (learnai)** as its kernel if it is not selected automatically. Run the current cell with **Shift + Enter**. The kernel uses the project's `.venv`, where NumPy is installed.
+JupyterLab opens the folder you launched it from. In its file browser, open `course/modules/01-foundations/notebooks` and select the notebook. Then select **Python (learnai)** as its kernel if it is not selected automatically. Run the current cell with **Shift + Enter**. The kernel uses the project's `.venv`, where NumPy is installed.
 
 If macOS says `jupyter: command not found`, add uv's tool executable directory to your shell path and open a new Terminal window:
 
