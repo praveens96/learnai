@@ -57,7 +57,7 @@ The daily hours include lesson reading, resource study, hands-on work and review
 
 | Day | Hours | Study focus and linked work |
 |---:|---:|---|
-| 1 | 4 | Begin with [Lesson 01](lessons/01-neuron/README.md) and [Notebook 01](notebooks/01_neuron_from_scratch.ipynb). Start the parallel [Knowledge Assistant project specification](implementation-guide.md#project-p0-first-knowledge-assistant) if you are following the product track. |
+| 1 | 4 | Begin with [Lesson 01](lessons/01-neuron/README.md) and [Notebook 01](notebooks/01_neuron_from_scratch.ipynb). Start the parallel [Knowledge Assistant project specification](implementation-guide.md#3-project-p0-knowledge-assistant-vertical-slice) if you are following the product track. |
 | 2 | 3 | Revisit [Notebook 01](notebooks/01_neuron_from_scratch.ipynb): experiment with inputs, weights, bias and activation functions. Explain each change in your own words. |
 | 3 | 3 | Study [Lesson 02](lessons/02-forward-propagation/README.md) and complete [Notebook 02](notebooks/02_forward_propagation_numpy.ipynb). |
 | 4 | 3 | Learn loss and derivatives: [Notebook 03 specification](implementation-guide.md#notebook-03-loss-functions) and [Notebook 04 specification](implementation-guide.md#notebook-04-derivatives-and-gradients). |
