@@ -6,7 +6,7 @@ Internal course-maintainer tracker for curriculum design, resource verification 
 |---|---|---|---|---|---|
 | 1. Foundations | In review — learner-first pilot | Resources mapped; first-lesson resource set checked | 14 planned; 2 runnable notebooks clean-kernel executed; 12 specifications only | Learner review in progress | Not attempted |
 | 2. Model engineering | Planned | Not started | Module overview only | Not started | Not attempted |
-| 3. Data, knowledge and context | Planned | Not started | Module overview only | Not started | Not attempted |
+| 3. Data, knowledge, graphs and context | Planned | Not started | Module overview only | Not started | Not attempted |
 | 4. Inference | Planned | Not started | Module overview only | Not started | Not attempted |
 | 5. Evaluation | Planned | Not started | Module overview only | Not started | Not attempted |
 | 6. Agent engineering | Planned | Not started | Module overview only | Not started | Not attempted |
