@@ -92,6 +92,12 @@ Notice how the inner dimensions line up: (4, 2) @ (2, 3) produces (4, 3). Then (
 
 A helpful way to read matrix multiplication is: **the output has the same number of rows as the left matrix and the same number of columns as the right matrix. The two inner dimensions must match.**
 
+### What do those hidden neurons actually do?
+
+All three hidden neurons receive the same two input values, but each has its own weights and bias. So they calculate three different weighted combinations. After ReLU, the input [0, 0] becomes [0, 0.25, 0.75] in our deliberately chosen example. For [1, 0], the hidden values become [0.75, 0, 1.25].
+
+This is the important idea: **a layer creates several different views of the same input**. The next layer can combine those intermediate values. In a trained network, the weights are learned from data; our example values are hand-picked only to make the calculations visible.
+
 ## 4. Learn from these resources
 
 ### Required visual revisit
@@ -107,6 +113,12 @@ If you watched the whole 3Blue1Brown video in Lesson 01, revisit these parts:
 - 13:26 — notation and linear algebra
 
 If you have not watched the full video, start at **0:00 first**. The chapter markers are revision points, not substitutes for the setup.
+
+### Read / interact to see how layers pass information
+
+[3Blue1Brown — The Structure of a Neural Network](https://www.3blue1brown.com/lessons/neural-networks/)
+
+Read **How Information Passes Between Layers**. It uses a handwritten-digit example to show how one layer can respond to a pattern and how the next layer can combine those responses.
 
 ### Read to reinforce the network structure
 
