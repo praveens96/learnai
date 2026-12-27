@@ -11,7 +11,7 @@ Module 1 learner-experience pilot: Lessons 01–02.
 - Overall programme: 30 weeks, 10 modules.
 - Repository duplicate-path issue: corrected; the accidental course/modules/modules directory is removed.
 - Module 1: concept sequence, resource map and corrected implementation guide for notebooks 01–14 are committed as drafts; remaining specifications now include pinned sample data, a specific XOR gradient-check target, explicit EOS-optional generation, canonical Transformer helper-file reuse and a consistent experiments/ directory layout. Awaiting learner review and approval.
-- Module 1 notebooks: not yet generated or executed as a complete module.
+- Module 1 notebooks: pilot notebooks 01–02 created and clean-kernel checked locally; notebooks 03–14 remain specifications only.
 - Modules 2–10: roadmap and module overview pages committed; detailed concept/resource/implementation documents pending.
 - Learning execution: not started.
 - Capstone: Day 1 build planned; implementation not yet started.
@@ -51,11 +51,11 @@ First assignment:
 
 ## Next actions
 
-1. Review the corrected concept order, resource mapping and implementation guide.
-2. Check whether the cell-by-cell detail is now sufficient to build the notebooks without guessing.
-3. Agree further revisions before marking Module 1 approved.
-4. After approval, generate and execute notebooks incrementally; validate each from a clean kernel.
-5. Build the Day 1 Knowledge Assistant slice and record its tests.
+1. Learner reviews Lessons 01–02 and tries the two pilot notebooks in their own development environment.
+2. Capture feedback on the explanation sequence, resource guidance and point where hands-on begins.
+3. Revise this pattern before applying it to Lessons 03 onward.
+4. Keep Module 1 in review until the full set of notebook specifications, resources and assessments are approved.
+5. Continue building the Day 1 Knowledge Assistant slice when the learning pilot is accepted.
 
 ## Decisions to preserve
 
