@@ -1,10 +1,10 @@
-# Course Progress Tracker
+# Course Design and Publishing Tracker — Maintainers
 
-Update only when there is evidence in a notebook, experiment report, notes or assessment.
+Internal course-maintainer tracker for curriculum design, resource verification and publishing. It is not an individual learner progress tracker.
 
 | Module | Design review | Resource verification | Implementation specs | Learning | Assessment |
 |---|---|---|---|---|---|
-| 1. Foundations | In review — corrected after audit | Source pages and mapped chapters checked; one supplementary course mapping partial | Corrected detailed draft for notebooks 01–14; code not generated/executed | Not started | Not attempted |
+| 1. Foundations | In review — learner-first pilot | Core resources mapped; learner-first resources for Lessons 01–02 checked | Detailed specifications for notebooks 01–14; pilot notebooks 01–02 created and clean-kernel executed | Learner review in progress | Not attempted |
 | 2. Model engineering | Planned | Not started | Module overview only | Not started | Not attempted |
 | 3. Data and knowledge | Planned | Not started | Module overview only | Not started | Not attempted |
 | 4. Inference | Planned | Not started | Module overview only | Not started | Not attempted |
@@ -32,6 +32,8 @@ Update only when there is evidence in a notebook, experiment report, notes or as
 | 2026-12-25 | Module 1 first draft | Concept sequence, resource map and notebook outlines committed | Not accepted; cell specifications were too vague/ambiguous | Correct guide and review |
 | 2026-12-25 | Repository audit | Recursive tree and module directories inspected | Six duplicate nested README files removed; duplicate directory gone | Continue Module 1 review |
 | 2026-12-25 | Module 1 corrected draft | Fixed data, shapes, formulas, architecture choices, specific gradient check, tokenizer limitations, reusable Transformer source, EOS handling, resource chapters and time budget | Awaiting learner review; notebooks not generated or executed | Review corrected documents |
+
+| 2026-12-27 | Module 1 learner-experience pilot | Added learner-first Lessons 01–02, runnable notebooks 01–02, course-level implementation index, direct roadmap module links and fork-and-learn instructions | Pilot notebooks executed from clean kernels; navigation links checked | Obtain learner and external reviewer feedback before scaling the lesson template |
 
 ## Notebook completion rule
 
