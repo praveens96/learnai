@@ -42,12 +42,12 @@ Build controlled agents that use tools and manage state safely. Extend from user
 
 ## Planned projects
 
-37. tool_calling_agent.ipynb
-38. agent_state_and_memory.ipynb
-39. mcp_server_project/
-40. event_driven_proactive_agent/
-41. agent_reliability.ipynb
-42. langgraph_agent_workflow/
+39. tool_calling_agent.ipynb
+40. agent_state_and_memory.ipynb
+41. mcp_server_project/
+42. event_driven_proactive_agent/
+43. agent_reliability.ipynb
+44. langgraph_agent_workflow/
 
 ## Core resource candidates
 
