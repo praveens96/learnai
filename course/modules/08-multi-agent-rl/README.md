@@ -33,11 +33,11 @@ Understand when multiple agents are justified, how independent agents coordinate
 
 ## Planned projects
 
-48. single_vs_multi_agent.ipynb
-49. multi_agent_orchestration/
-50. multi_agent_evaluation.ipynb
-51. agent_interoperability_exercise/
-52. gridworld_rl_and_preference_experiment.ipynb
+50. single_vs_multi_agent.ipynb
+51. multi_agent_orchestration/
+52. multi_agent_evaluation.ipynb
+53. agent_interoperability_exercise/
+54. gridworld_rl_and_preference_experiment.ipynb
 
 ## Core resource candidates
 
