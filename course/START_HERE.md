@@ -1,35 +1,118 @@
-# Start Here
+# Learner Guide — Start Here
 
-Use this page whenever you return to the course.
+Welcome! This page explains how to use the course as a learner. You do **not** need to understand GitHub workflows or maintain the course's internal progress files to begin learning.
 
-## Resume in five steps
+## 1. Understand the learning flow
 
-1. Open [CURRENT.md](CURRENT.md) to see the active review task and next action.
-2. Check [COURSE_PROGRESS.md](COURSE_PROGRESS.md) for recorded completion and assessment evidence.
-3. Open the relevant module README, then follow its lesson pages in order. **The lesson page is the learner's starting point.**
-4. When a lesson says "Hands-on begins here", open that notebook and work through it in sequence. Do not begin by reading a large implementation guide.
-5. Record what you learned and any issues in [docs/progress-log.md](docs/progress-log.md), then update CURRENT.md.
+Follow this path for each module:
 
-## Navigation
+1. Open the [course roadmap](ROADMAP.md) and choose a module.
+2. Open that module's README. It explains the goals and links to the lessons.
+3. Follow the lesson pages in order. Each lesson teaches the concepts, introduces new terms, and tells you which resources to use.
+4. When a lesson says **Hands-on begins here**, open its notebook and work through it.
+5. Experiment with the code, write down what you learned, and save your work in your own copy of the repository.
 
-| Need | File |
-|---|---|
-| Course overview | [README.md](README.md) |
-| All modules and weeks | [ROADMAP.md](ROADMAP.md) |
-| Resume point | [CURRENT.md](CURRENT.md) |
-| Progress record | [COURSE_PROGRESS.md](COURSE_PROGRESS.md) |
-| Master implementation index for all modules | [IMPLEMENTATION_GUIDE.md](IMPLEMENTATION_GUIDE.md) |
-| Lesson quality rules | [LEARNING_STANDARD.md](LEARNING_STANDARD.md) |
-| Resource checking rules | [RESOURCE_VERIFICATION.md](RESOURCE_VERIFICATION.md) |
-| Contribution rules | [CONTRIBUTING.md](CONTRIBUTING.md) |
+You generally do **not** need to read the course-level implementation index or a long implementation guide before starting. A lesson links you to the exact notebook and implementation specification when you need them.
 
-### Current pilot — Module 1
+## 2. Fork the repository so you can save your work
 
+We recommend making your own copy because the course is hands-on: you will run notebooks, change parameters, add experiments and record observations.
+
+1. Sign in to GitHub and open the [LearnAI repository](https://github.com/praveens96/learnai).
+2. Select **Fork** near the top-right of the repository page. Create the fork under your own GitHub account.
+3. Clone your fork to your computer. Replace `YOUR_GITHUB_USERNAME` with your GitHub username:
+
+   ```bash
+   git clone https://github.com/YOUR_GITHUB_USERNAME/learnai.git
+   cd learnai
+   ```
+
+4. Open the folder in VS Code, or use the terminal and JupyterLab as described below.
+5. Commit your notebook changes and notes to **your fork**. You do not need to request access to or push changes to the original course repository.
+
+You can still read the lessons directly on GitHub without forking. Forking is recommended when you want to execute the work and keep your results.
+
+## 3. Set up the first two notebooks
+
+The first two pilot notebooks use Python and NumPy. You do not need to install the full toolchain for all ten modules at once; later modules will list their own additional dependencies.
+
+Create a virtual environment from the repository folder:
+
+```bash
+python3 -m venv .venv
+```
+
+Activate it:
+
+**macOS / Linux**
+```bash
+source .venv/bin/activate
+```
+
+**Windows PowerShell**
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+Install the packages needed for the first two notebooks:
+
+```bash
+python -m pip install --upgrade pip
+python -m pip install numpy jupyterlab
+```
+
+Start JupyterLab:
+
+```bash
+jupyter lab
+```
+
+Then open the notebook linked from the lesson page. You can also open the repository folder in VS Code and use its Python and Jupyter notebook support.
+
+**Note:** GitHub can display an `.ipynb` notebook, but the displayed page is not an execution environment. Run the notebook locally in JupyterLab or VS Code to change code and preserve outputs.
+
+## 4. How to study each lesson
+
+Use a simple learning loop:
+
+- Read the lesson's explanation first. Make sure the new vocabulary makes sense.
+- Follow the resource guidance. If a lesson says to watch a video from the beginning, do that before jumping to a timestamp.
+- Before running a notebook cell, predict what it will do.
+- Run it and compare the result with the expected output.
+- Change one thing at a time and observe what happens.
+- Add your own Markdown notes or experiments to the notebook.
+- Save your work in your fork. A small Git commit after each lesson is a useful checkpoint.
+
+Do not worry about completing a module on its planned calendar date. Understanding and being able to explain the work matter more than speed.
+
+## 5. Where to begin now
+
+The first two lessons are the current pilot:
+
+1. [Module 1 — Neural Networks and LLM Foundations](modules/01-foundations/README.md)
+2. [Lesson 01 — Understand a Neuron](modules/01-foundations/lessons/01-neuron/README.md)
+3. [Lesson 02 — From One Neuron to a Network](modules/01-foundations/lessons/02-forward-propagation/README.md)
+
+Start at Lesson 01, then follow the hands-on links inside each lesson. The roadmap links to all ten module overview pages, but detailed learner-facing lessons are being published module by module.
+
+## 6. Optional: track your own progress
+
+You do not need to update any status files in the original repository.
+
+For personal tracking, keep a short `MY_PROGRESS.md` file in your fork with:
+- the lesson you completed;
+- the notebook you ran;
+- experiments you tried;
+- questions or concepts you still need to revisit.
+
+You can also record notes directly in the notebooks. Keep your learning record in your fork so it stays personal to you.
+
+## Course navigation
+
+- [30-week roadmap](ROADMAP.md)
+- [Master implementation index](IMPLEMENTATION_GUIDE.md)
 - [Module 1 landing page](modules/01-foundations/README.md)
-- [Lesson 01 — Understand a Neuron](modules/01-foundations/lessons/01-neuron/README.md)
-- [Lesson 02 — From One Neuron to a Network](modules/01-foundations/lessons/02-forward-propagation/README.md)
-- [Module 1 implementation guide](modules/01-foundations/implementation-guide.md)
 
-## Important
+## A note about repository status files
 
-A module appearing in ROADMAP.md does not mean it is fully authored or approved. A module becomes approved only after its concept order, learner-facing lessons, resources, implementation specifications, expected outputs, tests, experiments and assessment meet LEARNING_STANDARD.md.
+Files named `CURRENT.md`, `COURSE_PROGRESS.md` and `docs/progress-log.md` are **course-maintainer records**. They track curriculum design, review and publishing work. They are not learner resume instructions and you can ignore them while taking the course.
