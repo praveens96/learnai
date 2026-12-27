@@ -1,6 +1,6 @@
 # Module 1 — Resource-to-Concept Map
 
-Status: Original resource map checked on 2026-12-25; the learner-first resources for Lessons 01–02 were checked on 2026-12-27. This remains a draft for learner review.
+This is an optional catalogue of resources across the module. For the learning order, follow the lesson pages; they explain what to watch or read at each point.
 
 ## How to use this page
 
@@ -12,7 +12,7 @@ Resource types:
 - **Source-code reference:** inspect after attempting the independent implementation.
 - **Dataset:** data used in a reproducible experiment.
 
-Every coding assignment also has a course-authored specification in [implementation-guide.md](implementation-guide.md). A theory resource is never presented as a substitute for the implementation guide.
+Some later notebooks are still being authored. Their implementation specifications are maintained separately; learners should use the runnable notebooks and lesson pages as they are published. A theory resource is not presented as a coding implementation.
 
 ## Start with the learner-facing lessons
 
