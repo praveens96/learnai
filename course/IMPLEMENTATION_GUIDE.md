@@ -20,7 +20,7 @@ The master index is a directory, not another reading assignment.
 |---|---|---|---|
 | 01 | Neural Networks and LLM Foundations | [Module 1 guide](modules/01-foundations/implementation-guide.md) | 14 planned notebooks; 2 runnable pilot notebooks and 12 specifications |
 | 02 | Model Engineering and Selection | Planned | Local model runs, quantisation, fine-tuning and task/model routing |
-| 03 | Data, Knowledge and Context Architecture | Planned | Ingestion, retrieval, permission-aware context assembly, memory and ContextOps |
+| 03 | Data, Knowledge and Context Architecture | Planned | Ingestion, vector/hybrid retrieval, knowledge graph/GraphRAG, permission-aware context assembly, memory and ContextOps |
 | 04 | Inference Engineering | Planned | Serving, batching, caching, agent workload routing and capacity |
 | 05 | Evaluation and AI Reliability | Planned | Retrieval/generation/trajectory evaluation, CI quality gates and continuous assurance |
 | 06 | Agent Engineering | Planned | Tool-using agent, MCP integration and bounded event-driven proactive workflow |
