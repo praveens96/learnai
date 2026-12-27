@@ -4,7 +4,7 @@ Internal course-maintainer record. Learners should follow the public [Learner Gu
 
 ## Current phase
 
-Module 1 learner-experience pilot: Lessons 01–02.
+Module 1 learner-experience pilot: Lessons 01–02, alongside a curriculum-scope refresh for Modules 2–10.
 
 ## Current status
 
@@ -13,8 +13,8 @@ Module 1 learner-experience pilot: Lessons 01–02.
 - Publication: 2 runnable pilot notebooks (01–02); notebooks 03–14 remain implementation specifications.
 - Pilot validation: notebooks 01–02 executed from clean Python kernels using Python 3.13.5 and NumPy 2.3.5; expected outputs and assertions passed.
 - Learner review: external review pending; module design remains in review.
-- Modules 2–10: module overviews and roadmap exist; learner-facing lessons and detailed practical work are still to be authored.
-- Capstone: Knowledge Assistant vertical slice is specified but not implemented.
+- Modules 2–10: roadmap and module overviews now include expanded scope for model routing, context engineering, eval-driven development, proactive agents, SDD, harness engineering, interoperability and secure agent infrastructure. Learner-facing lessons, detailed implementation guides and practical work are still to be authored; resource candidates remain unverified.
+- Capstone: shared AI Engineering Platform with Enterprise Knowledge Assistant and Agentic SDLC applications is scoped; no integrated implementation exists yet.
 
 ## Maintainer focus
 
@@ -32,4 +32,4 @@ Module 1 learner-experience pilot: Lessons 01–02.
 
 ## Last updated
 
-2026-12-27 — clarified the 14-notebook plan, the 2-of-14 publication status, and maintainer-only review responsibilities.
+2026-12-27 — refreshed the later-module curriculum scope and learner Jupyter setup; Module 1 remains a two-lesson pilot.
