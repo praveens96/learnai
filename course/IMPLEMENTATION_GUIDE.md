@@ -35,8 +35,8 @@ The master index is a directory, not another reading assignment.
 
 | Lesson | Notebook | Implementation specification |
 |---|---|---|
-| [Lesson 01 — Understand a Neuron](modules/01-foundations/lessons/01-neuron/README.md) | [Notebook 01](modules/01-foundations/notebooks/01_neuron_from_scratch.ipynb) | [Notebook 01 spec](modules/01-foundations/implementation-guide.md#notebook-01--neuron_from_scratchipynb) |
-| [Lesson 02 — From One Neuron to a Network](modules/01-foundations/lessons/02-forward-propagation/README.md) | [Notebook 02](modules/01-foundations/notebooks/02_forward_propagation_numpy.ipynb) | [Notebook 02 spec](modules/01-foundations/implementation-guide.md#notebook-02--forward_propagation_numpyipynb) |
+| [Lesson 01 — Understand a Neuron](modules/01-foundations/lessons/01-neuron/README.md) | [Notebook 01](modules/01-foundations/notebooks/01_neuron_from_scratch.ipynb) | [Notebook 01 spec](modules/01-foundations/implementation-guide.md#notebook-01-neuron) |
+| [Lesson 02 — From One Neuron to a Network](modules/01-foundations/lessons/02-forward-propagation/README.md) | [Notebook 02](modules/01-foundations/notebooks/02_forward_propagation_numpy.ipynb) | [Notebook 02 spec](modules/01-foundations/implementation-guide.md#notebook-02-forward-propagation) |
 
 ## Shared implementation standards
 
