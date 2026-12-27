@@ -48,9 +48,9 @@ Conventions:
 - Use CPU first; MPS is optional after checking availability. Apple MPS results are not CUDA benchmarks.
 - Every notebook must run top-to-bottom from a clean kernel before it is marked validated.
 
-## 3. Track B — Day 1 capstone vertical slice
+## 3. Project P0: Knowledge Assistant vertical slice
 
-### Project P0 — First Knowledge Assistant
+### Project P0: First Knowledge Assistant
 
 Target time: 2 hours across Day 1. Status: specification only; no code execution claimed.
 
