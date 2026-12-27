@@ -6,13 +6,13 @@ Internal course-maintainer tracker for curriculum design, resource verification 
 |---|---|---|---|---|---|
 | 1. Foundations | In review — learner-first pilot | Resources mapped; first-lesson resource set checked | 14 planned; 2 runnable notebooks clean-kernel executed; 12 specifications only | Learner review in progress | Not attempted |
 | 2. Model engineering | Planned | Not started | Module overview only | Not started | Not attempted |
-| 3. Data and knowledge | Planned | Not started | Module overview only | Not started | Not attempted |
+| 3. Data, knowledge and context | Planned | Not started | Module overview only | Not started | Not attempted |
 | 4. Inference | Planned | Not started | Module overview only | Not started | Not attempted |
 | 5. Evaluation | Planned | Not started | Module overview only | Not started | Not attempted |
 | 6. Agent engineering | Planned | Not started | Module overview only | Not started | Not attempted |
-| 7. Harness and SDLC | Planned | Not started | Module overview only | Not started | Not attempted |
-| 8. Multi-agent and RL | Planned | Not started | Module overview only | Not started | Not attempted |
-| 9. Infrastructure/security | Planned | Not started | Module overview only | Not started | Not attempted |
+| 7. Spec-driven development, harness and SDLC | Planned | Not started | Module overview only | Not started | Not attempted |
+| 8. Multi-agent, interoperability and RL | Planned | Not started | Module overview only | Not started | Not attempted |
+| 9. Infrastructure, agent security and governance | Planned | Not started | Module overview only | Not started | Not attempted |
 | 10. Capstone | Planned | Not started | Module overview only | Not started | Not attempted |
 
 ## Status definitions
@@ -34,6 +34,7 @@ Internal course-maintainer tracker for curriculum design, resource verification 
 | 2026-12-25 | Module 1 corrected draft | Fixed data, shapes, formulas, architecture choices, specific gradient check, tokenizer limitations, reusable Transformer source, EOS handling, resource chapters and time budget | Awaiting learner review; notebooks not generated or executed | Review corrected documents |
 | 2026-12-27 | Module 1 learner-experience pilot | Added learner-first Lessons 01–02, runnable notebooks 01–02, course-level implementation index, direct roadmap module links and fork-and-learn instructions | Pilot notebooks executed from clean kernels; navigation links checked | Obtain learner and external reviewer feedback before scaling the lesson template |
 | 2026-12-27 | Module 1 learner/maintainer separation | Revised module README, notebook inventory, linked two-week study plan, optional reference links, concise pilot specifications, and maintainer-only review records | Fourteen planned notebooks now distinguished from two runnable pilot files; workload and verification records separated from learner pages | Review updated module landing page and optional references |
+| 2026-12-27 | Curriculum scope refresh | Updated roadmap and module overviews 02–10 with task-aware model routing, Context Engineering/ContextOps, agent inference workloads, eval-driven development, proactive/event-driven agents, SDD, harness engineering, AI Software Factory, MCP/A2A interoperability, secure agent runtimes and the integrated capstone | Curriculum scope refreshed without changing the 30-week schedule or Module 1 pilot; implementation guides, lessons, and resources for later modules remain planned and unverified | Preserve Module 1 external review; author detailed later-module material in sequence |
 
 ## Notebook completion rule
 
