@@ -12,7 +12,7 @@
 |---:|---|---:|---|---|
 | 1 | [Neural Networks and LLM Foundations](modules/01-foundations/README.md) | 1–2 | Neurons → forward pass → loss → gradients → backpropagation → training → language modelling → tokenisation → embeddings → attention → transformers → generation | NumPy neural network, autograd exercise, tokenizer, attention and tiny GPT |
 | 2 | [Model Engineering and Selection](modules/02-model-engineering/README.md) | 3–4 | Model families → checkpoints → precision/quantisation → adaptation → model evaluation and routing → selection | Model inspection, quantisation comparison, fine-tuning and model-routing scorecard |
-| 3 | [Data and Knowledge Architecture](modules/03-data-knowledge/README.md) | 5–6 | Ingestion → retrieval → hybrid ranking → permissions → context engineering → memory and ContextOps | Enterprise retrieval and governed runtime-context pipeline |
+| 3 | [Data, Knowledge and Context Architecture](modules/03-data-knowledge/README.md) | 5–6 | Ingestion → retrieval → hybrid ranking → permissions → context engineering → memory and ContextOps | Enterprise retrieval and governed runtime-context pipeline |
 | 4 | [Inference Engineering](modules/04-inference/README.md) | 7–9 | Prefill/decode → KV cache → serving → batching/scheduling → caching → benchmarking → agent-workload routing and capacity | Serving benchmarks, agent workload routing and capacity model |
 | 5 | [Evaluation and AI Reliability](modules/05-evaluation/README.md) | 10–12 | Evaluation design → retrieval/generation/trajectory metrics → judge calibration → eval-driven development → continuous assurance and release gates | Golden dataset, reusable evaluation framework and CI/release gates |
 | 6 | [Agent Engineering](modules/06-agent-engineering/README.md) | 13–15 | Workflow versus agent → tools/state → MCP → event-driven and proactive interaction → policy, no-op and recovery | Custom tool-using agent, MCP integration and bounded proactive workflow |
@@ -45,7 +45,7 @@ Week 4: FP32/FP16/BF16/INT8/INT4, quantisation, sampling, fine-tuning, LoRA/QLoR
 
 Deliverable: model comparison, adaptation and routing laboratory.
 
-### [Module 3 — Data and Knowledge Architecture](modules/03-data-knowledge/README.md) (Weeks 5–6)
+### [Module 3 — Data, Knowledge and Context Architecture](modules/03-data-knowledge/README.md) (Weeks 5–6)
 
 Objective: design reliable enterprise retrieval and runtime context systems, not just a vector database.
 
