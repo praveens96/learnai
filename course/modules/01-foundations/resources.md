@@ -1,6 +1,6 @@
 # Module 1 — Resource-to-Concept Map
 
-Status: Source pages and mapped chapters checked on 2026-12-25. This is still a draft for learner review; it is not module approval.
+Status: Original resource map checked on 2026-12-25; the learner-first resources for Lessons 01–02 were checked on 2026-12-27. This remains a draft for learner review.
 
 ## How to use this page
 
@@ -46,15 +46,17 @@ The catalogue below is a reference, not the starting point for study. Begin with
 
 ## Learning sequence using these resources
 
-1. Start with the Micrograd lecture's derivative and neuron sections; complete Notebook 01 using this repository's implementation guide.
-2. Continue through the MLP and loss portions; complete Notebooks 02–04.
-3. Build the scalar autodiff engine in Notebook 05; only then inspect Micrograd's source.
-4. Use 3Blue1Brown for intuition on optimisation; complete NumPy training in Notebook 06.
-5. Use the official PyTorch autograd tutorial in Notebook 07 after manual gradients.
-6. Learn a bigram statistical model from Makemore before moving to Transformers; complete Notebook 08.
+Follow the lesson pages first; they explain what to learn and when to use each resource.
+
+1. Start with [Lesson 01 — Understand a Neuron](lessons/01-neuron/README.md). Watch the full 3Blue1Brown neural-network video from the beginning, then use OpenStax for a slower written explanation if needed.
+2. Complete [Notebook 01](notebooks/01_neuron_from_scratch.ipynb). It implements the weighted sum, activations and batch calculation from Lesson 01.
+3. Move to [Lesson 02 — From One Neuron to a Network](lessons/02-forward-propagation/README.md). Revisit the layer and matrix sections of the same 3Blue1Brown video; do not use chapter timestamps as the first exposure.
+4. Complete [Notebook 02](notebooks/02_forward_propagation_numpy.ipynb). It composes neurons into a two-layer forward pass and makes the array dimensions explicit.
+5. Continue with Notebooks 03–07 for loss, derivatives, backpropagation, training and PyTorch autograd. Use the Micrograd lecture and repository at the points specified by those lesson/assignment pages; the lecture's middle timestamps are revision references, not standalone introductions.
+6. Learn the bigram language-model objective with Makemore before moving to tokenisation and Transformers; complete Notebook 08.
 7. Study the tokenizer video and minbpe exercise for BPE; complete Notebook 09.
 8. Learn embeddings and positional information before attention; complete Notebook 10.
-9. Use Illustrated Transformer for visual orientation, then the causal attention chapters of Let's build GPT for decoder-specific details; complete Notebooks 11–12.
+9. Use Illustrated Transformer for visual orientation, then the causal-attention chapters of Let's build GPT for decoder-specific details; complete Notebooks 11–12.
 10. Use the generation and integration portions of Let's build GPT for Notebooks 13–14.
 
 ## Important mapping decisions
