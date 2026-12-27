@@ -1,6 +1,6 @@
-# Course Progress Log
+# Course Development Log — Maintainers
 
-Record design decisions, study sessions, experiment outcomes and assessment evidence here.
+Internal course-maintainer log for design decisions, publishing changes, validation evidence and curriculum reviews. Learners do not need to edit this file.
 
 ## 2026-12-25 — Course baseline
 
@@ -44,3 +44,12 @@ Record design decisions, study sessions, experiment outcomes and assessment evid
 - Clarified the TinyGPT model composition, batch sampling and optimizer training loop.
 - Re-checked the recursive Git tree: no nested course/modules/modules path remains and one README exists for each module 01–10.
 - Module 1 remains a draft; notebook files still need to be generated and run from clean kernels.
+
+
+## 2026-12-27 — Learner-first publishing and repository onboarding
+
+- Added direct links from the roadmap's module table and module detail headings to the corresponding module README pages.
+- Rewrote the public Start Here page as a learner guide: course flow, recommended fork-and-clone workflow, first-notebook setup, study loop and optional personal progress notes.
+- Removed maintainer resume/status files from the learner's required path and labelled them as internal course-maintainer records.
+- Updated the repository front page so new learners are directed to the learner guide rather than the maintainer's current development status.
+- Module 1 remains in review; only the first two lessons and notebooks are the current learner-facing pilot.
