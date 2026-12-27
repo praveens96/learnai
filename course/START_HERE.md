@@ -57,7 +57,7 @@ uv pip install --python .venv/bin/python numpy ipykernel
 Launch JupyterLab from the repository folder:
 
 ```bash
-jupyter lab
+jupyter-lab
 ```
 
 JupyterLab opens the folder you launched it from. In its file browser, open `course/modules/01-foundations/notebooks` and select the notebook. Then select **Python (learnai)** as its kernel if it is not selected automatically. Run the current cell with **Shift + Enter**. The kernel uses the project's `.venv`, where NumPy is installed.
@@ -68,7 +68,7 @@ If macOS says `jupyter: command not found`, add uv's tool executable directory t
 uv tool update-shell
 ```
 
-You can check that the command is available with `jupyter lab --version`.
+You can check that the command is available with `jupyter-lab --version`.
 
 ### Alternative: standard Python venv
 
@@ -92,7 +92,7 @@ Install the packages and launch JupyterLab:
 python -m pip install --upgrade pip
 python -m pip install numpy jupyterlab ipykernel
 python -m ipykernel install --user --name learnai --display-name "Python (learnai)"
-jupyter lab
+jupyter-lab
 ```
 
 **Note:** GitHub can display an `.ipynb` notebook, but the displayed page is not an execution environment. Run the notebook locally in JupyterLab or VS Code to change code and preserve outputs.
