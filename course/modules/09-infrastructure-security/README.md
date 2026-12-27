@@ -41,11 +41,11 @@ Deploy and operate AI workloads and agent runtimes with appropriate scaling, iso
 
 ## Planned projects
 
-53. containerised_ai_platform/
-54. kubernetes_deployment/
-55. gpu_inference_eks/
-56. ai_observability_and_load_testing.ipynb
-57. agent_runtime_security_and_policy_gateway/
+55. containerised_ai_platform/
+56. kubernetes_deployment/
+57. gpu_inference_eks/
+58. ai_observability_and_load_testing.ipynb
+59. agent_runtime_security_and_policy_gateway/
 
 ## Core resource candidates
 
