@@ -19,17 +19,17 @@ The master index is a directory, not another reading assignment.
 | Module | Focus | Guide | Practical work |
 |---|---|---|---|
 | 01 | Neural Networks and LLM Foundations | [Module 1 guide](modules/01-foundations/implementation-guide.md) | 14 planned notebooks; 2 runnable pilot notebooks and 12 specifications |
-| 02 | Model Engineering and Selection | Planned | Local model runs, quantisation and fine-tuning |
-| 03 | Data and Knowledge Architecture | Planned | Ingestion, chunking, embeddings, hybrid retrieval and reranking |
-| 04 | Inference Engineering | Planned | Serving, batching, caching, latency and throughput |
-| 05 | Evaluation and AI Reliability | Planned | Retrieval and generation evaluation system |
-| 06 | Agent Engineering | Planned | Tool-using agent, MCP integration and recovery |
-| 07 | Harness Engineering and AI-native SDLC | Planned | Sandboxed coding-agent harness and trajectory evaluation |
-| 08 | Multi-agent Systems and Reinforcement Learning | Planned | Multi-agent comparison and small RL experiments |
-| 09 | AI Infrastructure, Security and Governance | Planned | Containerisation, deployment, observability and controls |
-| 10 | Enterprise AI Architecture and Capstone | Planned | Shared AI Engineering Platform and two applications |
+| 02 | Model Engineering and Selection | Planned | Local model runs, quantisation, fine-tuning and task/model routing |
+| 03 | Data, Knowledge and Context Architecture | Planned | Ingestion, retrieval, permission-aware context assembly, memory and ContextOps |
+| 04 | Inference Engineering | Planned | Serving, batching, caching, agent workload routing and capacity |
+| 05 | Evaluation and AI Reliability | Planned | Retrieval/generation/trajectory evaluation, CI quality gates and continuous assurance |
+| 06 | Agent Engineering | Planned | Tool-using agent, MCP integration and bounded event-driven proactive workflow |
+| 07 | Spec-Driven Development, Harness Engineering and AI-native SDLC | Planned | Specification lifecycle, coding-agent harness and governed issue-to-PR workflow |
+| 08 | Multi-agent Systems and Reinforcement Learning | Planned | Multi-agent comparison, MCP/A2A interoperability and small RL experiments |
+| 09 | AI Infrastructure, Security and Governance | Planned | Containerisation, secure agent runtime, policy controls, deployment and observability |
+| 10 | Enterprise AI Architecture and Capstone | Planned | Shared AI Engineering Platform, Knowledge Assistant and Agentic SDLC applications |
 
-"Planned" means the module-level implementation guide has not yet been authored and reviewed.
+"Planned" means the module-level implementation guide has not yet been authored and reviewed. The updated roadmap records curriculum scope; it does not imply that future lessons, notebooks or projects are already implemented.
 
 ## Module 1 pilot: lessons, notebooks and specifications
 
@@ -41,6 +41,8 @@ The master index is a directory, not another reading assignment.
 ## Shared implementation standards
 
 Every module guide should state objectives and prerequisites; language and environment assumptions; inputs, equations and dimensions; ordered steps; expected outputs; assertions and acceptance criteria; useful experiments and limitations; and validation status with the exact environment used.
+
+For agentic and AI-native SDLC work, additionally specify trust boundaries, tool contracts, context provenance, permission checks, idempotency, failure/recovery semantics, approval points, trace fields and evaluation criteria. For SDD exercises, identify the artefacts that are the source of truth and define how changes are clarified, planned, implemented and validated.
 
 A specification is not a validation result. A notebook is marked validated only after it runs from a clean environment and its checks pass.
 
