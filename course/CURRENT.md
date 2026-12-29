@@ -8,7 +8,8 @@ Module 1 learner-experience pilot: Lessons 01–02, alongside a curriculum-scope
 
 ## Current status
 
-- Overall programme: 30 weeks, 10 modules.
+- Core programme: 30 weeks, 10 modules.
+- Post-core specialization: 12-stage Advanced AI Infrastructure Engineering track added as a curriculum blueprint; detailed stage lessons/labs remain to be authored and validated.
 - Module 1 plan: 14 notebooks across neural-network fundamentals and LLM foundations.
 - Publication: 2 runnable pilot notebooks (01–02); notebooks 03–14 remain implementation specifications.
 - Pilot validation: notebooks 01–02 executed from clean Python kernels using Python 3.13.5 and NumPy 2.3.5; expected outputs and assertions passed.
@@ -32,4 +33,4 @@ Module 1 learner-experience pilot: Lessons 01–02, alongside a curriculum-scope
 
 ## Last updated
 
-2026-12-27 — refreshed the later-module curriculum scope and learner Jupyter setup; Module 1 remains a two-lesson pilot.
+2026-12-29 — added the post-core 12-stage Advanced AI Infrastructure Engineering specialization; core and Module 1 pilot remain unchanged.
