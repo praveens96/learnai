@@ -31,6 +31,14 @@ The master index is a directory, not another reading assignment.
 
 "Planned" means the module-level implementation guide has not yet been authored and reviewed. The updated roadmap records curriculum scope; it does not imply that future lessons, notebooks or projects are already implemented.
 
+## Post-core specialization
+
+| Track | Guide | Practical scope |
+|---|---|---|
+| Advanced AI Infrastructure Engineering | [12-stage post-core specialization](advanced-tracks/ai-infrastructure-engineering/README.md) | GPU orchestration, distributed training/networking, vector DB scale, model artifact caching, serving, data pipelines, FinOps, observability, CT/CD, multi-tenancy and internal developer platforms |
+
+This is additional to the 30-week core and is not required to complete the ten modules.
+
 ## Module 1 pilot: lessons, notebooks and specifications
 
 | Lesson | Notebook | Implementation specification |
