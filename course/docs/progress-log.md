@@ -92,3 +92,15 @@ Internal course-maintainer log for design decisions, publishing changes, validat
 - Added Microsoft GraphRAG, Neo4j GraphRAG and Neo4j GraphAcademy as resource candidates; they are not yet a verified/approved reading list.
 - Distinguished Knowledge Graphs/GraphRAG from Graph Neural Networks. GNNs remain an optional advanced topic because they address graph-structured prediction/representation rather than graph-based retrieval.
 - Updated the roadmap, master implementation index and capstone scope to carry graph knowledge into the Enterprise Knowledge Assistant.
+
+
+## 2026-12-29 — Advanced AI Infrastructure Engineering post-core track
+
+- Added a separate 12-stage post-core specialization so the AI Architect core remains focused and the overall 30-week schedule is not stretched or overloaded.
+- Preserved all twelve requested domains: GPU cluster orchestration/provisioning; distributed training; high-performance networking; vector database scaling/sharding; model registry/artifact caching; LLMOps/serving platforms; data pipelines/feature stores; AI FinOps/GPU multiplexing; observability/silicon tracing; CI/CD and continuous training; multi-tenancy/security isolation; and internal developer platforms.
+- Added stage goals, concepts, progressive labs and evidence/exit criteria, plus an integrated self-service AI Platform final project.
+- Set the Mac as the development/control-plane environment and temporary AWS GPU/EKS environments for CUDA, MIG, NCCL and multi-node labs.
+- Reframed hyperscale examples as scale illustrations rather than mandatory first-pass lab sizes; require measurements and progressive scale-up instead.
+- Linked official documentation candidates for NVIDIA, Kubernetes, Ray, PyTorch, Slurm, Milvus, MLflow, KServe, Karpenter, KEDA, Spark, Feast, DVC, DCGM, OpenTelemetry and Backstage. These candidates still require compatibility/version checks when each stage is authored.
+- Added the track to the roadmap, course README, repository home page and master implementation index.
+- The new track is a curriculum blueprint only: detailed lessons and hands-on labs have not yet been authored or validated.
