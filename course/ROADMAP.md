@@ -139,6 +139,12 @@ Objective: integrate the platform and defend architecture decisions through two 
 - Week 29: coding harness, spec-to-PR pipeline and Agentic SDLC application.
 - Week 30: proactive workflow, deployment, security, load testing, cost model, documentation and final architecture review.
 
+## After the 30-week core — Advanced AI Infrastructure Engineering
+
+The ten-module programme remains the core AI Architect path. After completing it, continue with the optional [Advanced AI Infrastructure Engineering track](advanced-tracks/ai-infrastructure-engineering/README.md). This is a separate, substantial 12-stage specialization covering GPU cluster provisioning, distributed training, high-performance networking, vector database scaling, model artifact infrastructure, LLM serving platforms, data pipelines, AI FinOps, GPU observability, ML CI/CD and continuous training, multi-tenant isolation, and internal developer platforms.
+
+This track is intentionally post-core and self-paced. It does not compress these topics into Module 9 or change the 30-week schedule. It uses progressive cloud labs and measured scale-out exercises; hyperscale examples are not mandatory starting requirements.
+
 ## Emerging AI engineering patterns
 
 Revisit this section at module boundaries rather than treating trends as a separate buzzword module. The course should track durable design shifts—spec-first development, context engineering/ContextOps, harness engineering, eval-driven development, event-driven proactive agents, durable execution, agent interoperability and AI Software Factory workflows. Refresh examples and tools close to the time each topic is studied; keep the underlying architectural principles stable.
