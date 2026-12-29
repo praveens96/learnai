@@ -6,7 +6,8 @@ A project-based 30-week programme for experienced software engineers who want to
 
 - Weeks 1–2: 20 hours per week (40-hour intensive foundation sprint).
 - Weeks 3–30: 5–7 hours per week.
-- Ten modules, progressing from neural-network foundations to enterprise AI architecture.
+- Ten core modules, progressing from neural-network foundations to enterprise AI architecture.
+- An optional, substantial 12-stage Advanced AI Infrastructure Engineering specialization after the core programme.
 - One evolving capstone platform built from Day 1.
 - Two applications on shared platform capabilities: Enterprise Knowledge Assistant and Agentic SDLC.
 
@@ -18,6 +19,10 @@ A project-based 30-week programme for experienced software engineers who want to
 4. [Course Progress](COURSE_PROGRESS.md) — approval and learning evidence.
 5. [Learning Standard](LEARNING_STANDARD.md) — minimum standard for every lesson.
 6. [Resource Verification](RESOURCE_VERIFICATION.md) — how links and learning materials are checked.
+
+## Advanced specialization
+
+After the 30-week core, continue with the [Advanced AI Infrastructure Engineering track](advanced-tracks/ai-infrastructure-engineering/README.md). It covers all twelve stages from GPU cluster provisioning and distributed training through serving, AI FinOps, observability, multi-tenancy and self-service internal developer platforms. It is a separate post-core learning path; it does not change the core programme's duration.
 
 ## Core principle
 
