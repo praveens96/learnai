@@ -34,6 +34,11 @@ For every stage, keep five pieces of evidence:
 
 The large numbers in example social-media exercises (5 TB datasets, 10 billion vectors, 50 simultaneous model downloads, eight-GPU collectives) are scale illustrations, not mandatory first-pass acceptance criteria. First prove the architecture on small workloads; then measure how it behaves as load grows.
 
+### Version and hardware caveats
+
+- Prefer current PyTorch FSDP2 APIs and Ray Train V2 for new exercises. The older FSDP1 and Ray Train V1 paths are legacy/deprecated; use them only when a comparison or migration lesson explicitly requires them.
+- GPU sharing mechanisms are not interchangeable. NVIDIA GPU time-slicing interleaves workloads but does not provide MIG-equivalent memory or fault isolation; it cannot guarantee that sharing workloads will avoid out-of-memory failures. Check the GPU model's MIG support and the current NVIDIA compatibility matrix before planning a lab.
+
 ---
 
 ## Stage 1 — GPU Cluster Orchestration and Provisioning
@@ -44,7 +49,7 @@ The large numbers in example social-media exercises (5 TB datasets, 10 billion v
 
 - Kubernetes scheduling: requests/limits, node labels, node affinity, taints and tolerations, topology spread and priority classes.
 - NVIDIA GPU Operator, device plugin, drivers, container toolkit and GPU feature discovery.
-- GPU partitioning and sharing: MIG versus time-slicing; hardware support, isolation properties and trade-offs.
+- GPU partitioning and sharing: MIG versus time-slicing; hardware support, isolation properties and trade-offs. Time-slicing does not provide memory or fault isolation and is not an OOM-prevention guarantee.
 - GPU-aware quotas and workload classes for inference, training, evaluation and interactive development.
 - Terraform for reproducible cloud infrastructure, including networking, node groups, IAM and teardown.
 - GPU instance selection, capacity availability, availability zones and cost constraints.
@@ -67,9 +72,9 @@ Create a small EKS cluster with a general-purpose node group and a GPU node grou
 ### Learn
 
 - Distributed Data Parallel (DDP), collectives, data sharding and gradient synchronisation.
-- FSDP2 and parameter/gradient/optimizer-state sharding.
+- FSDP2 and parameter/gradient/optimizer-state sharding. Use current FSDP2 APIs for new work; treat FSDP1 examples as legacy.
 - DeepSpeed ZeRO concepts and where it fits relative to FSDP.
-- Ray clusters and Ray Train for distributed training and fine-tuning orchestration.
+- Ray clusters and Ray Train V2 for distributed training and fine-tuning orchestration. Ray Train V1 is deprecated; keep examples on the V2 path.
 - Slurm as a workload manager for shared HPC/GPU clusters.
 - Data parallelism versus tensor, pipeline and model parallelism.
 - Checkpointing, fault tolerance, worker replacement and elastic execution.
