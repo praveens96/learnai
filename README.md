@@ -10,6 +10,7 @@ A practical, engineering-focused learning path for building, evaluating and oper
 
 - [30-week course roadmap](course/ROADMAP.md) — all ten modules, their sequence, duration and deliverables.
 - [Course master implementation index](course/IMPLEMENTATION_GUIDE.md) — where each module's practical implementation guide lives.
+- [Advanced AI Infrastructure Engineering](course/advanced-tracks/ai-infrastructure-engineering/README.md) — an optional 12-stage specialization to take after the 30-week core.
 - [Module 1 — Neural Networks and LLM Foundations](course/modules/01-foundations/README.md) — the current learning pilot, with two guided lessons and runnable notebooks.
 
 ## Course status
