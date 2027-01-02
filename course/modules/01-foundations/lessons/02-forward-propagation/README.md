@@ -165,4 +165,8 @@ You should now be able to explain:
 
 This network still has fixed parameters. We have not measured whether its outputs are good or bad. That is the next step.
 
+## 7. Recommended deep dive — non-linearity, hidden layers and XOR
+
+Before moving to loss functions, read [Non-Linearity, Hidden Layers and XOR](hidden-layers-and-xor.md). It builds on this forward-pass lesson to explain why linear layers alone are limited, how hidden neurons create intermediate representations, why two hidden neurons can represent XOR, and how the gradients in a small training example follow from the chain rule.
+
 **Next lesson:** Lesson 03 — Loss Functions: How Does a Model Know It Is Wrong?
