@@ -11,6 +11,7 @@ Use the [Module 1 README](README.md) as the landing page. For the first two conc
 
 1. [Lesson 01 — Understand a Neuron](lessons/01-neuron/README.md), then [Notebook 01](notebooks/01_neuron_from_scratch.ipynb).
 2. [Lesson 02 — From One Neuron to a Network](lessons/02-forward-propagation/README.md), then [Notebook 02](notebooks/02_forward_propagation_numpy.ipynb).
+3. Read the [Non-Linearity, Hidden Layers and XOR deep dive](lessons/02-forward-propagation/hidden-layers-and-xor.md) before moving to loss and backpropagation.
 
 The concept sequence below is the curriculum map for reference. It is not intended to replace the guided lesson pages.
 
@@ -22,16 +23,18 @@ The order is deliberate:
 
 1. A neuron introduces inputs, parameters and a forward computation.
 2. Layers introduce vectorised computation and tensor shapes.
-3. A loss function gives the model an objective.
-4. Derivatives explain how a parameter affects that objective.
-5. Backpropagation computes those derivatives efficiently through a computation graph.
-6. Gradient descent uses those gradients to update parameters.
-7. A language model applies the same learning machinery to next-token prediction.
-8. Tokenisation defines the discrete units the model predicts.
-9. Embeddings turn token IDs into learned vectors.
-10. Attention lets each position form a context-dependent representation of earlier positions.
-11. Transformer blocks combine attention and feed-forward computation.
-12. Autoregressive generation repeatedly predicts and appends the next token.
+3. Non-linear activations let a network represent relationships that a stack of linear transformations cannot; XOR makes this limitation visible.
+4. Hidden layers create intermediate representations that later layers can combine.
+5. A loss function gives the model an objective.
+6. Derivatives explain how a parameter affects that objective.
+7. Backpropagation computes those derivatives efficiently through a computation graph.
+8. Gradient descent uses those gradients to update parameters.
+9. A language model applies the same learning machinery to next-token prediction.
+10. Tokenisation defines the discrete units the model predicts.
+11. Embeddings turn token IDs into learned vectors.
+12. Attention lets each position form a context-dependent representation of earlier positions.
+13. Transformer blocks combine attention and feed-forward computation.
+14. Autoregressive generation repeatedly predicts and appends the next token.
 
 Do not start attention before understanding token IDs, vectors, matrix multiplication and softmax. Do not study PyTorch autograd as a replacement for manual gradients; use it after the manual exercise so the framework's abstraction is understandable.
 
@@ -63,22 +66,24 @@ flowchart TD
 | Order | Concept | Prerequisites | Why it comes here | Deliverable |
 |---:|---|---|---|---|
 | 1 | Inputs, weights, bias and a single neuron | Python functions, scalar arithmetic | Establish the smallest trainable computation | Notebook 01 |
-| 2 | Linear, sigmoid, tanh and ReLU activations | Weighted sum | Show how non-linearity changes a neuron's output | Notebook 01 |
+| 2 | Linear, sigmoid, tanh and ReLU activations | Weighted sum | Compare linear and non-linear transformations | Notebook 01 |
 | 3 | Multiple examples and vectorised computation | NumPy arrays, dot product | Move from scalar arithmetic to batch operations | Notebook 01 |
 | 4 | Layers, matrices and forward propagation | Neuron, activation, shapes | Compose neurons into a network | Notebook 02 |
-| 5 | Prediction targets and loss functions | Forward propagation | Define what "wrong" means numerically | Notebook 03 |
-| 6 | Derivative, partial derivative and numerical approximation | Basic algebra and functions | Understand sensitivity of loss to a parameter | Notebook 04 |
-| 7 | Chain rule and computational graphs | Derivatives | Connect local derivatives across composed operations | Notebook 04–05 |
-| 8 | Backpropagation and gradient accumulation | Chain rule, graph | Efficiently calculate gradients for all parameters | Notebook 05 |
-| 9 | Gradient descent, learning rate and training loop | Gradients and loss | Use gradients to update parameters and reduce loss | Notebook 06 |
-| 10 | Automatic differentiation | Manual backpropagation | Compare the mechanism with a practical ML framework | Notebook 07 |
+| 5 | Linear limitations, non-linearity and XOR | Layers, activations | See why a single linear decision boundary is insufficient and how hidden features help | [XOR deep dive](lessons/02-forward-propagation/hidden-layers-and-xor.md) |
+| 6 | Prediction targets and loss functions | Forward propagation | Define what "wrong" means numerically | Notebook 03 |
+| 7 | Derivative, partial derivative and numerical approximation | Basic algebra and functions | Understand sensitivity of loss to a parameter | Notebook 04 |
+| 8 | Chain rule and computational graphs | Derivatives | Connect local derivatives across composed operations | Notebook 04–05 |
+| 9 | Backpropagation and gradient accumulation | Chain rule, graph | Efficiently calculate gradients for all parameters | Notebook 05 |
+| 10 | Gradient descent, learning rate and training loop | Gradients and loss | Use gradients to update parameters and reduce loss | Notebook 06 |
+| 11 | Automatic differentiation | Manual backpropagation | Compare the mechanism with a practical ML framework | Notebook 07 |
 
 ### Week 1 mastery checkpoint
 
 Before moving to language modelling, explain and demonstrate:
 
 - How one neuron's output is calculated.
-- Why a network uses activation functions.
+- Why non-linear activations matter and why a stack of linear layers is still limited.
+- How hidden neurons create intermediate representations, using XOR as an example.
 - How layer dimensions determine matrix shapes.
 - Why a loss function is required.
 - What a derivative and gradient mean.
