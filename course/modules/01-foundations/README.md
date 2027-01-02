@@ -15,6 +15,7 @@ These are the first two published lessons. Start with Lesson 01; you do not need
 
 1. [Lesson 01 — Understand a Neuron](lessons/01-neuron/README.md) → [Run Notebook 01](notebooks/01_neuron_from_scratch.ipynb)
 2. [Lesson 02 — From One Neuron to a Network](lessons/02-forward-propagation/README.md) → [Run Notebook 02](notebooks/02_forward_propagation_numpy.ipynb)
+   - **Recommended concept deep dive:** [Non-linearity, hidden layers and XOR](lessons/02-forward-propagation/hidden-layers-and-xor.md) — read this after Lesson 02 to understand why hidden layers help and how a small network can learn XOR.
 
 The remaining lessons and notebooks will be published in sequence. Until a notebook is marked **Available**, its link below opens the implementation specification—not a runnable notebook.
 
