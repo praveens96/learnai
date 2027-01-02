@@ -134,6 +134,13 @@ y=step(h_1+h_2-0.5)
 | 1 | 0 | 1 | 0 | 1 |
 | 1 | 1 | 0 | 0 | 0 |
 
+> **Remember this distinction:**
+> - Hidden neurons identify intermediate patterns.
+> - Activation functions introduce non-linearity.
+> - Output neurons combine those intermediate patterns to produce the answer.
+>
+> Here, “identify patterns” is a helpful way to describe the hand-designed XOR example. In a trained network, a hidden neuron's representation is not necessarily a neat, human-readable pattern.
+
 This is a **hand-designed demonstration**. We chose the weights and biases to show one way two hidden neurons can create useful intermediate features.
 
 It explains why two hidden neurons are sufficient for this construction. In this standard one-hidden-layer XOR setup, a single hidden threshold neuron cannot create both separated positive cases. The two neurons are not two layers, and the activation function does not choose between them.
