@@ -257,7 +257,7 @@ dv_2=error\cdot h_2,\qquad db_{out}=error
 
 These are exactly the code lines:
 
-\`dv1 = error * h1\`, \`dv2 = error * h2\`, \`dbout = error\`.
+`dv1 = error * h1`, `dv2 = error * h2`, `dbout = error`.
 
 ### Send the learning signal to hidden neuron 1
 
@@ -279,11 +279,11 @@ dz_1=error\cdot v_1\cdot h_1(1-h_1)
 
 That is the origin of:
 
-\`dz1 = error * v1 * h1 * (1-h1)\`.
+`dz1 = error * v1 * h1 * (1-h1)`.
 
 The same reasoning gives:
 
-\`dz2 = error * v2 * h2 * (1-h2)\`.
+`dz2 = error * v2 * h2 * (1-h2)`.
 
 ### Gradients for the input-to-hidden parameters
 
@@ -311,7 +311,7 @@ The formulas for neuron 2 are identical in structure, using \(dz_2\).
 
 This is why the code contains:
 
-\`dw11 = dz1 * x1\`, \`dw21 = dz1 * x2\`, \`db1 = dz1\`, and the corresponding expressions for neuron 2.
+`dw11 = dz1 * x1`, `dw21 = dz1 * x2`, `db1 = dz1`, and the corresponding expressions for neuron 2.
 
 ### Update each parameter
 
@@ -323,7 +323,7 @@ parameter \leftarrow parameter - learning\_rate \times gradient
 
 For example:
 
-\`v1 -= learning_rate * dv1\`
+`v1 -= learning_rate * dv1`
 
 The learning rate controls the step size. The training loop repeats this process so the predictions can improve. A very large learning rate can overshoot or become unstable; a very small one can make learning slow.
 
