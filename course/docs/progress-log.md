@@ -104,3 +104,16 @@ Internal course-maintainer log for design decisions, publishing changes, validat
 - Linked official documentation candidates for NVIDIA, Kubernetes, Ray, PyTorch, Slurm, Milvus, MLflow, KServe, Karpenter, KEDA, Spark, Feast, DVC, DCGM, OpenTelemetry and Backstage. These candidates still require compatibility/version checks when each stage is authored.
 - Added the track to the roadmap, course README, repository home page and master implementation index.
 - The new track is a curriculum blueprint only: detailed lessons and hands-on labs have not yet been authored or validated.
+
+
+## 2027-01-02 — Module 1 non-linearity, hidden layers and XOR companion
+
+- Added `lessons/02-forward-propagation/hidden-layers-and-xor.md` as a learner-facing deep dive following Lesson 02.
+- Captured the distinction between a layer and its neurons; why stacked affine transformations remain affine; and why XOR cannot be separated by one linear decision boundary.
+- Included the quadratic XOR interaction term to connect non-linearity with explicit feature engineering.
+- Included a hand-designed two-hidden-neuron threshold construction, clearly labelled as an illustration rather than a learned solution.
+- Explained why the trainable example uses smooth sigmoid activations, why the output sigmoid suits binary classification, and why hidden units in the trained network need not correspond to the hand-designed conditions.
+- Derived the simplified training example's gradients from binary cross-entropy plus sigmoid and the chain rule, then connected gradient descent to Transformer/LLM training at a high level.
+- Linked the companion from the Module 1 landing page, Lesson 02, concept sequence and resource catalogue; added the University of Toronto reading and Michael Nielsen's backpropagation chapter.
+- Checked all relative Markdown links in the five changed Module 1 learner documents against the recursive repository tree; no broken relative links were found.
+- This adds explanatory reading material only. The runnable notebook count remains two; no new notebook execution or full Module 1 validation is claimed.
