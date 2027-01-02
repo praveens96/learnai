@@ -367,6 +367,7 @@ If one point is still unclear, revisit the relevant section before moving to the
 ## 10. Further reading
 
 1. [University of Toronto — Limitations of Linear Models](https://www.teach.cs.toronto.edu/~csc311notes/linear_classification/limitations_of_linear_models.html) — the linear-classification limitation that motivates the XOR example.
-2. [3Blue1Brown — The Structure of a Neural Network](https://www.3blue1brown.com/lessons/neural-networks/) — visual explanation of neurons, layers and information flow.
-3. [Michael Nielsen — How the Backpropagation Algorithm Works](https://neuralnetworksanddeeplearning.com/chap2.html) — a derivation-focused explanation of backpropagation and the chain rule.
-4. [Karpathy — Micrograd lecture](https://www.youtube.com/watch?v=VMj-3S1tku0) — a code walkthrough that builds intuition for derivatives, computation graphs and manual backpropagation.
+2. [University of Toronto — Expressiveness of Neural Networks](https://www.teach.cs.toronto.edu/~csc311notes/neural_networks/expressiveness.html) — explains how hidden layers and non-linear activations expand the functions a neural network can represent; read this immediately after the limitations page.
+3. [3Blue1Brown — The Structure of a Neural Network](https://www.3blue1brown.com/lessons/neural-networks/) — visual explanation of neurons, layers and information flow.
+4. [Michael Nielsen — How the Backpropagation Algorithm Works](https://neuralnetworksanddeeplearning.com/chap2.html) — a derivation-focused explanation of backpropagation and the chain rule.
+5. [Karpathy — Micrograd lecture](https://www.youtube.com/watch?v=VMj-3S1tku0) — a code walkthrough that builds intuition for derivatives, computation graphs and manual backpropagation.
