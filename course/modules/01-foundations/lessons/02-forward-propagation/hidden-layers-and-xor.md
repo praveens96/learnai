@@ -220,6 +220,37 @@ L=-[y\log(p)+(1-y)\log(1-p)]
 
 Here \(y\) is the correct binary target and \(p\) is the predicted probability.
 
+### Gradient in machine learning
+
+A **gradient** is a vector of partial derivatives. It measures how the loss changes when each parameter is adjusted slightly, considering one parameter at a time while holding the others fixed.
+
+For weights \(w=[w_0,w_1,\ldots,w_D]^\top\):
+
+\[
+\nabla_w L =
+\begin{bmatrix}
+\frac{\partial L}{\partial w_0} \\
+\frac{\partial L}{\partial w_1} \\
+\vdots \\
+\frac{\partial L}{\partial w_D}
+\end{bmatrix}
+\]
+
+**Geometric intuition:** Imagine standing on a hillside. Your east-west position is \(w_1\), your north-south position is \(w_2\), and the hillside's elevation is the loss \(L\).
+
+- The partial derivative with respect to \(w_1\) tells you the slope if you move strictly east-west.
+- The partial derivative with respect to \(w_2\) tells you the slope if you move strictly north-south.
+- Combining those partial derivatives into the gradient vector gives the direction of steepest uphill increase.
+- The gradient's magnitude describes how steep that direction is. A magnitude near zero indicates a locally flat or stationary point; it does not by itself prove that the point is a minimum.
+
+To reduce the loss, gradient descent moves in the **opposite direction**:
+
+\[
+w \leftarrow w - \alpha\nabla_w E(w)
+\]
+
+Here, \(\alpha\) is the learning rate, which controls the step size. In a gradient-descent step, the gradients for the parameters are calculated and the parameters are updated together. The small XOR code later in this section performs this update after each training example; that is a stochastic-gradient-descent variant of the same idea.
+
 When this loss is combined with a sigmoid output, the derivative with respect to the output neuron's pre-activation simplifies to:
 
 \[
